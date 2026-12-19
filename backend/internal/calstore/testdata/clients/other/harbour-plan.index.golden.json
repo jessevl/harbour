@@ -1,0 +1,28 @@
+{
+  "DTStart": "2026-09-03T15:30:00Z",
+  "DTEnd": "2026-09-03T15:45:00Z",
+  "RangeStart": "2026-09-03T15:30:00Z",
+  "RangeEnd": "2027-07-08T15:45:00Z",
+  "AllDay": false,
+  "Recurs": true,
+  "TZID": "Europe/Amsterdam",
+  "Summary": "Pick up Nina and Tim",
+  "Location": "Het Speelhoek",
+  "Notes": "",
+  "Place": "",
+  "Transp": "OPAQUE",
+  "Status": "",
+  "Class": "PUBLIC",
+  "For": [
+    "j3ll300000000aa"
+  ],
+  "FN": "",
+  "SortName": "",
+  "Kind": "",
+  "BDay": "",
+  "BDayMD": "",
+  "UserRef": "",
+  "Version": "",
+  "Members": null,
+  "Keys": null
+}

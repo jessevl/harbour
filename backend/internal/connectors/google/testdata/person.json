@@ -1,0 +1,10 @@
+{"resourceName": "people/c42", "etag": "%abc=", "metadata": {"sources": [{"type": "CONTACT", "id": "c42"}]},
+ "names": [{"givenName": "Piet", "familyName": "de Vries", "middleName": "J.", "displayName": "Piet J. de Vries"}],
+ "nicknames": [{"value": "Pietje"}],
+ "emailAddresses": [{"value": "piet@example.org", "type": "work"}, {"value": "piet.privé@example.org", "type": "home"}],
+ "phoneNumbers": [{"value": "+31 6 1111 2222", "type": "mobile"}, {"value": "020 555 0000", "type": "work"}],
+ "addresses": [{"streetAddress": "Dorpsstraat 1", "city": "Utrecht", "postalCode": "3511 AA", "country": "Netherlands", "type": "home"}],
+ "birthdays": [{"date": {"month": 5, "day": 17}}],
+ "organizations": [{"name": "De Vries Bouw", "department": "Sales", "title": "Foreman"}],
+ "biographies": [{"value": "Likes; semicolons, commas", "contentType": "TEXT_PLAIN"}],
+ "urls": [{"value": "https://devries.example", "type": "work"}], "userDefined": [{"key": "Boat", "value": "Zeeuw"}]}

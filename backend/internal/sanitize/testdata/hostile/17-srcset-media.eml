@@ -1,0 +1,12 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 17
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-17</p>
+<img srcset="https://r1.example/a.png 1x, https://r2.example/b.png 2x" alt="first">
+<picture><source srcset="https://r3.example/c.webp" type="image/webp"><img src="https://r4.example/d.png" srcset="https://r4.example/d2.png 2x" alt="picture"></picture>
+<input type="image" src="https://r5.example/e.png">
+<video poster="https://r6.example/f.png"><source src="https://r6.example/v.mp4"><track src="https://r6.example/t.vtt"></video>
+<audio src="https://r7.example/a.mp3"></audio>

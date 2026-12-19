@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Harbour//Microsoft Graph//EN
+BEGIN:VEVENT
+UID:040000008200E00074C5B7101A82E00800000000TEAMS
+DTSTAMP:20261102T080000Z
+DTSTART;TZID=Europe/Berlin:20261111T140000
+DTEND;TZID=Europe/Berlin:20261111T144500
+SUMMARY:Planning with Joris
+DESCRIPTION:Agenda:\nBudget & hiring\n\nSee you there
+LOCATION:Microsoft Teams Meeting
+STATUS:TENTATIVE
+ATTENDEE;CN=Joris;ROLE=OPT-PARTICIPANT;PARTSTAT=TENTATIVE:mailto:joris@exam
+ ple.com
+X-HARBOUR-GRAPH;X-FIELD=body:{"content":"<html><head><style>p{color:red}</s
+ tyle></head><body><p>Agenda:</p><p>Budget &amp\; hiring</p><br>See you the
+ re</body></html>"\,"contentType":"html"}
+X-HARBOUR-GRAPH;X-FIELD=importance:"high"
+X-HARBOUR-GRAPH;X-FIELD=isOnlineMeeting:true
+X-HARBOUR-GRAPH;X-FIELD=onlineMeeting:{"joinUrl":"https://teams.microsoft.c
+ om/l/meetup-join/fake"}
+X-HARBOUR-GRAPH;X-FIELD=onlineMeetingProvider:"teamsForBusiness"
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

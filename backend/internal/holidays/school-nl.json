@@ -1,0 +1,653 @@
+{
+  "source": "https://opendata.rijksoverheid.nl/v1/infotypes/schoolholidays?output=json",
+  "fetched": "2026-11-13",
+  "licence": "CC0 1.0 Universal",
+  "publisher": "Ministerie van Onderwijs, Cultuur en Wetenschap (rijksoverheid.nl)",
+  "notice": "The autumn and spring holidays and the extra week of the May holiday are advised dates (compulsory: false); schools may set their own.",
+  "schoolYears": [
+    "2024-2025",
+    "2025-2026",
+    "2026-2027",
+    "2027-2028",
+    "2028-2029",
+    "2029-2030"
+  ],
+  "regions": {
+    "noord": [
+      {
+        "schoolYear": "2024-2025",
+        "name": "Herfstvakantie",
+        "from": "2024-10-26",
+        "to": "2024-11-03",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2024-2025",
+        "name": "Kerstvakantie",
+        "from": "2024-12-21",
+        "to": "2025-01-05",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2024-2025",
+        "name": "Voorjaarsvakantie",
+        "from": "2025-02-15",
+        "to": "2025-02-23",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2024-2025",
+        "name": "Meivakantie",
+        "from": "2025-04-26",
+        "to": "2025-05-04",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2024-2025",
+        "name": "Zomervakantie",
+        "from": "2025-07-12",
+        "to": "2025-08-24",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Herfstvakantie",
+        "from": "2025-10-18",
+        "to": "2025-10-26",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Kerstvakantie",
+        "from": "2025-12-20",
+        "to": "2026-01-04",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Voorjaarsvakantie",
+        "from": "2026-02-21",
+        "to": "2026-03-01",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Meivakantie",
+        "from": "2026-04-25",
+        "to": "2026-05-03",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Zomervakantie",
+        "from": "2026-07-04",
+        "to": "2026-08-16",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Herfstvakantie",
+        "from": "2026-10-10",
+        "to": "2026-10-18",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Kerstvakantie",
+        "from": "2026-12-19",
+        "to": "2027-01-03",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Voorjaarsvakantie",
+        "from": "2027-02-20",
+        "to": "2027-02-28",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Meivakantie",
+        "from": "2027-04-24",
+        "to": "2027-05-02",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Zomervakantie",
+        "from": "2027-07-10",
+        "to": "2027-08-22",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Herfstvakantie",
+        "from": "2027-10-16",
+        "to": "2027-10-24",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Kerstvakantie",
+        "from": "2027-12-25",
+        "to": "2028-01-09",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Voorjaarsvakantie",
+        "from": "2028-02-19",
+        "to": "2028-02-27",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Meivakantie",
+        "from": "2028-04-29",
+        "to": "2028-05-07",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Zomervakantie",
+        "from": "2028-07-15",
+        "to": "2028-08-27",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Herfstvakantie",
+        "from": "2028-10-14",
+        "to": "2028-10-22",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Kerstvakantie",
+        "from": "2028-12-23",
+        "to": "2029-01-07",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Voorjaarsvakantie",
+        "from": "2029-02-17",
+        "to": "2029-02-25",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Meivakantie",
+        "from": "2029-04-28",
+        "to": "2029-05-06",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Zomervakantie",
+        "from": "2029-07-21",
+        "to": "2029-09-02",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Herfstvakantie",
+        "from": "2029-10-20",
+        "to": "2029-10-28",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Kerstvakantie",
+        "from": "2029-12-22",
+        "to": "2030-01-06",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Voorjaarsvakantie",
+        "from": "2030-02-16",
+        "to": "2030-02-24",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Meivakantie",
+        "from": "2030-04-27",
+        "to": "2030-05-05",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Zomervakantie",
+        "from": "2030-07-20",
+        "to": "2030-09-01",
+        "compulsory": true
+      }
+    ],
+    "midden": [
+      {
+        "schoolYear": "2024-2025",
+        "name": "Herfstvakantie",
+        "from": "2024-10-26",
+        "to": "2024-11-03",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2024-2025",
+        "name": "Kerstvakantie",
+        "from": "2024-12-21",
+        "to": "2025-01-05",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2024-2025",
+        "name": "Voorjaarsvakantie",
+        "from": "2025-02-22",
+        "to": "2025-03-02",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2024-2025",
+        "name": "Meivakantie",
+        "from": "2025-04-26",
+        "to": "2025-05-04",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2024-2025",
+        "name": "Zomervakantie",
+        "from": "2025-07-19",
+        "to": "2025-08-31",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Herfstvakantie",
+        "from": "2025-10-18",
+        "to": "2025-10-26",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Kerstvakantie",
+        "from": "2025-12-20",
+        "to": "2026-01-04",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Voorjaarsvakantie",
+        "from": "2026-02-14",
+        "to": "2026-02-22",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Meivakantie",
+        "from": "2026-04-25",
+        "to": "2026-05-03",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Zomervakantie",
+        "from": "2026-07-18",
+        "to": "2026-08-30",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Herfstvakantie",
+        "from": "2026-10-17",
+        "to": "2026-10-25",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Kerstvakantie",
+        "from": "2026-12-19",
+        "to": "2027-01-03",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Voorjaarsvakantie",
+        "from": "2027-02-20",
+        "to": "2027-02-28",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Meivakantie",
+        "from": "2027-04-24",
+        "to": "2027-05-02",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Zomervakantie",
+        "from": "2027-07-17",
+        "to": "2027-08-29",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Herfstvakantie",
+        "from": "2027-10-16",
+        "to": "2027-10-24",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Kerstvakantie",
+        "from": "2027-12-25",
+        "to": "2028-01-09",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Voorjaarsvakantie",
+        "from": "2028-02-26",
+        "to": "2028-03-05",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Meivakantie",
+        "from": "2028-04-29",
+        "to": "2028-05-07",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Zomervakantie",
+        "from": "2028-07-08",
+        "to": "2028-08-20",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Herfstvakantie",
+        "from": "2028-10-21",
+        "to": "2028-10-29",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Kerstvakantie",
+        "from": "2028-12-23",
+        "to": "2029-01-07",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Voorjaarsvakantie",
+        "from": "2029-02-17",
+        "to": "2029-02-25",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Meivakantie",
+        "from": "2029-04-28",
+        "to": "2029-05-06",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Zomervakantie",
+        "from": "2029-07-07",
+        "to": "2029-08-19",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Herfstvakantie",
+        "from": "2029-10-20",
+        "to": "2029-10-28",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Kerstvakantie",
+        "from": "2029-12-22",
+        "to": "2030-01-06",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Voorjaarsvakantie",
+        "from": "2030-02-23",
+        "to": "2030-03-03",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Meivakantie",
+        "from": "2030-04-27",
+        "to": "2030-05-05",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Zomervakantie",
+        "from": "2030-07-13",
+        "to": "2030-08-25",
+        "compulsory": true
+      }
+    ],
+    "zuid": [
+      {
+        "schoolYear": "2024-2025",
+        "name": "Herfstvakantie",
+        "from": "2024-10-19",
+        "to": "2024-10-27",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2024-2025",
+        "name": "Kerstvakantie",
+        "from": "2024-12-21",
+        "to": "2025-01-05",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2024-2025",
+        "name": "Voorjaarsvakantie",
+        "from": "2025-02-22",
+        "to": "2025-03-02",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2024-2025",
+        "name": "Meivakantie",
+        "from": "2025-04-26",
+        "to": "2025-05-04",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2024-2025",
+        "name": "Zomervakantie",
+        "from": "2025-07-05",
+        "to": "2025-08-17",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Herfstvakantie",
+        "from": "2025-10-11",
+        "to": "2025-10-19",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Kerstvakantie",
+        "from": "2025-12-20",
+        "to": "2026-01-04",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Voorjaarsvakantie",
+        "from": "2026-02-14",
+        "to": "2026-02-22",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Meivakantie",
+        "from": "2026-04-25",
+        "to": "2026-05-03",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2025-2026",
+        "name": "Zomervakantie",
+        "from": "2026-07-11",
+        "to": "2026-08-23",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Herfstvakantie",
+        "from": "2026-10-17",
+        "to": "2026-10-25",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Kerstvakantie",
+        "from": "2026-12-19",
+        "to": "2027-01-03",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Voorjaarsvakantie",
+        "from": "2027-02-13",
+        "to": "2027-02-21",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Meivakantie",
+        "from": "2027-04-24",
+        "to": "2027-05-02",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2026-2027",
+        "name": "Zomervakantie",
+        "from": "2027-07-24",
+        "to": "2027-09-05",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Herfstvakantie",
+        "from": "2027-10-23",
+        "to": "2027-10-31",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Kerstvakantie",
+        "from": "2027-12-25",
+        "to": "2028-01-09",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Voorjaarsvakantie",
+        "from": "2028-02-26",
+        "to": "2028-03-05",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Meivakantie",
+        "from": "2028-04-29",
+        "to": "2028-05-07",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2027-2028",
+        "name": "Zomervakantie",
+        "from": "2028-07-22",
+        "to": "2028-09-03",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Herfstvakantie",
+        "from": "2028-10-21",
+        "to": "2028-10-29",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Kerstvakantie",
+        "from": "2028-12-23",
+        "to": "2029-01-07",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Voorjaarsvakantie",
+        "from": "2029-02-10",
+        "to": "2029-02-18",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Meivakantie",
+        "from": "2029-04-28",
+        "to": "2029-05-06",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2028-2029",
+        "name": "Zomervakantie",
+        "from": "2029-07-14",
+        "to": "2029-08-26",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Herfstvakantie",
+        "from": "2029-10-13",
+        "to": "2029-10-21",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Kerstvakantie",
+        "from": "2029-12-22",
+        "to": "2030-01-06",
+        "compulsory": true
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Voorjaarsvakantie",
+        "from": "2030-02-23",
+        "to": "2030-03-03",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Meivakantie",
+        "from": "2030-04-27",
+        "to": "2030-05-05",
+        "compulsory": false
+      },
+      {
+        "schoolYear": "2029-2030",
+        "name": "Zomervakantie",
+        "from": "2030-07-06",
+        "to": "2030-08-18",
+        "compulsory": true
+      }
+    ]
+  }
+}

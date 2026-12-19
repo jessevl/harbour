@@ -1,0 +1,90 @@
+{
+  "$schema": "./care-kinds.schema.json",
+  "description": "The kinds of care: what each is called, its fixed hue, its line icon, whether it happens at a place or with people, and how it is written into the Care calendar (X-HARBOUR-CARE-KIND). Hues are fixed per family of kinds (docs/design/README.md): yellow for learning, green for childcare, brown for helpers, gray for home. Labels may hold {helpers} (the helpers' short names joined with \"and\": \"Oma and Opa\"), {helper} (the first helper's short name: \"Oma\") and {person} (one person's name). Generated into backend/internal/care/kinds/generated.go and frontend/src/generated/careKinds.ts by make gen; never write these ids or words by hand elsewhere (AGENTS.md).",
+  "kinds": [
+    {
+      "id": "school",
+      "ical": "SCHOOL",
+      "family": "learning",
+      "hue": "yellow",
+      "icon": "school",
+      "at": "place",
+      "placeKind": true,
+      "careDay": true,
+      "label": "School",
+      "short": "School"
+    },
+    {
+      "id": "pre",
+      "ical": "PRE",
+      "family": "learning",
+      "hue": "yellow",
+      "icon": "blocks",
+      "at": "place",
+      "placeKind": true,
+      "careDay": true,
+      "label": "Pre-school",
+      "short": "Pre-school"
+    },
+    {
+      "id": "day",
+      "ical": "DAY",
+      "family": "childcare",
+      "hue": "green",
+      "icon": "pram",
+      "at": "place",
+      "placeKind": true,
+      "careDay": true,
+      "label": "Daycare",
+      "short": "Daycare"
+    },
+    {
+      "id": "bso",
+      "ical": "BSO",
+      "family": "childcare",
+      "hue": "green",
+      "icon": "bag",
+      "at": "place",
+      "placeKind": true,
+      "careDay": true,
+      "label": "After-school care",
+      "short": "After-school"
+    },
+    {
+      "id": "helper-ours",
+      "ical": "HELPER-OURS",
+      "family": "helpers",
+      "hue": "brown",
+      "icon": "armchair",
+      "at": "helpers",
+      "placeKind": false,
+      "careDay": true,
+      "label": "{helpers} at ours",
+      "short": "{helper} at ours"
+    },
+    {
+      "id": "helper-theirs",
+      "ical": "HELPER-THEIRS",
+      "family": "helpers",
+      "hue": "brown",
+      "icon": "cottage",
+      "at": "helpers",
+      "placeKind": false,
+      "careDay": true,
+      "label": "At {helpers}’s",
+      "short": "At {helper}’s"
+    },
+    {
+      "id": "home",
+      "ical": "HOME",
+      "family": "home",
+      "hue": "gray",
+      "icon": "home",
+      "at": "adult",
+      "placeKind": false,
+      "careDay": false,
+      "label": "Home with a parent",
+      "short": "Home"
+    }
+  ]
+}

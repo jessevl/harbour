@@ -1,0 +1,16 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 03
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-03</p>
+<a href="javascript:alert(1)">plain</a>
+<a href="JAVASCRIPT:alert(2)">upper</a>
+<a href="jav&#x09;ascript:alert(3)">tab</a>
+<a href="jav&#x0A;ascript:alert(4)">newline</a>
+<a href="&#106;&#97;&#118;&#97;&#115;&#99;&#114;&#105;&#112;&#116;&#58;alert(5)">entities</a>
+<a href=" 	javascript:alert(6)">leading</a>
+<img src="javascript:alert(7)">
+<svg><a xlink:href="javascript:alert(8)">x</a></svg>
+<form action="javascript:alert(9)"><button formaction="javascript:alert(10)">go</button></form>

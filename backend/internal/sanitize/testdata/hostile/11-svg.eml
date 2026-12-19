@@ -1,0 +1,10 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 11
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-11</p>
+<svg onload="alert(1)"><script>alert(2)</script><foreignObject><p>fo</p></foreignObject><use xlink:href="https://evil.example/x.svg#x"/></svg>
+<img src="data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9ImFsZXJ0KDEpIj48L3N2Zz4=">
+<svg><a href="javascript:alert(3)"><text>click</text></a></svg>

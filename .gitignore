@@ -1,0 +1,62 @@
+# ===================
+# Harbour Monorepo
+# ===================
+
+# OS
+.DS_Store
+*.pem
+Thumbs.db
+
+# ── Backend ──
+# PocketBase data (SQLite database, uploaded files)
+backend/pb_data/
+# Compiled Go binary (and its Windows build and go test -c output)
+backend/harbour
+*.exe
+*.test
+# Backups
+backups/
+
+# ── Frontend ──
+frontend/node_modules
+frontend/dist/
+frontend/.pwa-dist/
+frontend/build/
+frontend/coverage/
+frontend/playwright-report/
+frontend/playwright/.cache/
+frontend/test-results/
+/test-results/
+frontend/e2e-results/
+frontend/.e2e-data*/
+frontend/.e2e-dist-*/
+frontend/.tanstack/
+npm-debug.log*
+*.tsbuildinfo
+
+# Env files (keep examples)
+.env*
+!.env.example
+!deploy/.env.example
+!frontend/.env.example
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs (Chromium's crashpad writes debug.log where the browser starts)
+*.log
+
+# Docker
+.docker/
+
+# Local package manager cache
+.npm-cache/
+
+frontend/e2e/.auth/
+
+# Local settings of coding tools
+.claude/

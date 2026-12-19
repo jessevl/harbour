@@ -1,0 +1,44 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 28
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8"><title>De Rozenhoek - nieuwsbrief</title>
+<style type="text/css">
+body { margin: 0; padding: 0; background-color: #f4f1ec; font-family: Georgia, serif }
+table { border-collapse: collapse }
+.wrap { width: 600px; background-color: #ffffff }
+.h2 { font-size: 20px; color: #234; margin: 0 0 8px 0 }
+@media only screen and (max-width: 620px) { .wrap { width: 100% !important } }
+@import url(https://fonts.example/f.css);
+</style></head>
+<body bgcolor="#f4f1ec" style="margin:0;padding:0">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f4f1ec"><tr><td align="center">
+<table class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" align="center">
+ <tr><td style="padding:16px 24px" bgcolor="#234567"><a href="https://school.example/?utm_source=newsletter&utm_medium=email"><img src="https://cdn.news.example/img/logo.png" width="160" height="40" alt="De Rozenhoek" style="display:block;border:0"></a></td></tr>
+ <tr><td background="https://cdn.news.example/img/hero-bg.jpg" style="background-image:url(https://cdn.news.example/img/hero.jpg);background-color:#cde;padding:32px 24px"><h1 style="font-size:28px;color:#ffffff;margin:0">MARKER-28 Sports day on Friday 13 November</h1></td></tr>
+ <tr><td style="padding:24px"><p class="h2">Dear parents,</p>
+  <p style="font-size:16px;line-height:24px;color:#333333;margin:0 0 12px 0">Group 5 has its sports day at <b>Sports park West</b>. Please bring a packed lunch and clothes that can get muddy.</p>
+  <table width="100%" cellpadding="8" cellspacing="0" border="0"><tr>
+   <td width="33%" valign="top" align="center"><img src="https://cdn.news.example/img/p1.jpg" width="160" height="120" alt="One"><br><span style="font-size:13px">One</span></td>
+   <td width="33%" valign="top" align="center"><img src="https://cdn.news.example/img/p2.jpg" width="160" height="120" alt="Two"><br><span style="font-size:13px">Two</span></td>
+   <td width="33%" valign="top" align="center"><img src="https://cdn.news.example/img/p3.jpg" width="160" height="120" alt="Three"><br><span style="font-size:13px">Three</span></td>
+  </tr><tr>
+   <td width="33%" valign="top" align="center"><img src="https://cdn.news.example/img/p4.jpg" width="160" height="120" alt="Four"></td>
+   <td width="33%" valign="top" align="center"><img src="https://cdn.news.example/img/p5.jpg" width="160" height="120" alt="Five"></td>
+   <td width="33%" valign="top" align="center"><img src="https://cdn.news.example/img/p6.jpg" width="160" height="120" alt="Six"></td>
+  </tr><tr>
+   <td width="33%" valign="top" align="center"><img src="https://cdn.news.example/img/p7.jpg" width="160" height="120" alt="Seven"></td>
+   <td width="33%" valign="top" align="center"><img src="https://cdn.news.example/img/p8.jpg" width="160" height="120" alt="Eight"></td>
+   <td width="33%" valign="top" align="center"><img src="https://cdn.news.example/img/p9.jpg" width="160" height="120" alt="Nine"></td>
+  </tr></table>
+  <p style="text-align:center"><a href="https://school.example/signup?utm_campaign=sports&fbclid=abc" style="background-color:#e8553f;color:#ffffff;padding:10px 18px;text-decoration:none;display:inline-block">Sign up</a></p>
+ </td></tr>
+ <tr><td style="padding:16px 24px;font-size:12px;color:#777777" bgcolor="#eeeeee">You get this because your child is at De Rozenhoek. <a href="https://school.example/unsubscribe">Unsubscribe</a>
+  <img src="https://track.example/open.gif?id=1" width="1" height="1" alt="" style="display:block">
+ </td></tr>
+</table></td></tr></table>
+</body></html>

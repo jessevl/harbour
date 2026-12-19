@@ -1,0 +1,15 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 22
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="alt"
+
+--alt
+Content-Type: text/plain
+
+Plain version MARKER-22-TEXT
+--alt
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-22-HTML</p><script>alert(1)</script><blockquote type="cite">MARKER-22-QUOTE</blockquote>
+--alt--

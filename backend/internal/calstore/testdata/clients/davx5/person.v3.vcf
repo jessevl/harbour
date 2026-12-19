@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//bitfire web engineering//vCard4Android ez-vcard/0.12
+UID:urn:uuid:4d3c2b1a-0f9e-4d8c-b7a6-958473625140
+FN:Willem de Vries
+N:de Vries;Willem;;;
+NICKNAME:Opa Willem
+TEL;TYPE=cell,pref:+31 6 98765432
+TEL;TYPE=home:070-123 45 67
+EMAIL;TYPE=home:Opa.Willem@Example.org
+ADR;TYPE=home:;;Dorpsstraat 1\, 2;Naaldwijk;;2671 EA;Netherlands
+BDAY:1952-10-04
+X-PHONETIC-FIRST-NAME:Willem
+REV:2026-10-15T10:15:00Z
+END:VCARD

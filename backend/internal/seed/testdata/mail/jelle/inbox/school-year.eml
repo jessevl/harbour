@@ -1,0 +1,62 @@
+From: De Rozenhoek school <info@rozenhoek.example>
+To: Jelle <jelle@harbour.test>, Mila <mila@harbour.test>
+Subject: School year 2026-2027: holidays and evenings
+Message-ID: <school-year-2026@rozenhoek.example>
+Date: Tue, 10 Nov 2026 07:30:00 +0100
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="schoolyear-boundary"
+
+--schoolyear-boundary
+Content-Type: text/plain; charset=utf-8
+
+Dear parents,
+
+The dates of the school year are attached as a calendar file. You can add the ones you need to your calendar.
+
+Kind regards, the office
+--schoolyear-boundary
+Content-Type: text/calendar; charset=utf-8; method=PUBLISH; name="school-year.ics"
+Content-Disposition: attachment; filename="school-year.ics"
+
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//De Rozenhoek//School planner//EN
+METHOD:PUBLISH
+X-WR-CALNAME:School year 2026-2027
+BEGIN:VEVENT
+UID:autumn-break-2026@rozenhoek.example
+DTSTAMP:20260901T080000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261025
+SUMMARY:Autumn break
+END:VEVENT
+BEGIN:VEVENT
+UID:parents-evening-2026@rozenhoek.example
+DTSTAMP:20260901T080000Z
+DTSTART;TZID=Europe/Amsterdam:20261124T193000
+DTEND;TZID=Europe/Amsterdam:20261124T210000
+SUMMARY:Parents' evening
+LOCATION:De Rozenhoek\, hall
+X-SCHOOL-CODE:PE1
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Parents evening
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:christmas-break-2026@rozenhoek.example
+DTSTAMP:20260901T080000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20270104
+SUMMARY:Christmas break
+END:VEVENT
+BEGIN:VEVENT
+UID:spring-break-2027@rozenhoek.example
+DTSTAMP:20260901T080000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270228
+SUMMARY:Spring break
+END:VEVENT
+END:VCALENDAR
+--schoolyear-boundary--

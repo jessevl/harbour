@@ -1,0 +1,255 @@
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000c001
+FN:Jelle
+N:Verbeek;Jelle;;;
+X-SEED-FOLDER:Our household
+X-HARBOUR-USER:{{jelle}}
+TEL;TYPE=cell:06 12345600
+EMAIL:jelle@harbour.test
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000c002
+FN:Mila
+N:Verbeek;Mila;;;
+X-SEED-FOLDER:Our household
+X-HARBOUR-USER:{{mila}}
+TEL;TYPE=cell:06 12345602
+EMAIL:mila@harbour.test
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000c003
+FN:Nina
+N:Verbeek;Nina;;;
+X-SEED-FOLDER:Our household
+X-HARBOUR-USER:{{nina}}
+BDAY:20170302
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000c004
+FN:Tim
+N:Verbeek;Tim;;;
+X-SEED-FOLDER:Our household
+X-HARBOUR-USER:{{tim}}
+BDAY:20190614
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000c005
+FN:Pip
+N:Verbeek;Pip;;;
+X-SEED-FOLDER:Relatives
+X-HARBOUR-USER:{{pip}}
+BDAY:20240120
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000c006
+FN:Opa Hans
+N:Verbeek;Hans;;;
+X-SEED-FOLDER:Relatives
+NICKNAME:Opa
+BDAY:1952-11-15
+TEL;TYPE=CELL:06 12345601
+EMAIL;TYPE=HOME:hans@verbeek.example
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000c007
+FN:Oma Rie
+N:Verbeek;Rie;;;
+X-SEED-FOLDER:Relatives
+NICKNAME:Oma
+BDAY:--05-20
+TEL;TYPE=cell:06 12345603
+EMAIL;TYPE=HOME:oma@verbeek.example
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b101
+FN:Wil de Vries
+N:de Vries;Wil;;;
+X-SEED-FOLDER:School and friends
+TEL;TYPE=cell:06 12345611
+EMAIL:wil@example.org
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b102
+FN:Silke de Vries
+N:de Vries;Silke;;;
+X-SEED-FOLDER:School and friends
+TEL;TYPE=cell:06 12345612
+EMAIL:silke@example.org
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b103
+FN:Linde de Vries
+N:de Vries;Linde;;;
+X-SEED-FOLDER:School and friends
+BDAY:20171202
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b001
+FN:The de Vries home
+N:The de Vries home;;;;
+X-SEED-FOLDER:School and friends
+KIND:group
+MEMBER:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b101
+MEMBER:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b102
+MEMBER:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b103
+X-HARBOUR-ROLE;X-MEMBER="urn:uuid:5f0b6c1e-0000-4000-8000-00000000b101":PARENT
+X-HARBOUR-ROLE;X-MEMBER="urn:uuid:5f0b6c1e-0000-4000-8000-00000000b102":PARENT
+X-HARBOUR-ROLE;X-MEMBER="urn:uuid:5f0b6c1e-0000-4000-8000-00000000b103":CHILD
+ADR:;;Lindelaan 4;Breda;;4811 AB;Netherlands
+X-HARBOUR-KNOWS-VIA;X-PERSON={{nina}}:same class as Linde
+NOTE:Linde loves drawing. Ring the side door\, the front bell is broken.
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b201
+FN:Koos Bakker
+EMAIL:koos@bakker.example
+N:Bakker;Koos;;;
+X-SEED-FOLDER:School and friends
+TEL;TYPE=cell:06 12345621
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b202
+FN:Amber Bakker
+N:Bakker;Amber;;;
+X-SEED-FOLDER:School and friends
+TEL;TYPE=cell:06 12345622
+EMAIL:amber@example.org
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b203
+FN:Faas Bakker
+N:Bakker;Faas;;;
+X-SEED-FOLDER:School and friends
+BDAY:20190322
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b002
+FN:The Bakker home
+N:The Bakker home;;;;
+X-SEED-FOLDER:School and friends
+KIND:group
+MEMBER:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b201
+MEMBER:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b202
+MEMBER:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b203
+X-HARBOUR-ROLE;X-MEMBER="urn:uuid:5f0b6c1e-0000-4000-8000-00000000b201":PARENT
+X-HARBOUR-ROLE;X-MEMBER="urn:uuid:5f0b6c1e-0000-4000-8000-00000000b202":PARENT
+X-HARBOUR-ROLE;X-MEMBER="urn:uuid:5f0b6c1e-0000-4000-8000-00000000b203":CHILD
+ADR:;;Parklaan 18;Breda;;4825 CD;Netherlands
+X-HARBOUR-KNOWS-VIA;X-PERSON={{tim}}:same football team as Faas
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b301
+FN:Yassine El Alaoui
+EMAIL:yassine@elalaoui.example
+N:El Alaoui;Yassine;;;
+X-SEED-FOLDER:School and friends
+TEL;TYPE=cell:06 12345631
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b302
+FN:Oumayra El Alaoui
+N:El Alaoui;Oumayra;;;
+X-SEED-FOLDER:School and friends
+TEL;TYPE=cell:06 12345632
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b303
+FN:Idris El Alaoui
+N:El Alaoui;Idris;;;
+X-SEED-FOLDER:School and friends
+BDAY:20170811
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b003
+FN:The El Alaoui home
+N:The El Alaoui home;;;;
+X-SEED-FOLDER:School and friends
+KIND:group
+MEMBER:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b301
+MEMBER:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b302
+MEMBER:urn:uuid:5f0b6c1e-0000-4000-8000-00000000b303
+X-HARBOUR-ROLE;X-MEMBER="urn:uuid:5f0b6c1e-0000-4000-8000-00000000b301":PARENT
+X-HARBOUR-ROLE;X-MEMBER="urn:uuid:5f0b6c1e-0000-4000-8000-00000000b302":PARENT
+X-HARBOUR-ROLE;X-MEMBER="urn:uuid:5f0b6c1e-0000-4000-8000-00000000b303":CHILD
+ADR:;;Oranjestraat 9;Breda;;4812 EF;Netherlands
+X-HARBOUR-KNOWS-VIA;X-PERSON={{nina}}:same class as Idris
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000d001
+FN:De Rozenhoek school
+EMAIL:info@rozenhoek.example
+N:De Rozenhoek school;;;;
+X-SEED-FOLDER:School and friends
+KIND:org
+ORG:De Rozenhoek school
+NOTE:Office. Group 5 and group 3.
+TEL;TYPE=work:076 1234567
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000d002
+FN:Eva Smit
+N:Smit;Eva;;;
+X-SEED-FOLDER:School and friends
+NOTE:Babysitter
+TEL;TYPE=cell:06 12345641
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000d003
+FN:Rolf Visser
+N:Visser;Rolf;;;
+X-SEED-FOLDER:School and friends
+TITLE:Group 5 teacher
+ORG:De Rozenhoek school
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000d004
+FN:Tara Jansen
+N:Jansen;Tara;;;
+X-SEED-FOLDER:School and friends
+TITLE:Swimming coach
+TEL;TYPE=cell:06 12345642
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000d005
+FN:Juf Marieke
+N:Dekker;Marieke;;;
+X-SEED-FOLDER:School and friends
+TITLE:Group 3 teacher
+ORG:De Rozenhoek school
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:5f0b6c1e-0000-4000-8000-00000000a001
+FN:VV Parkland
+EMAIL:jeugd@vvparkland.example
+N:VV Parkland;;;;
+X-SEED-FOLDER:Clubs
+KIND:org
+ORG:VV Parkland
+ADR:;;Sportlaan 1;Breda;;4814 GH;Netherlands
+TEL;TYPE=work:076 7654321
+END:VCARD

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harbour.local/shared/compose-vectors.schema.json",
+  "title": "Harbour compose vectors",
+  "description": "The compose set of a written mail: HTML or plain text in, the canonical HTML and the plain text out. The Go sanitizer (backend/internal/sanitize, Compose and ComposeText) and the TypeScript editor serializers (frontend/src/lib/richText.ts) must both reproduce every case.",
+  "type": "object",
+  "required": ["$schema", "description", "html", "text"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "html": {
+      "description": "HTML in: the canonical HTML and the plain text expected.",
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["name", "in", "html", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "in": { "type": "string" },
+          "html": { "type": "string" },
+          "text": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "text": {
+      "description": "Plain text in (a paste, a body saved without HTML, the original of a reply that had no HTML): the canonical HTML expected.",
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["name", "in", "html"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "in": { "type": "string" },
+          "html": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

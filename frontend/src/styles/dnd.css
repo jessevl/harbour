@@ -1,0 +1,19 @@
+/*
+ * @file dnd.css
+ * @description The states of a drag: the source dims to 40 %, a target that accepts the drop gets the coral-line ring and a soft fill, and a refused one a dashed neutral ring. No movement, so reduced motion changes nothing; coral marks the target because a drop is an action.
+ * Used by: every drag source and drop target (lib/dnd).
+ */
+html [data-drag-source='true'] {
+  opacity: 0.4;
+}
+
+html [data-dropping='true'] {
+  background: var(--coral-soft);
+  box-shadow: inset 0 0 0 1.5px var(--coral-line);
+}
+
+html [data-dropping='true'][data-refused='true'] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
+  cursor: not-allowed;
+}

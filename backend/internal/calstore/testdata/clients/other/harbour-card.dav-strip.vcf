@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:4.0
+PRODID:-//Some Client//EN
+UID:urn:uuid:9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+FN:Fatima Benali
+N:Benali;Fatima;;;
+EMAIL:fatima.benali@example.org
+TEL;TYPE=cell:06 12345678
+BDAY:--1202
+NOTE:Added by a phone
+END:VCARD

@@ -1,0 +1,30 @@
+From: De Rozenhoek nieuwsbrief <nieuwsbrief@rozenhoek.example>
+To: Jelle <jelle@harbour.test>
+Subject: Newsletter November
+Message-ID: <nieuwsbrief-nov@rozenhoek.example>
+Date: Fri, 06 Nov 2026 17:00:00 +0100
+List-Id: <nieuwsbrief.rozenhoek.example>
+List-Unsubscribe: <mailto:unsubscribe@rozenhoek.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="rozenhoek-nov"
+
+--rozenhoek-nov
+Content-Type: text/plain; charset=utf-8
+
+In this newsletter: on Friday 20 November we have a study day, and on Friday 4 December we celebrate Sinterklaas.
+
+--rozenhoek-nov
+Content-Type: text/html; charset=utf-8
+
+<!doctype html>
+<html><body>
+<h1>De Rozenhoek nieuwsbrief</h1>
+<p>In this newsletter: on Friday 20 November we have a study day, and on Friday 4 December we celebrate Sinterklaas.</p>
+<p><img src="https://images.rozenhoek.example/november/header.jpg" width="320" height="80" alt="Autumn at school"></p>
+<p><img src="https://images.rozenhoek.example/november/study-day.jpg" width="160" height="120" alt="Study day"></p>
+<p><img src="https://images.rozenhoek.example/november/sinterklaas.jpg" width="160" height="120" alt="Sinterklaas"></p>
+<p><a href="https://rozenhoek.example/read/nov">Read it online</a></p>
+<img src="https://track.rozenhoek.example/open.gif?u=seed" width="1" height="1" alt="">
+</body></html>
+
+--rozenhoek-nov--

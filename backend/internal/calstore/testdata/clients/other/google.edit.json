@@ -1,0 +1,13 @@
+{
+  "scope": "series",
+  "changes": {
+    "location": {
+      "from": "",
+      "to": "Office"
+    },
+    "transp": {
+      "from": "opaque",
+      "to": "transparent"
+    }
+  }
+}

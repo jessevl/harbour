@@ -1,0 +1,11 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 04
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-04</p>
+<a href="data:text/html,<script>alert(1)</script>">data</a>
+<a href="data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==">b64</a>
+<a href="vbscript:msgbox(1)">vb</a>
+<img src="data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==">

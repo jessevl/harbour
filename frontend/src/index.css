@@ -1,0 +1,133 @@
+/*
+ * @file index.css
+ * @description Global styles: Tailwind, the Geist and Literata fonts, Frameer's tokens and base styles, then the motion kit, density tokens, hues, shell fallbacks, paper and print rules (Frameer's, then Harbour's), Harbour's phone chrome and brand motion. Tokens live in Frameer; the one Harbour adds is `--font-reading`.
+ */
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/literata';
+@import '../frameer/src/styles/tokens.css';
+@import '../frameer/src/styles/ai.css';
+@import '../frameer/src/styles/base.css';
+@import '../frameer/src/styles/reading.css';
+@import '../frameer/src/styles/hues.css';
+@import '../frameer/src/styles/motion.css';
+@import '../frameer/src/styles/suite-mark.css';
+@import '../frameer/src/styles/density.css';
+@import '../frameer/src/styles/shell.css';
+@import '../frameer/src/styles/phone.css';
+@import '../frameer/src/styles/signin.css';
+@import '../frameer/src/styles/parts.css';
+@import './styles/dnd.css';
+@import './styles/phone-chrome.css';
+@import './styles/slide-days.css';
+@import '../frameer/src/styles/empty.css';
+@import '../frameer/src/styles/clay.css';
+@import '../frameer/src/styles/paper.css';
+@import '../frameer/src/styles/print.css';
+@import './styles/print.css';
+@import './brand/brand.css';
+@source '../frameer/src';
+
+/* Form controls (the row checkboxes, scrollbars) draw in the dark theme's colours. */
+html.dark { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* Frameer's toasts sit at the foot of the window on a desktop (the docked bar is at the top; the offset keeps them above the grid's status line, never on its text, and out of the working hours) and above the tab bar on a phone. */
+:root { --toast-offset: 56px; }
+/* On a desktop the stack is pinned from the middle of the window, so it shrinks to half of it and wrapped "Wed 9 / Dec 14:00": let it be as wide as its words (a line of them), and keep it clear of the panel's sheet. */
+@media (min-width: 768px) {
+  div:has(> [data-testid='toast']) { width: max-content; max-width: min(40rem, calc(100vw - 2rem)); }
+}
+@media (max-width: 767px) {
+  :root { --toast-offset: 124px; }
+  /* The date and time come on a line of their own (toastPolicy puts the line break in the message). */
+  [data-testid='toast'] > span.flex-1 { white-space: pre-line; }
+  /* Frameer's toast stack is only pinned on the right, so on a phone it shrinks to its narrowest word: give it the width between the margins. */
+  div:has(> [data-testid='toast']) { left: 1rem; right: 1rem; translate: 0 0 !important; max-width: none; }
+}
+
+/* The calendar's side panel is a sheet over the week (Frameer's overlay mode, forced on for the calendar: shell/sections.ts), not a column the week gives way to. It sits under the docked bar, so the toolbar keeps its labels and its tools, with a shadow instead of a scrim; the week behind it is not dimmed and a press on it closes the sheet. CalendarPage marks the side (`data-panel-side`) so it never covers the event being edited. Its divider lies along the edge that faces the week: the left one, or the right one while the sheet is on the left. The sheet clips nothing (the divider's strip may reach past it); its scrolling body rounds its own lower corners. */
+[data-testid='side-panel-overlay'] { pointer-events: none; }
+[data-testid='side-panel-overlay'] > [data-testid='side-panel-scrim'] { display: none; }
+[data-testid='side-panel-overlay'] > aside[data-overlay] {
+  pointer-events: auto;
+  top: calc(var(--bar-height, 56px) + 11px);
+  right: 12px;
+  bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-float);
+}
+[data-testid='side-panel-overlay'] > aside[data-overlay] > #side-panel-body {
+  border-bottom-left-radius: var(--radius-card);
+  border-bottom-right-radius: var(--radius-card);
+}
+html[data-panel-side='left'] [data-testid='side-panel-overlay'] > aside[data-overlay] { right: auto; left: var(--panel-left, 12px); }
+html[data-panel-side='left'] [data-testid='side-panel-overlay'] > aside[data-overlay] > [data-pane-separator],
+html[data-panel-side='left'] [data-testid='side-panel-overlay'] > aside[data-overlay] > [data-pane-separator] > [data-sep-line] { left: auto; right: 0; }
+
+/* One toast style (Frameer's tinted one, on the paper). The seconds left beside Undo are set apart from the word: "Undo 9", not "Undo9". */
+[data-testid='toast'] button > span.tabular-nums { margin-left: 0.375rem; }
+
+/* The phone's header floats over the stage (AppShell); its large title does not scroll with the list, so it leaves with the first pixels of scroll (gone by a quarter of the collapse) and rises with the content instead of fading in place under it. */
+.phone-top .fr-lt {
+  opacity: calc(1 - var(--title-p, 0) * 4);
+  transform: translateY(calc(var(--title-p, 0) * -56px));
+}
+
+/* The overlay itself takes no presses (content under the large title stays reachable); the header's own controls do. */
+.phone-top button,
+.phone-top a,
+.phone-top [role='toolbar'] {
+  pointer-events: auto;
+}
+
+/* The row of an event just added lights up in the selection colour and fades (the phone's day list). */
+@keyframes row-fresh { from { background-color: var(--coral-soft); } to { background-color: transparent; } }
+.row-fresh { animation: row-fresh 2.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .row-fresh { animation: none; background-color: var(--coral-soft); } }
+
+/* The date sheet on a phone (Frameer's DatePopover) draws its Today / Tomorrow / Next Monday chips 8 px from the screen's edge, tighter than the days under them; they get the days' margin. */
+@media (max-width: 767px) {
+  [role='dialog'].absolute.bottom-0 > .grid.grid-cols-3 {
+    margin-inline: 8px;
+  }
+}
+
+/* The phone's event sheet has its title in the sheet's own bar (Frameer's MobileSheet); the panel's heading row under it holds only a screen-reader copy of the title, so it draws no padding and no second rule. */
+@media (max-width: 767px) {
+  [role='dialog'] div.flex-shrink-0.border-b:has(> .sr-only:only-child) {
+    border-bottom-width: 0;
+    padding: 0;
+  }
+}
+
+/* A thread that is leaving the list (lib/leaving): its row and its open pane are gone in the press's own frame, before React has drawn the list without it. */
+[data-leaving] {
+  display: none !important;
+}
+
+/* The search field's clear button (the browser draws it blue in Chromium and Safari): the normal ink, drawn from a mask so it follows the theme. */
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  cursor: pointer;
+  background-color: var(--ink-2);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3.5 3.5l9 9M12.5 3.5l-9 9'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3.5 3.5l9 9M12.5 3.5l-9 9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+input[type='search']::-webkit-search-cancel-button:hover {
+  background-color: var(--ink);
+}
+
+/* A rich editor whose page text is not empty (a word still being composed on Android is not in Slate's text yet) hides its placeholder: ui/rich/KeyboardCatch marks it. Slate draws the placeholder with an inline `display`, hence the !important; it keeps its room, so the editor's height does not jump. */
+[data-has-text] [data-slate-placeholder] { visibility: hidden !important; }

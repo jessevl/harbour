@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harbour recurrence vectors",
+  "description": "Cases that backend/internal/recur must reproduce. Each case expands one calendar object for a window of instants and lists the instances it must return, in order.",
+  "type": "object",
+  "required": ["$schema", "description", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string", "minLength": 1 },
+    "cases": {
+      "type": "array",
+      "minItems": 25,
+      "items": { "$ref": "#/$defs/case" }
+    }
+  },
+  "$defs": {
+    "instant": {
+      "description": "An RFC 3339 date-time with a numeric offset or Z.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "instantOrDate": {
+      "oneOf": [{ "$ref": "#/$defs/instant" }, { "$ref": "#/$defs/date" }]
+    },
+    "case": {
+      "type": "object",
+      "required": ["name", "zone", "ics", "window", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "description": "One line, present tense; unique." },
+        "zone": { "type": "string", "pattern": "^[A-Za-z_]+/[A-Za-z_]+$", "description": "The display zone (IANA): floating times and all-day dates are placed in it." },
+        "notes": { "type": "string" },
+        "ics": {
+          "type": "string",
+          "pattern": "^BEGIN:VCALENDAR\r\n[\\s\\S]*END:VCALENDAR\r\n$",
+          "description": "A whole calendar object resource: the master VEVENT and any overrides with the same UID, CRLF line endings."
+        },
+        "window": {
+          "type": "object",
+          "required": ["from", "to"],
+          "additionalProperties": false,
+          "properties": {
+            "from": { "$ref": "#/$defs/instant" },
+            "to": { "$ref": "#/$defs/instant" }
+          }
+        },
+        "closedDays": {
+          "description": "Dates on which an X-HARBOUR-TERM-ONLY event does not happen (the term-time source).",
+          "type": "array",
+          "items": { "$ref": "#/$defs/date" },
+          "uniqueItems": true
+        },
+        "expect": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/instance" }
+        }
+      }
+    },
+    "instance": {
+      "type": "object",
+      "required": ["recurrenceId", "start", "end", "override"],
+      "additionalProperties": false,
+      "properties": {
+        "recurrenceId": { "$ref": "#/$defs/instantOrDate", "description": "The original start of the instance, in the master's zone (a date for all-day events)." },
+        "start": { "$ref": "#/$defs/instantOrDate", "description": "In the event's own zone with its offset; Z for UTC events; a date for all-day events." },
+        "end": { "$ref": "#/$defs/instantOrDate", "description": "As start; exclusive for all-day events." },
+        "override": { "type": "boolean", "description": "True when a RECURRENCE-ID component supplies the instance." },
+        "status": { "const": "cancelled" },
+        "orphan": { "const": true, "description": "An override whose RECURRENCE-ID matches no instance of the rule." }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 16
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-16</p>
+<a href="https://us1.list-manage.com/track/click?u=1&id=2&e=3">mailchimp</a>
+<a href="https://nam01.safelinks.protection.outlook.com/?url=https%3A%2F%2Fschool.example%2Fletter&data=05%7C01">outlook wrapper</a>
+<a href="https://www.google.com/url?q=https://club.example/news&sa=D&ust=1">google</a>
+<a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fpage.example%2Fp&h=AT0">facebook</a>
+<a href="https://shop.example/a?utm_source=n&utm_medium=e&mc_eid=1&fbclid=2&gclid=3&keep=1">params</a>
+<a href="https://plain.example/page?x=1">untouched</a>

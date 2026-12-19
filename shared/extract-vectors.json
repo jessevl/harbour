@@ -1,0 +1,3859 @@
+{
+  "$schema": "./extract-vectors.schema.json",
+  "description": "Mail findings (events, invitations and calendar files) and tray classification, English and Dutch, from real-shaped letters: the seed's school letter, study day, sign-ups, what to bring, the car-pool thread. Closures, sign-ups and bring notes are no findings, so a letter that only says so expects none, and the sentences that say so make no event either. Run by go test in backend/internal/extract (findings, rollup) and backend/internal/mail (tray, forPeople). The rules these cases pin are written out in the header of backend/internal/extract/extract.go. When a rule and a case disagree, the case wins; change a case only with a note saying why.",
+  "context": {
+    "tz": "Europe/Amsterdam",
+    "me": "jelle",
+    "people": [
+      {
+        "id": "jelle",
+        "name": "Jelle",
+        "role": "adult",
+        "group": null,
+        "addresses": [
+          "jelle@example.org"
+        ]
+      },
+      {
+        "id": "mila",
+        "name": "Mila",
+        "role": "adult",
+        "group": null,
+        "addresses": [
+          "mila@example.org"
+        ]
+      },
+      {
+        "id": "nina",
+        "name": "Nina",
+        "role": "kid",
+        "group": "5",
+        "addresses": []
+      },
+      {
+        "id": "tim",
+        "name": "Tim",
+        "role": "kid",
+        "group": "3",
+        "addresses": []
+      },
+      {
+        "id": "pip",
+        "name": "Pip",
+        "role": "kid",
+        "group": null,
+        "addresses": []
+      },
+      {
+        "id": "oma",
+        "name": "Oma Rie",
+        "role": "contact",
+        "group": null,
+        "addresses": []
+      },
+      {
+        "id": "opa",
+        "name": "Opa Hans",
+        "role": "contact",
+        "group": null,
+        "addresses": []
+      }
+    ],
+    "places": [
+      {
+        "ref": "urn:uuid:de-rozenhoek",
+        "name": "De Rozenhoek",
+        "aliases": [
+          "De Rozenhoek school",
+          "CBS De Rozenhoek"
+        ],
+        "kind": "school",
+        "children": [
+          "nina",
+          "tim"
+        ]
+      },
+      {
+        "ref": "urn:uuid:vv-parkland",
+        "name": "VV Parkland",
+        "aliases": [],
+        "kind": "club",
+        "children": [
+          "tim"
+        ]
+      },
+      {
+        "ref": "urn:uuid:het-speelhoek",
+        "name": "Het Speelhoek",
+        "aliases": [],
+        "kind": "daycare",
+        "children": [
+          "pip"
+        ]
+      },
+      {
+        "ref": "urn:uuid:de-berkhof",
+        "name": "De Berkhof",
+        "aliases": [
+          "BSO De Berkhof"
+        ],
+        "kind": "after-school",
+        "children": [
+          "nina",
+          "tim"
+        ]
+      },
+      {
+        "ref": "urn:uuid:de-vries",
+        "name": "The de Vries home",
+        "aliases": [
+          "the de Vries home",
+          "Linde's"
+        ],
+        "kind": "home",
+        "children": []
+      },
+      {
+        "ref": "urn:uuid:bakker",
+        "name": "The Bakker home",
+        "aliases": [
+          "the Bakker home"
+        ],
+        "kind": "home",
+        "children": []
+      },
+      {
+        "ref": "urn:uuid:el-alaoui",
+        "name": "The El Alaoui home",
+        "aliases": [
+          "the El Alaoui home"
+        ],
+        "kind": "home",
+        "children": []
+      }
+    ],
+    "senders": [
+      {
+        "address": "info@rozenhoek.example",
+        "name": "De Rozenhoek school",
+        "kind": "org",
+        "folder": "school",
+        "place": "urn:uuid:de-rozenhoek",
+        "home": null,
+        "knowsVia": []
+      },
+      {
+        "address": "nieuwsbrief@rozenhoek.example",
+        "name": "De Rozenhoek nieuwsbrief",
+        "kind": "org",
+        "folder": "school",
+        "place": "urn:uuid:de-rozenhoek",
+        "home": null,
+        "knowsVia": []
+      },
+      {
+        "address": "juf.marieke@rozenhoek.example",
+        "name": "Juf Marieke",
+        "kind": "person",
+        "folder": "school",
+        "place": null,
+        "home": null,
+        "knowsVia": [
+          "nina"
+        ]
+      },
+      {
+        "address": "juf.ans@rozenhoek.example",
+        "name": "Juf Ans",
+        "kind": "person",
+        "folder": "school",
+        "place": null,
+        "home": null,
+        "knowsVia": [
+          "tim"
+        ]
+      },
+      {
+        "address": "jeugd@vvparkland.example",
+        "name": "VV Parkland",
+        "kind": "org",
+        "folder": "clubs",
+        "place": "urn:uuid:vv-parkland",
+        "home": null,
+        "knowsVia": []
+      },
+      {
+        "address": "planning@speelhoek.example",
+        "name": "Het Speelhoek",
+        "kind": "org",
+        "folder": "school",
+        "place": "urn:uuid:het-speelhoek",
+        "home": null,
+        "knowsVia": []
+      },
+      {
+        "address": "info@berkhof.example",
+        "name": "De Berkhof",
+        "kind": "org",
+        "folder": "school",
+        "place": "urn:uuid:de-berkhof",
+        "home": null,
+        "knowsVia": []
+      },
+      {
+        "address": "wil@example.org",
+        "name": "Wil de Vries",
+        "kind": "person",
+        "folder": "school",
+        "place": null,
+        "home": "urn:uuid:de-vries",
+        "knowsVia": [
+          "nina"
+        ]
+      },
+      {
+        "address": "silke@example.org",
+        "name": "Silke de Vries",
+        "kind": "person",
+        "folder": "school",
+        "place": null,
+        "home": "urn:uuid:de-vries",
+        "knowsVia": [
+          "nina"
+        ]
+      },
+      {
+        "address": "koos@bakker.example",
+        "name": "Koos Bakker",
+        "kind": "person",
+        "folder": "clubs",
+        "place": null,
+        "home": "urn:uuid:bakker",
+        "knowsVia": [
+          "tim"
+        ]
+      },
+      {
+        "address": "amber@example.org",
+        "name": "Amber Bakker",
+        "kind": "person",
+        "folder": "clubs",
+        "place": null,
+        "home": "urn:uuid:bakker",
+        "knowsVia": [
+          "tim"
+        ]
+      },
+      {
+        "address": "yassine@elalaoui.example",
+        "name": "Yassine El Alaoui",
+        "kind": "person",
+        "folder": "school",
+        "place": null,
+        "home": "urn:uuid:el-alaoui",
+        "knowsVia": [
+          "nina"
+        ]
+      },
+      {
+        "address": "mila@example.org",
+        "name": "Mila",
+        "kind": "person",
+        "folder": "household",
+        "place": null,
+        "home": null,
+        "knowsVia": []
+      },
+      {
+        "address": "jelle@example.org",
+        "name": "Jelle",
+        "kind": "person",
+        "folder": "household",
+        "place": null,
+        "home": null,
+        "knowsVia": []
+      }
+    ],
+    "events": [
+      {
+        "id": "ev-football",
+        "uid": "football-tim@harbour",
+        "summary": "Football",
+        "start": "2026-09-02T16:45:00",
+        "end": "2026-09-02T18:15:00",
+        "rrule": "FREQ=WEEKLY;BYDAY=WE",
+        "for": [
+          "tim"
+        ],
+        "car": false
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "h2-sports-day",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-09T08:12:00+01:00",
+          "subject": "Sports day on Friday 13 November",
+          "headers": {},
+          "text": "Dear parents,\n\nOn Friday 13 November group 5 has its sports day at Sports park West. We start at 09:00 and finish around 14:30. Please bring your child to the park by 08:45.\n\nChildren need a packed lunch, a water bottle and clothes that can get muddy. If you can help as a parent at one of the games, reply to this mail.\n\nKind regards, the group 5 team",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "has its sports day at Sports park West",
+            "state": "offered",
+            "title": "Sports day",
+            "start": "2026-11-13T09:00:00",
+            "end": "2026-11-13T14:30:00",
+            "allDay": false,
+            "place": {
+              "ref": null,
+              "text": "Sports park West"
+            },
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": "08:45",
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you",
+        "forPeople": [
+          "nina"
+        ]
+      },
+      "note": "The drop-off is the event's arriveBy; what to bring is one note on the sports day (Harbour keeps no lists); the third finding is the sign-up."
+    },
+    {
+      "name": "h2-sportdag",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-09T08:12:00+01:00",
+          "subject": "Sportdag op vrijdag 13 november",
+          "headers": {},
+          "text": "Beste ouders,\n\nOp vrijdag 13 november heeft groep 5 sportdag op Sportpark West. We beginnen om 9.00 uur en zijn rond 14.30 uur klaar. Wilt u uw kind uiterlijk 8.45 uur naar het sportpark brengen?\n\nGeef uw kind een lunchpakket, een drinkfles en kleren die vies mogen worden mee. Wilt u als hulpouder helpen bij een van de spellen? Reageer dan op deze mail.\n\nMet vriendelijke groet, het team van groep 5",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "heeft groep 5 sportdag op Sportpark West",
+            "state": "offered",
+            "title": "Sportdag",
+            "start": "2026-11-13T09:00:00",
+            "end": "2026-11-13T14:30:00",
+            "allDay": false,
+            "place": {
+              "ref": null,
+              "text": "Sportpark West"
+            },
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": "08:45",
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you",
+        "forPeople": [
+          "nina"
+        ]
+      },
+      "note": "The Dutch twin. \"Geef uw kind ... mee\" brackets the object; the parts keep the letter's order and all go on the event, food or not (no Groceries)."
+    },
+    {
+      "name": "study-day",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-02T10:00:00+01:00",
+          "subject": "Study day on Friday 20 November",
+          "headers": {},
+          "text": "Dear parents,\n\nOn Friday 20 November the teachers have a study day. The school is closed and all children are free that day. De Berkhof is open as usual.\n\nBest wishes,\nDe Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "family",
+        "forPeople": []
+      },
+      "note": "The second sentence repeats the closure for the same day and is merged. A closure is no finding, so nothing is offered and the letter is Family, not Needs you."
+    },
+    {
+      "name": "studiedag",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-02T10:05:00+01:00",
+          "subject": "Studiedag vrijdag 20 november",
+          "headers": {},
+          "text": "Beste ouders,\n\nOp vrijdag 20 november is er een studiedag voor het team. Alle kinderen zijn die dag vrij. De Berkhof is gewoon open.\n\nMet vriendelijke groet,\nDirectie De Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "family"
+      },
+      "note": "A closure is no finding, so nothing is offered and the letter is Family, not Needs you."
+    },
+    {
+      "name": "christmas-holidays",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-04T09:00:00+01:00",
+          "subject": "Christmas holidays",
+          "headers": {},
+          "text": "Dear parents,\n\nThe Christmas holidays run from Saturday 19 December to Sunday 3 January. School starts again on Monday 4 January.\n\nDe Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "family"
+      },
+      "note": "A closure is no finding, so nothing is offered and the letter is Family, not Needs you."
+    },
+    {
+      "name": "kerstvakantie",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-04T09:05:00+01:00",
+          "subject": "Kerstvakantie",
+          "headers": {},
+          "text": "Beste ouders,\n\nDe kerstvakantie is van zaterdag 19 december tot en met zondag 3 januari. Maandag 4 januari begint de school weer.\n\nDirectie De Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "family"
+      },
+      "note": "A closure is no finding, so nothing is offered and the letter is Family, not Needs you."
+    },
+    {
+      "name": "staking",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-23T16:00:00+01:00",
+          "subject": "Staking donderdag 26 november",
+          "headers": {},
+          "text": "Beste ouders,\n\nOp donderdag 26 november staken de leerkrachten. De school is die dag dicht. Wilt u zelf opvang regelen?\n\nDirectie De Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "needs-you"
+      }
+    },
+    {
+      "name": "early-closing",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-12-07T09:00:00+01:00",
+          "subject": "Last day before the holidays",
+          "headers": {},
+          "text": "Dear parents,\n\nOn Friday 18 December school closes at 12:00. Children can be picked up from 12:00.\n\nDe Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "family"
+      },
+      "note": "A closure is read from the body only. \"Can be picked up\" has no actor who is the reader, so it makes no pick-up. A closure is no finding, so nothing is offered and the letter is Family, not Needs you."
+    },
+    {
+      "name": "sinterklaas-half-day",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-30T09:00:00+01:00",
+          "subject": "Sinterklaasfeest vrijdag 4 december",
+          "headers": {},
+          "text": "Beste ouders,\n\nOp vrijdag 4 december vieren we het sinterklaasfeest op school. Alle kinderen zijn om 12.00 uur vrij.\n\nDirectie De Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "vieren we het sinterklaasfeest op school",
+            "state": "offered",
+            "title": "Sinterklaasfeest",
+            "start": "2026-12-04",
+            "end": "2026-12-05",
+            "allDay": true,
+            "place": null,
+            "for": [
+              "nina",
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "A closure sentence without a date takes the date of the sentence before it; its time belongs to the closure, not to the event."
+    },
+    {
+      "name": "parents-evening",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Juf Marieke",
+            "address": "juf.marieke@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-05T15:00:00+01:00",
+          "subject": "Parents' evening",
+          "headers": {},
+          "text": "Dear parents of group 5,\n\nOn Wednesday 18 November there is a parents' evening at 19:30 in the group 5 classroom. We will talk about the plans for this year.\n\nMarieke",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "there is a parents' evening at 19:30",
+            "state": "offered",
+            "title": "Parents' evening",
+            "start": "2026-11-18T19:30:00",
+            "end": null,
+            "allDay": false,
+            "place": null,
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      }
+    },
+    {
+      "name": "ouderavond",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Juf Marieke",
+            "address": "juf.marieke@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-05T15:05:00+01:00",
+          "subject": "Ouderavond",
+          "headers": {},
+          "text": "Beste ouders,\n\nOp woensdag 18 november is er om 19.30 uur een ouderavond in het speellokaal. We vertellen dan over de plannen voor dit jaar.\n\nJuf Marieke",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "is er om 19.30 uur een ouderavond",
+            "state": "offered",
+            "title": "Ouderavond",
+            "start": "2026-11-18T19:30:00",
+            "end": null,
+            "allDay": false,
+            "place": null,
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "No group is named; the teacher's card knows us via Nina."
+    },
+    {
+      "name": "tienminutengesprekken",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Juf Marieke",
+            "address": "juf.marieke@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-02T12:00:00+01:00",
+          "subject": "Tienminutengesprekken",
+          "headers": {},
+          "text": "Beste ouders,\n\nIn de week van 23 november zijn de tienminutengesprekken. U kunt zich tot vrijdag 13 november inschrijven via de lijst bij de klas.\n\nJuf Marieke",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "needs-you"
+      },
+      "note": "\"In de week van\" names a week, not a day: no event."
+    },
+    {
+      "name": "school-trip",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Juf Marieke",
+            "address": "juf.marieke@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-02T13:00:00+01:00",
+          "subject": "School trip to the zoo",
+          "headers": {},
+          "text": "Dear parents,\n\nOn Tuesday 17 November group 5 goes on a school trip to Blijdorp Zoo. The bus leaves at 08:45 and we are back at 15:00. Please sign up as a driver or helper before Friday 6 November.\n\nMarieke",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "goes on a school trip to Blijdorp Zoo",
+            "state": "offered",
+            "title": "School trip",
+            "start": "2026-11-17T08:45:00",
+            "end": "2026-11-17T15:00:00",
+            "allDay": false,
+            "place": {
+              "ref": null,
+              "text": "Blijdorp Zoo"
+            },
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      }
+    },
+    {
+      "name": "schoolreisje",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Juf Ans",
+            "address": "juf.ans@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-02T13:10:00+01:00",
+          "subject": "Schoolreisje groep 3",
+          "headers": {},
+          "text": "Beste ouders,\n\nOp dinsdag 17 november gaat groep 3 op schoolreisje naar Diergaarde Blijdorp. We vertrekken om 8.45 uur en zijn om 15.00 uur terug. Opgeven als rijdende ouder kan tot vrijdag 6 november.\n\nJuf Ans",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "gaat groep 3 op schoolreisje naar Diergaarde Blijdorp",
+            "state": "offered",
+            "title": "Schoolreisje",
+            "start": "2026-11-17T08:45:00",
+            "end": "2026-11-17T15:00:00",
+            "allDay": false,
+            "place": {
+              "ref": null,
+              "text": "Diergaarde Blijdorp"
+            },
+            "for": [
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      }
+    },
+    {
+      "name": "excursie-meegeven",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Juf Ans",
+            "address": "juf.ans@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-09T12:00:00+01:00",
+          "subject": "Excursie kinderboerderij",
+          "headers": {},
+          "text": "Beste ouders van groep 3,\n\nOp donderdag 19 november gaan we met de klas naar de kinderboerderij. We vertrekken om 9.00 uur en zijn rond 12.00 uur terug op school. Geef uw kind laarzen en een regenjas mee.\n\nJuf Ans",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "gaan we met de klas naar de kinderboerderij",
+            "state": "offered",
+            "title": "Excursie",
+            "start": "2026-11-19T09:00:00",
+            "end": "2026-11-19T12:00:00",
+            "allDay": false,
+            "place": null,
+            "for": [
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "The title comes from the subject: the first sentence with a date has no event word of its own."
+    },
+    {
+      "name": "shoebox-no-event",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Juf Marieke",
+            "address": "juf.marieke@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-16T15:00:00+01:00",
+          "subject": "Crafts project",
+          "headers": {},
+          "text": "Dear parents,\n\nChildren need an empty shoebox on Monday 23 November for our crafts project.\n\nThank you!\nJuf Marieke",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "needs-you",
+        "forPeople": [
+          "nina"
+        ]
+      },
+      "note": "What to bring with no event in the mail and none in the calendar: event is null, so the finding offers Add to Drift instead of Add to the event, and has no reminder. The date has no time and no event word, so it makes no event; \"for\" comes from the teacher's card (knows Nina)."
+    },
+    {
+      "name": "schoenendoos-geen-afspraak",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Juf Ans",
+            "address": "juf.ans@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-16T15:10:00+01:00",
+          "subject": "Knutselen",
+          "headers": {},
+          "text": "Beste ouders,\n\nGraag een lege schoenendoos meegeven op maandag 23 november, voor ons knutselproject.\n\nBedankt!\nJuf Ans",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "needs-you",
+        "forPeople": [
+          "tim"
+        ]
+      },
+      "note": "The Dutch shoebox: \"Graag ... meegeven\" brackets the object. No event, so Add to Drift."
+    },
+    {
+      "name": "luizencontrole",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Juf Marieke",
+            "address": "juf.marieke@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-06T14:00:00+01:00",
+          "subject": "Luizencontrole",
+          "headers": {},
+          "text": "Beste ouders,\n\nNa de herfstvakantie is er op woensdag 11 november luizencontrole. Wilt u uw kind die dag zonder ingewikkelde vlechten naar school laten gaan?\n\nJuf Marieke",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "is er op woensdag 11 november luizencontrole",
+            "state": "offered",
+            "title": "Luizencontrole",
+            "start": "2026-11-11",
+            "end": "2026-11-12",
+            "allDay": true,
+            "place": null,
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "\"Na de herfstvakantie\": a holiday word after na, after, voor, before, tijdens or during is not a closure."
+    },
+    {
+      "name": "school-photographer",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-05T10:00:00+01:00",
+          "subject": "School photographer",
+          "headers": {},
+          "text": "Dear parents,\n\nThe school photographer visits on Tuesday 24 November. Brothers and sisters can be photographed together; please sign up at the office before Friday 20 November.\n\nDe Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "The school photographer visits on Tuesday 24 November",
+            "state": "offered",
+            "title": "School photographer",
+            "start": "2026-11-24",
+            "end": "2026-11-25",
+            "allDay": true,
+            "place": null,
+            "for": [
+              "nina",
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      }
+    },
+    {
+      "name": "library-groups",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-16T09:00:00+01:00",
+          "subject": "Library visit",
+          "headers": {},
+          "text": "Dear parents,\n\nOn Wednesday 25 November groups 3 and 5 visit the library from 10:00 to 11:30.\n\nDe Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "groups 3 and 5 visit the library from 10:00 to 11:30",
+            "state": "offered",
+            "title": "Library visit",
+            "start": "2026-11-25T10:00:00",
+            "end": "2026-11-25T11:30:00",
+            "allDay": false,
+            "place": null,
+            "for": [
+              "nina",
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "No event word anywhere: the title is the cleaned subject."
+    },
+    {
+      "name": "bibliotheek-groepen",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-16T09:05:00+01:00",
+          "subject": "Bezoek bibliotheek",
+          "headers": {},
+          "text": "Beste ouders,\n\nOp woensdag 25 november gaan groep 3 en 5 van 10.00 tot 11.30 uur naar de bibliotheek.\n\nDirectie De Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "gaan groep 3 en 5 van 10.00 tot 11.30 uur naar de bibliotheek",
+            "state": "offered",
+            "title": "Bezoek bibliotheek",
+            "start": "2026-11-25T10:00:00",
+            "end": "2026-11-25T11:30:00",
+            "allDay": false,
+            "place": null,
+            "for": [
+              "nina",
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      }
+    },
+    {
+      "name": "musical-numeric-date",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-16T09:30:00+01:00",
+          "subject": "Sint-musical",
+          "headers": {},
+          "text": "Beste ouders,\n\nOp vrijdag 27-11 is de Sint-musical om 18.30 uur in de aula. Iedereen is welkom!\n\nDirectie De Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "is de Sint-musical om 18.30 uur",
+            "state": "offered",
+            "title": "Sint-musical",
+            "start": "2026-11-27T18:30:00",
+            "end": null,
+            "allDay": false,
+            "place": null,
+            "for": [
+              "nina",
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "An event word inside a hyphenated compound gives the whole compound as the title."
+    },
+    {
+      "name": "bake-sale-numeric-date",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-16T09:40:00+01:00",
+          "subject": "Bake sale",
+          "headers": {},
+          "text": "Dear parents,\n\nThe bake sale is on 20/11 from 15:00 in the hall. All proceeds go to the new playground.\n\nDe Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "The bake sale is on 20/11 from 15:00",
+            "state": "offered",
+            "title": "Bake sale",
+            "start": "2026-11-20T15:00:00",
+            "end": null,
+            "allDay": false,
+            "place": null,
+            "for": [
+              "nina",
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      }
+    },
+    {
+      "name": "kerstviering-hulpouders",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-23T12:00:00+01:00",
+          "subject": "Kerstviering",
+          "headers": {},
+          "text": "Beste ouders,\n\nHulpouders gezocht voor de kerstviering op donderdag 17 december. Aanmelden kan bij juf Marieke.\n\nDirectie De Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "voor de kerstviering op donderdag 17 december",
+            "state": "offered",
+            "title": "Kerstviering",
+            "start": "2026-12-17",
+            "end": "2026-12-18",
+            "allDay": true,
+            "place": null,
+            "for": [
+              "nina",
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "One sign-up per message, its evidence the first sentence with a sign-up word."
+    },
+    {
+      "name": "past-date",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek school",
+            "address": "info@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-16T09:00:00+01:00",
+          "subject": "Thank you!",
+          "headers": {},
+          "text": "Dear parents,\n\nThank you for helping at the sports day on Friday 13 November. The photos are on the parents' portal.\n\nDe Rozenhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "family"
+      },
+      "note": "A date before the message is never a finding. Nothing asks anything, so a school letter stays in Family."
+    },
+    {
+      "name": "daycare-closed",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Het Speelhoek",
+            "address": "planning@speelhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-02T10:00:00+01:00",
+          "subject": "Closed on Friday 27 November",
+          "headers": {},
+          "text": "Dear parents,\n\nHet Speelhoek is closed on Friday 27 November for a team day.\n\nKind regards,\nHet Speelhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "family"
+      },
+      "note": "A closure is no finding, so nothing is offered and the letter is Family, not Needs you."
+    },
+    {
+      "name": "kinderdagverblijf-gesloten",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Het Speelhoek",
+            "address": "planning@speelhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-02T10:05:00+01:00",
+          "subject": "Gesloten op vrijdag 27 november",
+          "headers": {},
+          "text": "Beste ouders,\n\nHet Speelhoek is op vrijdag 27 november gesloten vanwege een teamdag.\n\nMet vriendelijke groet,\nHet Speelhoek",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "family"
+      },
+      "note": "A closure is no finding, so nothing is offered and the letter is Family, not Needs you."
+    },
+    {
+      "name": "bso-ophalen",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Berkhof",
+            "address": "info@berkhof.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-16T14:00:00+01:00",
+          "subject": "BSO woensdag 25 november",
+          "headers": {},
+          "text": "Beste ouders,\n\nWilt u Nina en Tim op woensdag 25 november om 15.00 uur zelf ophalen? De BSO is die middag gesloten.\n\nDe Berkhof",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "Wilt u Nina en Tim op woensdag 25 november om 15.00 uur zelf ophalen",
+            "state": "offered",
+            "title": "Nina en Tim ophalen",
+            "start": "2026-11-25T15:00:00",
+            "end": null,
+            "allDay": false,
+            "place": null,
+            "for": [
+              "jelle"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": "pickup",
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "A pick-up asked of the reader is for the reader; the children are in its title. \"Middag\" or \"afternoon\" in a closure is from 12:00."
+    },
+    {
+      "name": "match-bring",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "VV Parkland",
+            "address": "jeugd@vvparkland.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-12T18:00:00+01:00",
+          "subject": "Match on Saturday",
+          "headers": {},
+          "text": "Hi all,\n\nOn Saturday 14 November we play at home at 10:15. Please be there at 09:45. Don't forget shin pads and a water bottle!\n\nCoach Rolf",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "we play at home at 10:15",
+            "state": "offered",
+            "title": "Match",
+            "start": "2026-11-14T10:15:00",
+            "end": null,
+            "allDay": false,
+            "place": null,
+            "for": [
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": "09:45",
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "\"At home\" in lower case is not a place. The club's place gives Tim."
+    },
+    {
+      "name": "wedstrijd-vergeet",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "VV Parkland",
+            "address": "jeugd@vvparkland.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-12T18:05:00+01:00",
+          "subject": "Wedstrijd zaterdag",
+          "headers": {},
+          "text": "Hallo allemaal,\n\nZaterdag 14 november spelen we thuis om 10.15 uur. Verzamelen om 9.45 uur in de kantine. Vergeet je scheenbeschermers en bidon niet!\n\nTrainer Rolf",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "Zaterdag 14 november spelen we thuis om 10.15 uur",
+            "state": "offered",
+            "title": "Wedstrijd",
+            "start": "2026-11-14T10:15:00",
+            "end": null,
+            "allDay": false,
+            "place": null,
+            "for": [
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": "09:45",
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      }
+    },
+    {
+      "name": "training-weekly-from",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "VV Parkland",
+            "address": "jeugd@vvparkland.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-10T12:00:00+01:00",
+          "subject": "Nieuwe trainingstijden",
+          "headers": {},
+          "text": "Beste ouders,\n\nVanaf maandag 16 november is de training op donderdag van 17.00 tot 18.00 uur op het hoofdveld.\n\nVV Parkland",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "is de training op donderdag van 17.00 tot 18.00 uur",
+            "state": "offered",
+            "title": "Training",
+            "start": "2026-11-19T17:00:00",
+            "end": "2026-11-19T18:00:00",
+            "allDay": false,
+            "place": null,
+            "for": [
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": "FREQ=WEEKLY;BYDAY=TH",
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "\"Vanaf <date>\" with a weekday repeats weekly from the first such weekday on or after the date."
+    },
+    {
+      "name": "tournament",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "VV Parkland",
+            "address": "jeugd@vvparkland.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-16T12:00:00+01:00",
+          "subject": "Mini tournament",
+          "headers": {},
+          "text": "Hi all,\n\nOn Saturday 28 November there is a mini tournament at VV Parkland from 09:00 to 13:00. Each player brings a cake for the canteen.\n\nCoach Rolf",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "there is a mini tournament at VV Parkland from 09:00 to 13:00",
+            "state": "offered",
+            "title": "Tournament",
+            "start": "2026-11-28T09:00:00",
+            "end": "2026-11-28T13:00:00",
+            "allDay": false,
+            "place": {
+              "ref": "urn:uuid:vv-parkland",
+              "text": "VV Parkland"
+            },
+            "for": [
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "\"Each player brings\" is not a bring finding: one needs an imperative, a please, a request to the reader or \"need\"."
+    },
+    {
+      "name": "toernooi-taart",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "VV Parkland",
+            "address": "jeugd@vvparkland.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-16T12:05:00+01:00",
+          "subject": "Toernooi 28 november",
+          "headers": {},
+          "text": "Beste ouders,\n\nOp zaterdag 28 november is er een minitoernooi bij VV Parkland van 9.00 tot 13.00 uur. Graag een taart meenemen voor de kantine.\n\nVV Parkland",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "is er een minitoernooi bij VV Parkland",
+            "state": "offered",
+            "title": "Toernooi",
+            "start": "2026-11-28T09:00:00",
+            "end": "2026-11-28T13:00:00",
+            "allDay": false,
+            "place": {
+              "ref": "urn:uuid:vv-parkland",
+              "text": "VV Parkland"
+            },
+            "for": [
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "Event words match whole words only: \"minitoernooi\" is not \"toernooi\", so the title comes from the subject."
+    },
+    {
+      "name": "swimming-weekly-from",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Zwembad De Vijf",
+            "address": "planning@zwembad.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-04T09:00:00+01:00",
+          "subject": "New lesson time for Nina",
+          "headers": {},
+          "text": "Dear parent,\n\nFrom Monday 9 November Nina's swimming lesson is on Mondays at 17:00 instead of 16:30.\n\nZwembad De Vijf",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "Nina's swimming lesson is on Mondays at 17:00",
+            "state": "offered",
+            "title": "Swimming lesson",
+            "start": "2026-11-09T17:00:00",
+            "end": null,
+            "allDay": false,
+            "place": null,
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": "FREQ=WEEKLY;BYDAY=MO",
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "A time after \"instead of\" or \"in plaats van\" is ignored. A sender without a card is a person: Needs you."
+    },
+    {
+      "name": "dentist-request",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Mila",
+            "address": "mila@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-09T07:40:00+01:00",
+          "subject": "Can you take Tim to the dentist on Tuesday?",
+          "headers": {},
+          "text": "Hi love,\n\nCan you take Tim to the dentist on Tuesday at 16:00? I have a meeting until 16:30.\n\nx Mila",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "Can you take Tim to the dentist on Tuesday at 16:00",
+            "state": "offered",
+            "title": "Dentist",
+            "start": "2026-11-10T16:00:00",
+            "end": null,
+            "allDay": false,
+            "place": null,
+            "for": [
+              "jelle",
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "A request to the reader puts the reader in for."
+    },
+    {
+      "name": "tandarts-verzoek",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Mila",
+            "address": "mila@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-09T07:45:00+01:00",
+          "subject": "Tandarts dinsdag",
+          "headers": {},
+          "text": "Hoi schat,\n\nKun jij Tim dinsdag om 16.00 uur naar de tandarts brengen? Ik heb tot 16.30 uur een overleg.\n\nx Mila",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "Kun jij Tim dinsdag om 16.00 uur naar de tandarts brengen",
+            "state": "offered",
+            "title": "Tandarts",
+            "start": "2026-11-10T16:00:00",
+            "end": null,
+            "allDay": false,
+            "place": null,
+            "for": [
+              "jelle",
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "With an event word in the sentence, a drop-off verb does not make a drop-off title."
+    },
+    {
+      "name": "play-date-question",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Wil de Vries",
+            "address": "wil@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-09T07:02:00+01:00",
+          "subject": "Play date Saturday?",
+          "headers": {},
+          "text": "Hi Jelle,\n\nLinde keeps asking if Nina can come over this weekend. Saturday afternoon? We're home from about 13:00.\n\nWil",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "Saturday afternoon",
+            "state": "offered",
+            "title": "Play date",
+            "start": "2026-11-14T13:00:00",
+            "end": null,
+            "allDay": false,
+            "place": {
+              "ref": "urn:uuid:de-vries",
+              "text": "The de Vries home"
+            },
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you",
+        "forPeople": [
+          "nina"
+        ]
+      },
+      "note": "\"Come over\" puts the sender's home as the place of the message's events."
+    },
+    {
+      "name": "speelafspraak",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Yassine El Alaoui",
+            "address": "yassine@elalaoui.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-10T19:00:00+01:00",
+          "subject": "Speelafspraak woensdag",
+          "headers": {},
+          "text": "Hoi Jelle,\n\nIdris vraagt of Nina woensdag bij ons komt spelen. Ze is welkom vanaf 13.00 uur en rond 17.00 uur kan ze weer opgehaald worden.\n\nGroet, Yassine",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "of Nina woensdag bij ons komt spelen",
+            "state": "offered",
+            "title": "Speelafspraak",
+            "start": "2026-11-11T13:00:00",
+            "end": "2026-11-11T17:00:00",
+            "allDay": false,
+            "place": {
+              "ref": "urn:uuid:el-alaoui",
+              "text": "The El Alaoui home"
+            },
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "A passive \"opgehaald worden\" has no actor: no pick-up."
+    },
+    {
+      "name": "birthday-party",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Yassine El Alaoui",
+            "address": "yassine@elalaoui.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-10T20:00:00+01:00",
+          "subject": "Idris turns 8!",
+          "headers": {},
+          "text": "Hi Jelle and Mila,\n\nIdris turns 8 and we'd love Nina to come to his party on Saturday 21 November from 14:00 to 16:30 at our place. Please let us know by Wednesday 18 November if she can come.\n\nYassine",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "come to his party on Saturday 21 November",
+            "state": "offered",
+            "title": "Party",
+            "start": "2026-11-21T14:00:00",
+            "end": "2026-11-21T16:30:00",
+            "allDay": false,
+            "place": {
+              "ref": "urn:uuid:el-alaoui",
+              "text": "The El Alaoui home"
+            },
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      }
+    },
+    {
+      "name": "kinderfeestje",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Silke de Vries",
+            "address": "silke@example.org"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-12T20:30:00+01:00",
+          "subject": "Uitnodiging kinderfeestje Linde",
+          "headers": {},
+          "text": "Lieve Nina,\n\nLinde wordt 9 jaar en geeft een feestje op zaterdag 28 november van 13.00 tot 16.00 uur bij ons thuis. Laat je uiterlijk woensdag 25 november weten of je komt?\n\nGroetjes, Silke",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "geeft een feestje op zaterdag 28 november",
+            "state": "offered",
+            "title": "Feestje",
+            "start": "2026-11-28T13:00:00",
+            "end": "2026-11-28T16:00:00",
+            "allDay": false,
+            "place": {
+              "ref": "urn:uuid:de-vries",
+              "text": "The de Vries home"
+            },
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "An event word in the sentence wins over the subject's (\"kinderfeestje\")."
+    },
+    {
+      "name": "groceries-request",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Mila",
+            "address": "mila@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-09T16:30:00+01:00",
+          "subject": "On your way home?",
+          "headers": {},
+          "text": "Could you get milk, eggs and bread on the way home? We're out of coffee too.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "needs-you"
+      },
+      "note": "Harbour plans no groceries: a request to buy something makes no finding. The question to the reader still puts the thread in Needs you."
+    },
+    {
+      "name": "boodschappen",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Mila",
+            "address": "mila@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-09T16:35:00+01:00",
+          "subject": "Boodschappen",
+          "headers": {},
+          "text": "Kun je straks nog melk, eieren en brood halen?",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "needs-you"
+      },
+      "note": "\"Halen\" without \"op\" is buying, not a pick-up, and buying makes no finding. The question to the reader (\"Kun je ...?\") keeps it in Needs you."
+    },
+    {
+      "name": "swimming-tomorrow",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Mila",
+            "address": "mila@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-10T21:00:00+01:00",
+          "subject": "Tomorrow",
+          "headers": {},
+          "text": "Nina has swimming tomorrow at 16:30. She needs her swimming things.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "Nina has swimming tomorrow at 16:30",
+            "state": "offered",
+            "title": "Swimming",
+            "start": "2026-11-11T16:30:00",
+            "end": null,
+            "allDay": false,
+            "place": null,
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "The evening-before reminder (10 November 20:00) is before the message, so there is none."
+    },
+    {
+      "name": "shin-pads-football",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Mila",
+            "address": "mila@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-16T19:00:00+01:00",
+          "subject": "Football",
+          "headers": {},
+          "text": "Tim needs his shin pads for football on Wednesday. They are in the shed.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "football on Wednesday",
+            "state": "known",
+            "title": "Football",
+            "start": "2026-11-18T16:45:00",
+            "end": "2026-11-18T18:15:00",
+            "allDay": false,
+            "place": null,
+            "for": [
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": {
+              "event": "ev-football",
+              "recurrenceId": "2026-11-18T16:45:00",
+              "changes": {}
+            }
+          }
+        ],
+        "tray": "needs-you",
+        "forPeople": [
+          "tim"
+        ]
+      },
+      "note": "What to bring for an event already in the calendar: the event finding is known (the weekly football, whose instance gives the times), and the bring finding belongs to that instance, so Add to the event patches the occurrence. The object stops before \"for\"; \"his\" goes."
+    },
+    {
+      "name": "consultatiebureau",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Mila",
+            "address": "mila@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-16T20:00:00+01:00",
+          "subject": "Morgen",
+          "headers": {},
+          "text": "Pip heeft morgen om 9.30 uur een afspraak bij het consultatiebureau.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "een afspraak bij het consultatiebureau",
+            "state": "offered",
+            "title": "Consultatiebureau",
+            "start": "2026-11-17T09:30:00",
+            "end": null,
+            "allDay": false,
+            "place": null,
+            "for": [
+              "pip"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "A specific event word wins over a general one (afspraak, appointment, meeting, vergadering)."
+    },
+    {
+      "name": "hockey-next-wednesday",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Mila",
+            "address": "mila@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-12T08:00:00+01:00",
+          "subject": "Hockey",
+          "headers": {},
+          "text": "Tim has a hockey taster session next Wednesday at 17:00 at HC Parkland.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "hockey taster session next Wednesday at 17:00 at HC Parkland",
+            "state": "offered",
+            "title": "Hockey",
+            "start": "2026-11-18T17:00:00",
+            "end": null,
+            "allDay": false,
+            "place": {
+              "ref": null,
+              "text": "HC Parkland"
+            },
+            "for": [
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "\"Next Wednesday\" as the typed-entry grammar reads it. Football on that Wednesday does not match: another first word."
+    },
+    {
+      "name": "question-no-date",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Wil de Vries",
+            "address": "wil@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-15T10:00:00+01:00",
+          "subject": "Birthday",
+          "headers": {},
+          "text": "Hi Jelle,\n\nDo you think Nina would like to come to Linde's birthday? We haven't picked a day yet.\n\nWil",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "needs-you"
+      },
+      "note": "A question to the reader puts a family sender's mail in Needs you even without findings."
+    },
+    {
+      "name": "vraag-geen-datum",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Yassine El Alaoui",
+            "address": "yassine@elalaoui.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-15T10:00:00+01:00",
+          "subject": "Spelen",
+          "headers": {},
+          "text": "Hoi Jelle,\n\nHeeft Nina zin om een keer bij Idris te komen spelen? Laat je weten wanneer het jullie uitkomt?\n\nGroet, Yassine",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "needs-you"
+      },
+      "note": "A weak sign-up cue (\"laat je weten\") needs a deadline or an event in the message."
+    },
+    {
+      "name": "sick-today",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Mila",
+            "address": "mila@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-17T07:15:00+01:00",
+          "subject": "Nina",
+          "headers": {},
+          "text": "Nina is sick today, I'll stay home with her.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "needs-you"
+      },
+      "note": "\"Today\" without a time or an event word is not an event. (Sick days are care.)"
+    },
+    {
+      "name": "newsletter-bulk",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek nieuwsbrief",
+            "address": "nieuwsbrief@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-06T17:00:00+01:00",
+          "subject": "Newsletter November",
+          "headers": {
+            "List-Id": "<nieuwsbrief.rozenhoek.example>",
+            "List-Unsubscribe": "<mailto:unsubscribe@rozenhoek.example>"
+          },
+          "text": "In this newsletter: on Friday 20 November we have a study day, and on Friday 4 December we celebrate Sinterklaas.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "updates"
+      },
+      "note": "Automated mail goes to Updates and is not read for findings."
+    },
+    {
+      "name": "nieuwsbrief-bulk",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "De Rozenhoek nieuwsbrief",
+            "address": "nieuwsbrief@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-06T17:05:00+01:00",
+          "subject": "Nieuwsbrief november",
+          "headers": {
+            "Precedence": "bulk"
+          },
+          "text": "In deze nieuwsbrief: op vrijdag 20 november is er een studiedag en op vrijdag 4 december vieren we Sinterklaas.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "updates"
+      }
+    },
+    {
+      "name": "energy-statement",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Energy supplier",
+            "address": "noreply@energie.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-05T06:00:00+01:00",
+          "subject": "Your annual statement is ready",
+          "headers": {},
+          "text": "Your annual statement for Mill Lane 4 is ready. Payment will be collected on 1 December.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "updates"
+      }
+    },
+    {
+      "name": "out-of-office",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Juf Marieke",
+            "address": "juf.marieke@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-09T10:00:00+01:00",
+          "subject": "Afwezig: Re: vraag over de sportdag",
+          "headers": {
+            "Auto-Submitted": "auto-replied"
+          },
+          "text": "Ik ben tot maandag 16 november afwezig. Voor dringende zaken kunt u de administratie bellen.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "updates"
+      }
+    },
+    {
+      "name": "parcel-shipped",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Webshop",
+            "address": "orders@shop.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-10T11:00:00+01:00",
+          "subject": "Your order is on its way",
+          "headers": {},
+          "text": "Your parcel arrives on Thursday 12 November between 14:00 and 16:00.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "updates"
+      }
+    },
+    {
+      "name": "factuur",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Kinderopvang",
+            "address": "factuur@kinderopvang.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-01T06:00:00+01:00",
+          "subject": "Uw factuur november",
+          "headers": {},
+          "text": "Uw factuur voor november staat klaar. Het bedrag wordt op 1 december afgeschreven.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "updates"
+      }
+    },
+    {
+      "name": "doctor-confirmation",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Huisartsenpraktijk",
+            "address": "noreply@huisarts.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-09T12:00:00+01:00",
+          "subject": "Your appointment",
+          "headers": {},
+          "text": "Your appointment with Dr. Visser is on Thursday 12 November at 10:40.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "updates"
+      },
+      "note": "A known limit: transactional mail from a no-reply address goes to Updates, and Updates is not read for findings. A rule that moves the sender to Needs you makes it read."
+    },
+    {
+      "name": "imip-request",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Koos Bakker",
+            "address": "koos@bakker.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-10T21:00:00+01:00",
+          "subject": "Invitation: Football team BBQ @ Sat 21 Nov 17:00",
+          "headers": {},
+          "text": "Koos Bakker has invited you to Football team BBQ on Saturday 21 November at 17:00.",
+          "attachments": [],
+          "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example//Calendar//EN\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nUID:bbq-2026@bakker.example\r\nDTSTAMP:20261110T200000Z\r\nSEQUENCE:0\r\nDTSTART;TZID=Europe/Amsterdam:20261121T170000\r\nDTEND;TZID=Europe/Amsterdam:20261121T200000\r\nSUMMARY:Football team BBQ\r\nLOCATION:VV Parkland\r\nORGANIZER;CN=Koos Bakker:mailto:koos@bakker.example\r\nATTENDEE;CN=Jelle;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:jelle@example.org\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "invite",
+            "message": "m1",
+            "evidence": null,
+            "state": "offered",
+            "method": "REQUEST",
+            "uid": "bbq-2026@bakker.example",
+            "title": "Football team BBQ",
+            "start": "2026-11-21T17:00:00",
+            "end": "2026-11-21T20:00:00",
+            "organizer": "koos@bakker.example"
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "A message with an iMIP REQUEST or CANCEL is not read for other findings; the invitation is its finding."
+    },
+    {
+      "name": "imip-cancel",
+      "lang": "en",
+      "kind": "message",
+      "events": [
+        {
+          "id": "ev-football",
+          "uid": "football-tim@harbour",
+          "summary": "Football",
+          "start": "2026-09-02T16:45:00",
+          "end": "2026-09-02T18:15:00",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "for": [
+            "tim"
+          ],
+          "car": false
+        },
+        {
+          "id": "ev-bbq",
+          "uid": "bbq-2026@bakker.example",
+          "summary": "Football team BBQ",
+          "start": "2026-11-21T17:00:00",
+          "end": "2026-11-21T20:00:00",
+          "rrule": null,
+          "for": [
+            "jelle",
+            "tim"
+          ],
+          "car": false
+        }
+      ],
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Koos Bakker",
+            "address": "koos@bakker.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-18T09:00:00+01:00",
+          "subject": "Cancelled: Football team BBQ",
+          "headers": {},
+          "text": "Koos Bakker has cancelled Football team BBQ.",
+          "attachments": [],
+          "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example//Calendar//EN\r\nMETHOD:CANCEL\r\nBEGIN:VEVENT\r\nUID:bbq-2026@bakker.example\r\nDTSTAMP:20261110T200000Z\r\nSEQUENCE:0\r\nDTSTART;TZID=Europe/Amsterdam:20261121T170000\r\nDTEND;TZID=Europe/Amsterdam:20261121T200000\r\nSUMMARY:Football team BBQ\r\nLOCATION:VV Parkland\r\nORGANIZER;CN=Koos Bakker:mailto:koos@bakker.example\r\nATTENDEE;CN=Jelle;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:jelle@example.org\r\nSTATUS:CANCELLED\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "invite",
+            "message": "m1",
+            "evidence": null,
+            "state": "offered",
+            "method": "CANCEL",
+            "uid": "bbq-2026@bakker.example",
+            "title": "Football team BBQ",
+            "start": "2026-11-21T17:00:00",
+            "end": "2026-11-21T20:00:00",
+            "organizer": "koos@bakker.example"
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "A CANCEL is offered only for an event the reader stores with that UID."
+    },
+    {
+      "name": "imip-reply",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Amber Bakker",
+            "address": "amber@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-11T08:00:00+01:00",
+          "subject": "Accepted: Tim's birthday",
+          "headers": {},
+          "text": "Amber Bakker has accepted.",
+          "attachments": [],
+          "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example//Calendar//EN\r\nMETHOD:REPLY\r\nBEGIN:VEVENT\r\nUID:tim-birthday@harbour\r\nDTSTAMP:20261111T070000Z\r\nSEQUENCE:0\r\nORGANIZER:mailto:jelle@example.org\r\nATTENDEE;CN=Amber Bakker;PARTSTAT=ACCEPTED:mailto:amber@example.org\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "updates"
+      },
+      "note": "A REPLY updates the attendee on the organizer's event without a finding (compose.md, Invitations)."
+    },
+    {
+      "name": "forwarded-letter",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Mila",
+            "address": "mila@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-09T09:00:00+01:00",
+          "subject": "Fwd: School trip to the zoo",
+          "headers": {},
+          "text": "Can you sign up? I can't on Fridays.\n\n---------- Forwarded message ---------\nFrom: Juf Marieke <juf.marieke@rozenhoek.example>\nDate: Mon, 2 Nov 2026 at 13:00\nSubject: School trip to the zoo\nTo: Mila <mila@example.org>\n\nDear parents,\n\nOn Tuesday 17 November group 5 goes on a school trip to Blijdorp Zoo. The bus leaves at 08:45 and we are back at 15:00. Please sign up as a driver or helper before Friday 13 November.\n\nMarieke",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "goes on a school trip to Blijdorp Zoo",
+            "state": "offered",
+            "title": "School trip",
+            "start": "2026-11-17T08:45:00",
+            "end": "2026-11-17T15:00:00",
+            "allDay": false,
+            "place": {
+              "ref": null,
+              "text": "Blijdorp Zoo"
+            },
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": null
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "A forwarded block is read (its header lines are not); quoted replies are not. Of several sign-up sentences the first with a deadline is the evidence."
+    },
+    {
+      "name": "reply-quoted",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Wil de Vries",
+            "address": "wil@example.org"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-09T07:35:00+01:00",
+          "subject": "Re: Play date Saturday?",
+          "headers": {},
+          "text": "Great, see you then!\n\nOn Mon 9 Nov 2026 at 07:21, Jelle wrote:\n> Saturday works! Nina can come at 14:00, and I'll pick her up around 17:00.",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [],
+        "tray": "family"
+      },
+      "note": "Quoted text is never read. Wil is in the Family book as a member of a home, and nothing asks anything."
+    },
+    {
+      "name": "herinnering-known",
+      "lang": "mixed",
+      "kind": "message",
+      "events": [
+        {
+          "id": "ev-football",
+          "uid": "football-tim@harbour",
+          "summary": "Football",
+          "start": "2026-09-02T16:45:00",
+          "end": "2026-09-02T18:15:00",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "for": [
+            "tim"
+          ],
+          "car": false
+        },
+        {
+          "id": "ev-sports-day",
+          "uid": "sports-day@harbour",
+          "summary": "Sports day",
+          "start": "2026-11-13T09:00:00",
+          "end": "2026-11-13T14:30:00",
+          "rrule": null,
+          "for": [
+            "nina"
+          ],
+          "car": false
+        }
+      ],
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Juf Marieke",
+            "address": "juf.marieke@rozenhoek.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-11T15:00:00+01:00",
+          "subject": "Reminder: sports day",
+          "headers": {},
+          "text": "Beste ouders,\n\nHerinnering: vrijdag 13 november is de sportdag. Geef uw kind een lunchpakket mee.\n\nJuf Marieke",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "vrijdag 13 november is de sportdag",
+            "state": "known",
+            "title": "Sportdag",
+            "start": "2026-11-13T09:00:00",
+            "end": "2026-11-13T14:30:00",
+            "allDay": false,
+            "place": null,
+            "for": [
+              "nina"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": {
+              "event": "ev-sports-day",
+              "recurrenceId": null,
+              "changes": {}
+            }
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "An English subject over a Dutch letter. The sports day is already in the calendar (\"sportdag\" matches \"Sports day\" through the first-word synonyms), so the finding is known and takes the event's times; the bring finding belongs to that event, and Add to the event adds the note to it."
+    },
+    {
+      "name": "h4-carpool",
+      "lang": "en",
+      "kind": "thread",
+      "events": [
+        {
+          "id": "ev-football",
+          "uid": "football-tim@harbour",
+          "summary": "Football",
+          "start": "2026-09-02T16:45:00",
+          "end": "2026-09-02T18:15:00",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "for": [
+            "tim"
+          ],
+          "car": false
+        }
+      ],
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Koos Bakker",
+            "address": "koos@bakker.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-02T20:14:00+01:00",
+          "subject": "Car pool for football, Wednesdays",
+          "headers": {},
+          "text": "Hi Jelle and Mila,\n\nFaas and Tim both have football on Wednesdays at 16:45 at VV Parkland. Shall we car-pool? Amber and I can drive on 4 and 18 November. Could you drive on 11 and 25 November?\n\nKoos",
+          "attachments": [],
+          "calendar": null
+        },
+        {
+          "id": "m2",
+          "from": {
+            "name": "Jelle",
+            "address": "jelle@example.org"
+          },
+          "to": [
+            "koos@bakker.example",
+            "mila@example.org"
+          ],
+          "date": "2026-11-02T21:02:00+01:00",
+          "subject": "Re: Car pool for football, Wednesdays",
+          "headers": {},
+          "text": "Good plan! We'll drive Faas and Tim on 11 and 25 November then.\n\nJelle",
+          "attachments": [],
+          "calendar": null
+        },
+        {
+          "id": "m3",
+          "from": {
+            "name": "Koos Bakker",
+            "address": "koos@bakker.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-03T08:05:00+01:00",
+          "subject": "Re: Car pool for football, Wednesdays",
+          "headers": {},
+          "text": "Perfect. Rota attached, so Amber and I don't forget.\n\nKoos",
+          "attachments": [
+            "Car pool rota.pdf"
+          ],
+          "calendar": null
+        },
+        {
+          "id": "m4",
+          "from": {
+            "name": "Koos Bakker",
+            "address": "koos@bakker.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-09T09:40:00+01:00",
+          "subject": "Re: Car pool for football, Wednesdays",
+          "headers": {},
+          "text": "Hi both,\n\nSmall change this week: I can't drive on Wednesday 18 November. Could you drive Faas and Tim on the 18th? Then I'll drive on the 25th instead.\n\nKoos",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "Faas and Tim both have football on Wednesdays at 16:45 at VV Parkland",
+            "state": "known",
+            "title": "Football",
+            "start": "2026-11-04T16:45:00",
+            "end": "2026-11-04T18:15:00",
+            "allDay": false,
+            "place": {
+              "ref": "urn:uuid:vv-parkland",
+              "text": "VV Parkland"
+            },
+            "for": [
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": "FREQ=WEEKLY;BYDAY=WE",
+            "role": null,
+            "match": {
+              "event": "ev-football",
+              "recurrenceId": null,
+              "changes": {}
+            }
+          },
+          {
+            "kind": "event",
+            "message": "m2",
+            "evidence": "We'll drive Faas and Tim on 11 and 25 November",
+            "state": "offered",
+            "title": "Football",
+            "start": "2026-11-11T16:45:00",
+            "end": "2026-11-11T18:15:00",
+            "allDay": false,
+            "place": null,
+            "for": [
+              "jelle",
+              "tim"
+            ],
+            "car": true,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": {
+              "event": "ev-football",
+              "recurrenceId": "2026-11-11T16:45:00",
+              "changes": {
+                "car": true
+              }
+            }
+          },
+          {
+            "kind": "event",
+            "message": "m4",
+            "evidence": "Could you drive Faas and Tim on the 18th",
+            "state": "offered",
+            "title": "Football",
+            "start": "2026-11-18T16:45:00",
+            "end": "2026-11-18T18:15:00",
+            "allDay": false,
+            "place": null,
+            "for": [
+              "jelle",
+              "tim"
+            ],
+            "car": true,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": {
+              "event": "ev-football",
+              "recurrenceId": "2026-11-18T16:45:00",
+              "changes": {
+                "car": true
+              }
+            }
+          }
+        ],
+        "tray": "needs-you",
+        "forPeople": [
+          "tim"
+        ],
+        "quickReplies": true
+      },
+      "steps": [
+        {
+          "after": 1,
+          "findings": [
+            {
+              "kind": "event",
+              "message": "m1",
+              "evidence": "Faas and Tim both have football on Wednesdays at 16:45 at VV Parkland",
+              "state": "known",
+              "title": "Football",
+              "start": "2026-11-04T16:45:00",
+              "end": "2026-11-04T18:15:00",
+              "allDay": false,
+              "place": {
+                "ref": "urn:uuid:vv-parkland",
+                "text": "VV Parkland"
+              },
+              "for": [
+                "tim"
+              ],
+              "car": false,
+              "arriveBy": null,
+              "rrule": "FREQ=WEEKLY;BYDAY=WE",
+              "role": null,
+              "match": {
+                "event": "ev-football",
+                "recurrenceId": null,
+                "changes": {}
+              }
+            },
+            {
+              "kind": "event",
+              "message": "m1",
+              "evidence": "Could you drive on 11 and 25 November",
+              "state": "offered",
+              "title": "Football",
+              "start": "2026-11-11T16:45:00",
+              "end": "2026-11-11T18:15:00",
+              "allDay": false,
+              "place": null,
+              "for": [
+                "jelle",
+                "tim"
+              ],
+              "car": true,
+              "arriveBy": null,
+              "rrule": null,
+              "role": null,
+              "match": {
+                "event": "ev-football",
+                "recurrenceId": "2026-11-11T16:45:00",
+                "changes": {
+                  "car": true
+                }
+              }
+            },
+            {
+              "kind": "event",
+              "message": "m1",
+              "evidence": "Could you drive on 11 and 25 November",
+              "state": "offered",
+              "title": "Football",
+              "start": "2026-11-25T16:45:00",
+              "end": "2026-11-25T18:15:00",
+              "allDay": false,
+              "place": null,
+              "for": [
+                "jelle",
+                "tim"
+              ],
+              "car": true,
+              "arriveBy": null,
+              "rrule": null,
+              "role": null,
+              "match": {
+                "event": "ev-football",
+                "recurrenceId": "2026-11-25T16:45:00",
+                "changes": {
+                  "car": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "after": 3,
+          "findings": [
+            {
+              "kind": "event",
+              "message": "m1",
+              "evidence": "Faas and Tim both have football on Wednesdays at 16:45 at VV Parkland",
+              "state": "known",
+              "title": "Football",
+              "start": "2026-11-04T16:45:00",
+              "end": "2026-11-04T18:15:00",
+              "allDay": false,
+              "place": {
+                "ref": "urn:uuid:vv-parkland",
+                "text": "VV Parkland"
+              },
+              "for": [
+                "tim"
+              ],
+              "car": false,
+              "arriveBy": null,
+              "rrule": "FREQ=WEEKLY;BYDAY=WE",
+              "role": null,
+              "match": {
+                "event": "ev-football",
+                "recurrenceId": null,
+                "changes": {}
+              }
+            },
+            {
+              "kind": "event",
+              "message": "m2",
+              "evidence": "We'll drive Faas and Tim on 11 and 25 November",
+              "state": "offered",
+              "title": "Football",
+              "start": "2026-11-11T16:45:00",
+              "end": "2026-11-11T18:15:00",
+              "allDay": false,
+              "place": null,
+              "for": [
+                "jelle",
+                "tim"
+              ],
+              "car": true,
+              "arriveBy": null,
+              "rrule": null,
+              "role": null,
+              "match": {
+                "event": "ev-football",
+                "recurrenceId": "2026-11-11T16:45:00",
+                "changes": {
+                  "car": true
+                }
+              }
+            },
+            {
+              "kind": "event",
+              "message": "m2",
+              "evidence": "We'll drive Faas and Tim on 11 and 25 November",
+              "state": "offered",
+              "title": "Football",
+              "start": "2026-11-25T16:45:00",
+              "end": "2026-11-25T18:15:00",
+              "allDay": false,
+              "place": null,
+              "for": [
+                "jelle",
+                "tim"
+              ],
+              "car": true,
+              "arriveBy": null,
+              "rrule": null,
+              "role": null,
+              "match": {
+                "event": "ev-football",
+                "recurrenceId": "2026-11-25T16:45:00",
+                "changes": {
+                  "car": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "note": "Driving is \"needs the car\" on the football instance. The rollup changes when the fourth message arrives: the 18th is asked of us, and \"I'll drive on the 25th\" releases ours. The reader's own message (m2) supersedes the request it answers (same key). A drive cue by someone outside the household is theirs, never a finding."
+    },
+    {
+      "name": "h4-carpool-nl",
+      "lang": "nl",
+      "kind": "thread",
+      "events": [
+        {
+          "id": "ev-football",
+          "uid": "football-tim@harbour",
+          "summary": "Football",
+          "start": "2026-09-02T16:45:00",
+          "end": "2026-09-02T18:15:00",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "for": [
+            "tim"
+          ],
+          "car": false
+        }
+      ],
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Koos Bakker",
+            "address": "koos@bakker.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-02T20:14:00+01:00",
+          "subject": "Carpool voetbal op woensdag",
+          "headers": {},
+          "text": "Hoi Jelle en Mila,\n\nFaas en Tim hebben allebei voetbal op woensdagen om 16.45 uur bij VV Parkland. Zullen we carpoolen? Amber en ik rijden op 4 en 18 november. Kunnen jullie op 11 en 25 november rijden?\n\nKoos",
+          "attachments": [],
+          "calendar": null
+        },
+        {
+          "id": "m2",
+          "from": {
+            "name": "Jelle",
+            "address": "jelle@example.org"
+          },
+          "to": [
+            "koos@bakker.example",
+            "mila@example.org"
+          ],
+          "date": "2026-11-02T21:02:00+01:00",
+          "subject": "Re: Carpool voetbal op woensdag",
+          "headers": {},
+          "text": "Prima! Wij rijden Faas en Tim op 11 en 25 november.\n\nJelle",
+          "attachments": [],
+          "calendar": null
+        },
+        {
+          "id": "m3",
+          "from": {
+            "name": "Koos Bakker",
+            "address": "koos@bakker.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-03T08:05:00+01:00",
+          "subject": "Re: Carpool voetbal op woensdag",
+          "headers": {},
+          "text": "Top. Het rooster zit in de bijlage, dan vergeten Amber en ik het niet.\n\nKoos",
+          "attachments": [
+            "Rooster carpool.pdf"
+          ],
+          "calendar": null
+        },
+        {
+          "id": "m4",
+          "from": {
+            "name": "Koos Bakker",
+            "address": "koos@bakker.example"
+          },
+          "to": [
+            "jelle@example.org",
+            "mila@example.org"
+          ],
+          "date": "2026-11-09T09:40:00+01:00",
+          "subject": "Re: Carpool voetbal op woensdag",
+          "headers": {},
+          "text": "Hoi allebei,\n\nKleine wijziging: ik kan woensdag 18 november niet rijden. Kunnen jullie Faas en Tim op woensdag 18 november rijden? Dan rij ik op woensdag 25 november.\n\nKoos",
+          "attachments": [],
+          "calendar": null
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "event",
+            "message": "m1",
+            "evidence": "Faas en Tim hebben allebei voetbal op woensdagen om 16.45 uur bij VV Parkland",
+            "state": "known",
+            "title": "Voetbal",
+            "start": "2026-11-04T16:45:00",
+            "end": "2026-11-04T18:15:00",
+            "allDay": false,
+            "place": {
+              "ref": "urn:uuid:vv-parkland",
+              "text": "VV Parkland"
+            },
+            "for": [
+              "tim"
+            ],
+            "car": false,
+            "arriveBy": null,
+            "rrule": "FREQ=WEEKLY;BYDAY=WE",
+            "role": null,
+            "match": {
+              "event": "ev-football",
+              "recurrenceId": null,
+              "changes": {}
+            }
+          },
+          {
+            "kind": "event",
+            "message": "m2",
+            "evidence": "Wij rijden Faas en Tim op 11 en 25 november",
+            "state": "offered",
+            "title": "Voetbal",
+            "start": "2026-11-11T16:45:00",
+            "end": "2026-11-11T18:15:00",
+            "allDay": false,
+            "place": null,
+            "for": [
+              "jelle",
+              "tim"
+            ],
+            "car": true,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": {
+              "event": "ev-football",
+              "recurrenceId": "2026-11-11T16:45:00",
+              "changes": {
+                "car": true
+              }
+            }
+          },
+          {
+            "kind": "event",
+            "message": "m4",
+            "evidence": "Kunnen jullie Faas en Tim op woensdag 18 november rijden",
+            "state": "offered",
+            "title": "Voetbal",
+            "start": "2026-11-18T16:45:00",
+            "end": "2026-11-18T18:15:00",
+            "allDay": false,
+            "place": null,
+            "for": [
+              "jelle",
+              "tim"
+            ],
+            "car": true,
+            "arriveBy": null,
+            "rrule": null,
+            "role": null,
+            "match": {
+              "event": "ev-football",
+              "recurrenceId": "2026-11-18T16:45:00",
+              "changes": {
+                "car": true
+              }
+            }
+          }
+        ],
+        "tray": "needs-you",
+        "forPeople": [
+          "tim"
+        ],
+        "quickReplies": true
+      },
+      "steps": [
+        {
+          "after": 3,
+          "findings": [
+            {
+              "kind": "event",
+              "message": "m1",
+              "evidence": "Faas en Tim hebben allebei voetbal op woensdagen om 16.45 uur bij VV Parkland",
+              "state": "known",
+              "title": "Voetbal",
+              "start": "2026-11-04T16:45:00",
+              "end": "2026-11-04T18:15:00",
+              "allDay": false,
+              "place": {
+                "ref": "urn:uuid:vv-parkland",
+                "text": "VV Parkland"
+              },
+              "for": [
+                "tim"
+              ],
+              "car": false,
+              "arriveBy": null,
+              "rrule": "FREQ=WEEKLY;BYDAY=WE",
+              "role": null,
+              "match": {
+                "event": "ev-football",
+                "recurrenceId": null,
+                "changes": {}
+              }
+            },
+            {
+              "kind": "event",
+              "message": "m2",
+              "evidence": "Wij rijden Faas en Tim op 11 en 25 november",
+              "state": "offered",
+              "title": "Voetbal",
+              "start": "2026-11-11T16:45:00",
+              "end": "2026-11-11T18:15:00",
+              "allDay": false,
+              "place": null,
+              "for": [
+                "jelle",
+                "tim"
+              ],
+              "car": true,
+              "arriveBy": null,
+              "rrule": null,
+              "role": null,
+              "match": {
+                "event": "ev-football",
+                "recurrenceId": "2026-11-11T16:45:00",
+                "changes": {
+                  "car": true
+                }
+              }
+            },
+            {
+              "kind": "event",
+              "message": "m2",
+              "evidence": "Wij rijden Faas en Tim op 11 en 25 november",
+              "state": "offered",
+              "title": "Voetbal",
+              "start": "2026-11-25T16:45:00",
+              "end": "2026-11-25T18:15:00",
+              "allDay": false,
+              "place": null,
+              "for": [
+                "jelle",
+                "tim"
+              ],
+              "car": true,
+              "arriveBy": null,
+              "rrule": null,
+              "role": null,
+              "match": {
+                "event": "ev-football",
+                "recurrenceId": "2026-11-25T16:45:00",
+                "changes": {
+                  "car": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "note": "The Dutch twin. \"Ik kan ... niet rijden\" is a negated drive by the sender: nothing. \"Vergeten ... niet\" is not the imperative \"vergeet ... niet\": no bring finding."
+    },
+    {
+      "name": "ics-school-year",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Basisschool De Kring",
+            "address": "info@dekring.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-10T09:00:00+01:00",
+          "subject": "Schooljaar 2026-2027: alle data",
+          "headers": {},
+          "text": "Beste ouders, bijgevoegd vindt u de data van het schooljaar.",
+          "attachments": [
+            "schooljaar.ics"
+          ],
+          "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//School//Planner//EN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:Schooljaar 2026-2027\r\nBEGIN:VEVENT\r\nUID:vrij-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;VALUE=DATE:20261224\r\nDTEND;VALUE=DATE:20270108\r\nSUMMARY:Kerstvakantie\r\nX-SCHOOL-CODE:KV1\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ouders-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261117T193000\r\nDTEND;TZID=Europe/Amsterdam:20261117T210000\r\nSUMMARY:Ouderavond\\, groep 5\r\nLOCATION:De Kring\\, aula\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nSUMMARY:alarm title\r\nTRIGGER:-PT1H\r\nEND:VALARM\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:gym-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;TZID=Europe/Amsterdam:20260902T083000\r\nDTEND;TZID=Europe/Amsterdam:20260902T093000\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Gym\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:oud-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;VALUE=DATE:20260918\r\nDTEND;VALUE=DATE:20260919\r\nSUMMARY:Studiedag (voorbij)\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:geen-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;VALUE=DATE:20261201\r\nSTATUS:CANCELLED\r\nSUMMARY:Vervallen\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "ics",
+            "message": "m1",
+            "evidence": null,
+            "state": "offered",
+            "name": "Schooljaar 2026-2027",
+            "events": [
+              {
+                "uid": "gym-1@dekring.example",
+                "title": "Gym",
+                "start": "2026-09-02T08:30:00",
+                "end": "2026-09-02T09:30:00",
+                "allDay": false,
+                "location": null,
+                "rrule": "FREQ=WEEKLY;BYDAY=WE",
+                "known": false
+              },
+              {
+                "uid": "ouders-1@dekring.example",
+                "title": "Ouderavond, groep 5",
+                "start": "2026-11-17T19:30:00",
+                "end": "2026-11-17T21:00:00",
+                "allDay": false,
+                "location": "De Kring, aula",
+                "rrule": null,
+                "known": false
+              },
+              {
+                "uid": "vrij-1@dekring.example",
+                "title": "Kerstvakantie",
+                "start": "2026-12-24",
+                "end": "2027-01-08",
+                "allDay": true,
+                "location": null,
+                "rrule": null,
+                "known": false
+              }
+            ]
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "A plain calendar file (METHOD:PUBLISH) is one finding with every event not yet over, by start. A past event, a cancelled one and an alarm inside an event are not offered; a repeating event always is. Unknown properties (X-SCHOOL-CODE) are ignored here and stay in the stored text."
+    },
+    {
+      "name": "ics-no-method",
+      "lang": "en",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "VV Parkland",
+            "address": "secretary@vvparkland.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-10T09:00:00+01:00",
+          "subject": "Match calendar",
+          "headers": {},
+          "text": "Our fixtures are attached.",
+          "attachments": [
+            "schooljaar.ics"
+          ],
+          "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Club//EN\r\nBEGIN:VEVENT\r\nUID:match-7@club.example\r\nDTSTART:20261121T130000Z\r\nDTEND:20261121T143000Z\r\nSUMMARY:Home match\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "ics",
+            "message": "m1",
+            "evidence": null,
+            "state": "offered",
+            "name": "",
+            "events": [
+              {
+                "uid": "match-7@club.example",
+                "title": "Home match",
+                "start": "2026-11-21T14:00:00",
+                "end": "2026-11-21T15:30:00",
+                "allDay": false,
+                "location": null,
+                "rrule": null,
+                "known": false
+              }
+            ]
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "A file with no METHOD is offered like PUBLISH. A UTC time is converted to the household zone."
+    },
+    {
+      "name": "ics-already-stored",
+      "lang": "nl",
+      "kind": "message",
+      "events": [
+        {
+          "id": "ev-gym",
+          "uid": "gym-1@dekring.example",
+          "summary": "Gym",
+          "start": "2026-09-02T08:30:00",
+          "end": "2026-09-02T09:30:00",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "for": [],
+          "car": false
+        }
+      ],
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Basisschool De Kring",
+            "address": "info@dekring.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-10T09:00:00+01:00",
+          "subject": "Schooljaar",
+          "headers": {},
+          "text": "Zie bijlage.",
+          "attachments": [
+            "schooljaar.ics"
+          ],
+          "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//School//EN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:gym-1@dekring.example\r\nDTSTART;TZID=Europe/Amsterdam:20260902T083000\r\nDTEND;TZID=Europe/Amsterdam:20260902T093000\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Gym\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "ics",
+            "message": "m1",
+            "evidence": null,
+            "state": "known",
+            "name": "",
+            "events": [
+              {
+                "uid": "gym-1@dekring.example",
+                "title": "Gym",
+                "start": "2026-09-02T08:30:00",
+                "end": "2026-09-02T09:30:00",
+                "allDay": false,
+                "location": null,
+                "rrule": "FREQ=WEEKLY;BYDAY=WE",
+                "known": true
+              }
+            ]
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "When every event of the file is already stored under its UID with the same times, the finding is known (\"In the calendar\")."
+    },
+    {
+      "name": "ics-all-past",
+      "lang": "nl",
+      "kind": "message",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Basisschool De Kring",
+            "address": "info@dekring.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-10T09:00:00+01:00",
+          "subject": "Oude data",
+          "headers": {},
+          "text": "Zie bijlage.",
+          "attachments": [
+            "schooljaar.ics"
+          ],
+          "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//School//EN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:oud-1@dekring.example\r\nDTSTART;VALUE=DATE:20260918\r\nDTEND;VALUE=DATE:20260919\r\nSUMMARY:Studiedag\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        }
+      ],
+      "expect": {
+        "findings": []
+      },
+      "note": "A file whose events are all over offers nothing."
+    },
+    {
+      "name": "ics-resent-thread",
+      "lang": "nl",
+      "kind": "thread",
+      "messages": [
+        {
+          "id": "m1",
+          "from": {
+            "name": "Basisschool De Kring",
+            "address": "info@dekring.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-10T09:00:00+01:00",
+          "subject": "Schooljaar 2026-2027",
+          "headers": {},
+          "text": "Bijgevoegd de data.",
+          "attachments": [
+            "schooljaar.ics"
+          ],
+          "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//School//Planner//EN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:Schooljaar 2026-2027\r\nBEGIN:VEVENT\r\nUID:vrij-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;VALUE=DATE:20261224\r\nDTEND;VALUE=DATE:20270108\r\nSUMMARY:Kerstvakantie\r\nX-SCHOOL-CODE:KV1\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ouders-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261117T193000\r\nDTEND;TZID=Europe/Amsterdam:20261117T210000\r\nSUMMARY:Ouderavond\\, groep 5\r\nLOCATION:De Kring\\, aula\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nSUMMARY:alarm title\r\nTRIGGER:-PT1H\r\nEND:VALARM\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:gym-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;TZID=Europe/Amsterdam:20260902T083000\r\nDTEND;TZID=Europe/Amsterdam:20260902T093000\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Gym\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:oud-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;VALUE=DATE:20260918\r\nDTEND;VALUE=DATE:20260919\r\nSUMMARY:Studiedag (voorbij)\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:geen-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;VALUE=DATE:20261201\r\nSTATUS:CANCELLED\r\nSUMMARY:Vervallen\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        },
+        {
+          "id": "m2",
+          "from": {
+            "name": "Basisschool De Kring",
+            "address": "info@dekring.example"
+          },
+          "to": [
+            "jelle@example.org"
+          ],
+          "date": "2026-11-12T09:00:00+01:00",
+          "subject": "Re: Schooljaar 2026-2027 (aangevuld)",
+          "headers": {},
+          "text": "Aangevuld met de voorjaarsvakantie.",
+          "attachments": [
+            "schooljaar.ics"
+          ],
+          "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//School//Planner//EN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:Schooljaar 2026-2027\r\nBEGIN:VEVENT\r\nUID:vrij-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;VALUE=DATE:20261224\r\nDTEND;VALUE=DATE:20270108\r\nSUMMARY:Kerstvakantie\r\nX-SCHOOL-CODE:KV1\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ouders-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261117T193000\r\nDTEND;TZID=Europe/Amsterdam:20261117T210000\r\nSUMMARY:Ouderavond\\, groep 5\r\nLOCATION:De Kring\\, aula\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nSUMMARY:alarm title\r\nTRIGGER:-PT1H\r\nEND:VALARM\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:gym-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;TZID=Europe/Amsterdam:20260902T083000\r\nDTEND;TZID=Europe/Amsterdam:20260902T093000\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Gym\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:oud-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;VALUE=DATE:20260918\r\nDTEND;VALUE=DATE:20260919\r\nSUMMARY:Studiedag (voorbij)\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:geen-1@dekring.example\r\nDTSTAMP:20260901T080000Z\r\nDTSTART;VALUE=DATE:20261201\r\nSTATUS:CANCELLED\r\nSUMMARY:Vervallen\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:lente-1@dekring.example\r\nDTSTART;VALUE=DATE:20270220\r\nDTEND;VALUE=DATE:20270228\r\nSUMMARY:Voorjaarsvakantie\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+        }
+      ],
+      "steps": [
+        {
+          "after": 1,
+          "findings": [
+            {
+              "kind": "ics",
+              "message": "m1",
+              "evidence": null,
+              "state": "offered",
+              "name": "Schooljaar 2026-2027",
+              "events": [
+                {
+                  "uid": "gym-1@dekring.example",
+                  "title": "Gym",
+                  "start": "2026-09-02T08:30:00",
+                  "end": "2026-09-02T09:30:00",
+                  "allDay": false,
+                  "location": null,
+                  "rrule": "FREQ=WEEKLY;BYDAY=WE",
+                  "known": false
+                },
+                {
+                  "uid": "ouders-1@dekring.example",
+                  "title": "Ouderavond, groep 5",
+                  "start": "2026-11-17T19:30:00",
+                  "end": "2026-11-17T21:00:00",
+                  "allDay": false,
+                  "location": "De Kring, aula",
+                  "rrule": null,
+                  "known": false
+                },
+                {
+                  "uid": "vrij-1@dekring.example",
+                  "title": "Kerstvakantie",
+                  "start": "2026-12-24",
+                  "end": "2027-01-08",
+                  "allDay": true,
+                  "location": null,
+                  "rrule": null,
+                  "known": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "expect": {
+        "findings": [
+          {
+            "kind": "ics",
+            "message": "m2",
+            "evidence": null,
+            "state": "offered",
+            "name": "Schooljaar 2026-2027",
+            "events": [
+              {
+                "uid": "gym-1@dekring.example",
+                "title": "Gym",
+                "start": "2026-09-02T08:30:00",
+                "end": "2026-09-02T09:30:00",
+                "allDay": false,
+                "location": null,
+                "rrule": "FREQ=WEEKLY;BYDAY=WE",
+                "known": false
+              },
+              {
+                "uid": "ouders-1@dekring.example",
+                "title": "Ouderavond, groep 5",
+                "start": "2026-11-17T19:30:00",
+                "end": "2026-11-17T21:00:00",
+                "allDay": false,
+                "location": "De Kring, aula",
+                "rrule": null,
+                "known": false
+              },
+              {
+                "uid": "vrij-1@dekring.example",
+                "title": "Kerstvakantie",
+                "start": "2026-12-24",
+                "end": "2027-01-08",
+                "allDay": true,
+                "location": null,
+                "rrule": null,
+                "known": false
+              },
+              {
+                "uid": "lente-1@dekring.example",
+                "title": "Voorjaarsvakantie",
+                "start": "2027-02-20",
+                "end": "2027-02-28",
+                "allDay": true,
+                "location": null,
+                "rrule": null,
+                "known": false
+              }
+            ]
+          }
+        ],
+        "tray": "needs-you"
+      },
+      "note": "A file sent again in the same thread (same calendar name) supersedes the earlier one; the finding of the newer message stands."
+    }
+  ]
+}

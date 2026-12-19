@@ -1,0 +1,9 @@
+{
+  "@odata.etag": "W/\"etag-contact\"", "id": "AAMkContact1", "displayName": "Anna Bakker", "givenName": "Anna", "surname": "Bakker", "middleName": "", "title": "Dr.", "nickName": "Ans",
+  "emailAddresses": [{"name": "Anna Bakker", "address": "anna@example.com"}, {"name": "Anna Bakker", "address": "anna.work@example.com"}],
+  "mobilePhone": "+31612345678", "homePhones": ["+31301234567"], "businessPhones": ["+31207654321"],
+  "homeAddress": {"street": "Kerkstraat 1", "city": "Utrecht", "state": "", "postalCode": "3511 AB", "countryOrRegion": "Netherlands"},
+  "businessAddress": {},
+  "birthday": "1985-05-17T00:00:00Z", "companyName": "Acme", "department": "R&D", "jobTitle": "Engineer", "personalNotes": "Met at school; likes tea, no sugar.",
+  "categories": ["School"], "spouseName": "Pieter", "imAddresses": ["anna@im.example.com"]
+}

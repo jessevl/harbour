@@ -1,0 +1,35 @@
+{
+  "DTStart": "",
+  "DTEnd": "",
+  "RangeStart": "",
+  "RangeEnd": "",
+  "AllDay": false,
+  "Recurs": false,
+  "TZID": "",
+  "Summary": "",
+  "Location": "",
+  "Notes": "Gemeente Parkland Contact voor de speeltuin marie@example.org +31 70 555 0100 Hoofdstraat 9 Den Haag 2511 AA",
+  "Place": "",
+  "Transp": "",
+  "Status": "",
+  "Class": "",
+  "For": null,
+  "FN": "Marie Jansen",
+  "SortName": "jansen marie",
+  "Kind": "individual",
+  "BDay": "",
+  "BDayMD": "",
+  "UserRef": "",
+  "Version": "4.0",
+  "Members": null,
+  "Keys": [
+    {
+      "Kind": "email",
+      "Value": "marie@example.org"
+    },
+    {
+      "Kind": "phone",
+      "Value": "+31705550100"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+/*
+ * @file phone-chrome.css
+ * @description What Harbour adds to Frameer's phone chrome (`@frameer/styles/phone.css`, the header, large title and tab bar): one 12 px side edge for the header's mark, the large title and every page's content, the action bar of an open thread, which takes the tab bar's place (with its own fade under it), and the drawer's row height. Tokens only, so light and dark follow.
+ *
+ * Used by: ThreadActionBar, the phone drawer (row height) and the settings pages (touch targets).
+ */
+
+/* A thread open on a phone has its own action bar in the tab bar's place (ThreadActionBar). */
+body[data-phone-bar='thread'] .fr-tabs:not([data-testid='thread-actions']) {
+  display: none;
+}
+.fr-tabs[data-testid='thread-actions'] .fr-tab {
+  width: 56px;
+}
+/* The stage's own fade at the foot is drawn over everything in the stage's stack, the open thread's bar included, which washed the bar out and hid its words on a long mail. The thread draws its fade itself, under its bar (ThreadActionBar), and the bar's material is nearly solid. */
+body[data-phone-bar='thread'] [data-testid='phone-edge-bottom'] {
+  display: none;
+}
+.fr-tabs[data-testid='thread-actions'] {
+  background: color-mix(in srgb, var(--paper) 97%, transparent);
+}
+.fr-tab[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* A phone's drawer rows are 44 px tall, whatever the density. */
+@media (max-width: 767.98px) {
+  html:root,
+  html:root[data-density='compact'] {
+    --tree-row-h: 2.75rem;
+  }
+}
+
+/* Settings pages are drawn for a pointer: on a phone every control on them gets a 44 px target and a 16 px field, so iOS does not zoom. */
+@media (max-width: 767.98px) {
+  [data-settings-page] {
+    --toolbar-btn: 3.25rem;
+  }
+  [data-settings-page] [role='radiogroup'] {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  [data-settings-page] [role='radio'] {
+    white-space: nowrap;
+  }
+  [data-settings-page] :is(button:not([role='radio']), select, [role='tab'], [role='switch'], input:not([type='checkbox'], [type='radio'], [type='range'])) {
+    min-height: 2.75rem;
+  }
+  [data-settings-page] :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+    font-size: 16px;
+  }
+  [data-settings-page] label:has(> input[type='checkbox'], > input[type='radio']) {
+    min-height: 2.75rem;
+  }
+}
+
+/* A long page title ("Sports day on Friday 13 November") wraps to two lines, so the date is not lost behind an ellipsis; only a title longer than two lines ends in one. The title's box grows with its lines (the header measures it), and still collapses with the scroll. */
+.fr-lt[data-testid='large-title'] h1,
+.fr-lt[data-testid='large-title'] h2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.phone-top .fr-lt[data-testid='large-title'] {
+  height: auto;
+  max-height: calc(130px * (1 - var(--title-p, 0)));
+}
+
+/* Writing a mail on a phone: the tab bar and the status line go, so the writing area has the screen (the toolbar and Send are inside the page). */
+@media (max-width: 767.98px) {
+  body[data-phone-bar='compose'] .fr-tabs,
+  body[data-phone-bar='compose'] [data-testid='mail-status'] {
+    display: none;
+  }
+  /* Nothing floats over the foot of the page then, so the room kept for the tab bar goes too. */
+  body[data-phone-bar='compose'] [data-stage-scroll] {
+    padding-bottom: 0;
+  }
+  /* The fade at the foot of the stage belongs to the tab bar: with the bar gone it must not wash out the Send row that sits there. */
+  body[data-phone-bar='compose'] [data-testid='phone-edge-bottom'] {
+    display: none;
+  }
+}
+
+/* The Close of a phone sheet (Frameer's MobileSheet draws it 32 px) has a 44 px target. */
+@media (max-width: 767.98px) {
+  [role='dialog'] button[aria-label='Close'] {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}

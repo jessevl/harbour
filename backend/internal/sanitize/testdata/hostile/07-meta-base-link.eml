@@ -1,0 +1,12 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 07
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><head>
+<meta http-equiv="refresh" content="0;url=https://evil.example/">
+<base href="https://evil.example/">
+<link rel="stylesheet" href="https://evil.example/s.css">
+<title>tab title</title>
+</head><body><p>MARKER-07</p><a href="/relative">relative</a></body></html>

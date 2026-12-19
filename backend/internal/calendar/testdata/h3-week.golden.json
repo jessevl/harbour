@@ -1,0 +1,241 @@
+[
+  {
+    "Summary": "Mila at the office",
+    "Start": "2026-11-09T00:00:00+01:00",
+    "End": "2026-11-10T00:00:00+01:00",
+    "AllDay": true,
+    "Lanes": [
+      "Mila"
+    ],
+    "Hue": "orange"
+  },
+  {
+    "Summary": "Early run",
+    "Start": "2026-11-09T05:30:00+01:00",
+    "End": "2026-11-09T06:30:00+01:00",
+    "Lanes": [
+      "Jelle"
+    ],
+    "Hue": "blue"
+  },
+  {
+    "Summary": "Deep work",
+    "Start": "2026-11-09T09:00:00+01:00",
+    "End": "2026-11-09T12:00:00+01:00",
+    "Lanes": [
+      "Jelle"
+    ],
+    "Hue": "blue"
+  },
+  {
+    "Summary": "Swimming",
+    "Start": "2026-11-09T16:30:00+01:00",
+    "End": "2026-11-09T17:30:00+01:00",
+    "Lanes": [
+      "Nina"
+    ],
+    "Hue": "teal"
+  },
+  {
+    "Summary": "Paper bin out · Tim",
+    "Start": "2026-11-10T00:00:00+01:00",
+    "End": "2026-11-11T00:00:00+01:00",
+    "AllDay": true,
+    "Lanes": [
+      "Tim"
+    ],
+    "Hue": "purple"
+  },
+  {
+    "Summary": "Paper round",
+    "Start": "2026-11-10T05:30:00+01:00",
+    "End": "2026-11-10T06:15:00+01:00",
+    "Lanes": [
+      "Nina"
+    ],
+    "Hue": "teal"
+  },
+  {
+    "Summary": "Meeting",
+    "Start": "2026-11-10T15:30:00+01:00",
+    "End": "2026-11-10T16:30:00+01:00",
+    "Lanes": [
+      "Mila"
+    ],
+    "Hue": "orange"
+  },
+  {
+    "Summary": "Dentist",
+    "Start": "2026-11-10T16:00:00+01:00",
+    "End": "2026-11-10T17:00:00+01:00",
+    "Lanes": [
+      "Jelle",
+      "Tim"
+    ],
+    "Hue": "gray"
+  },
+  {
+    "Summary": "Train to Utrecht",
+    "Start": "2026-11-11T05:45:00+01:00",
+    "End": "2026-11-11T06:30:00+01:00",
+    "Lanes": [
+      "Mila"
+    ],
+    "Hue": "orange"
+  },
+  {
+    "Summary": "Groceries delivered",
+    "Start": "2026-11-11T13:45:00+01:00",
+    "End": "2026-11-11T14:45:00+01:00",
+    "Lanes": [
+      "Jelle",
+      "Mila",
+      "Nina",
+      "Pip",
+      "Tim"
+    ],
+    "Hue": "gray"
+  },
+  {
+    "Summary": "Football",
+    "Start": "2026-11-11T16:45:00+01:00",
+    "End": "2026-11-11T18:15:00+01:00",
+    "Lanes": [
+      "Tim"
+    ],
+    "Hue": "purple"
+  },
+  {
+    "Summary": "Early run",
+    "Start": "2026-11-12T05:30:00+01:00",
+    "End": "2026-11-12T06:15:00+01:00",
+    "Lanes": [
+      "Jelle"
+    ],
+    "Hue": "blue"
+  },
+  {
+    "Summary": "Gym",
+    "Start": "2026-11-12T07:30:00+01:00",
+    "End": "2026-11-12T08:30:00+01:00",
+    "Lanes": [
+      "Jelle"
+    ],
+    "Hue": "blue"
+  },
+  {
+    "Summary": "Swimming",
+    "Start": "2026-11-12T16:30:00+01:00",
+    "End": "2026-11-12T17:30:00+01:00",
+    "Lanes": [
+      "Nina"
+    ],
+    "Hue": "teal"
+  },
+  {
+    "Summary": "Mila at the office",
+    "Start": "2026-11-13T00:00:00+01:00",
+    "End": "2026-11-14T00:00:00+01:00",
+    "AllDay": true,
+    "Lanes": [
+      "Mila"
+    ],
+    "Hue": "orange"
+  },
+  {
+    "Summary": "Bins out",
+    "Start": "2026-11-13T05:45:00+01:00",
+    "End": "2026-11-13T06:15:00+01:00",
+    "Lanes": [
+      "Jelle",
+      "Mila",
+      "Nina",
+      "Pip",
+      "Tim"
+    ],
+    "Hue": "gray"
+  },
+  {
+    "Summary": "Drop-off 08:45",
+    "Start": "2026-11-13T08:30:00+01:00",
+    "End": "2026-11-13T08:50:00+01:00",
+    "Lanes": [
+      "Nina"
+    ],
+    "Hue": "teal"
+  },
+  {
+    "Summary": "Sports day",
+    "Start": "2026-11-13T09:00:00+01:00",
+    "End": "2026-11-13T14:30:00+01:00",
+    "Lanes": [
+      "Nina"
+    ],
+    "Hue": "teal"
+  },
+  {
+    "Summary": "Swim meet bus",
+    "Start": "2026-11-14T05:00:00+01:00",
+    "End": "2026-11-14T06:00:00+01:00",
+    "Lanes": [
+      "Nina"
+    ],
+    "Hue": "teal"
+  },
+  {
+    "Summary": "Market",
+    "Start": "2026-11-14T10:00:00+01:00",
+    "End": "2026-11-14T11:00:00+01:00",
+    "Lanes": [
+      "Jelle",
+      "Mila",
+      "Nina",
+      "Pip",
+      "Tim"
+    ],
+    "Hue": "gray"
+  },
+  {
+    "Summary": "Play date at Linde’s",
+    "Start": "2026-11-14T13:00:00+01:00",
+    "End": "2026-11-14T17:00:00+01:00",
+    "Lanes": [
+      "Nina"
+    ],
+    "Hue": "teal"
+  },
+  {
+    "Summary": "Early swim",
+    "Start": "2026-11-15T05:45:00+01:00",
+    "End": "2026-11-15T06:30:00+01:00",
+    "Lanes": [
+      "Jelle"
+    ],
+    "Hue": "blue"
+  },
+  {
+    "Summary": "Feed the cat",
+    "Start": "2026-11-15T06:00:00+01:00",
+    "End": "2026-11-15T06:30:00+01:00",
+    "Lanes": [
+      "Jelle",
+      "Mila",
+      "Nina",
+      "Pip",
+      "Tim"
+    ],
+    "Hue": "gray"
+  },
+  {
+    "Summary": "Lunch at Oma and Opa’s",
+    "Start": "2026-11-15T12:00:00+01:00",
+    "End": "2026-11-15T15:00:00+01:00",
+    "Lanes": [
+      "Jelle",
+      "Mila",
+      "Nina",
+      "Tim"
+    ],
+    "Hue": "gray"
+  }
+]

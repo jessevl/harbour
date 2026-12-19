@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harbour care kinds",
+  "description": "Source of truth for the kinds of care. scripts/gen-types.mjs validates care-kinds.json against this file and generates backend/internal/care/kinds/generated.go and frontend/src/generated/careKinds.ts.",
+  "type": "object",
+  "required": ["$schema", "description", "kinds"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string", "minLength": 1 },
+    "kinds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/kind" }
+    }
+  },
+  "$defs": {
+    "kind": {
+      "type": "object",
+      "required": ["id", "ical", "family", "hue", "icon", "at", "placeKind", "careDay", "label", "short"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The kind's id in the API, the database and generated code (Go: Kind + PascalCase(id), TypeScript: the id itself). Never renamed once shipped: rows and stored rules carry it.",
+          "type": "string",
+          "pattern": "^[a-z][a-z-]*[a-z]$"
+        },
+        "ical": {
+          "description": "The value written as X-HARBOUR-CARE-KIND on the Care calendar's events.",
+          "type": "string",
+          "pattern": "^[A-Z][A-Z-]*[A-Z]$"
+        },
+        "family": {
+          "description": "The family of kinds that shares a hue.",
+          "enum": ["learning", "childcare", "helpers", "home"]
+        },
+        "hue": {
+          "description": "One of Frameer's ten hues; never coral (docs/design/README.md).",
+          "enum": ["gray", "brown", "orange", "yellow", "green", "teal", "blue", "purple", "pink", "red"]
+        },
+        "icon": {
+          "description": "The line icon registered in Frameer for this kind.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "at": {
+          "description": "place: the block happens at a place (places.kind is this id). helpers: with one or more people of the helper role. adult: at home with one adult of the household.",
+          "enum": ["place", "helpers", "adult"]
+        },
+        "placeKind": {
+          "description": "Whether a place can be of this kind (school, pre-school group, daycare, after-school care).",
+          "type": "boolean"
+        },
+        "careDay": {
+          "description": "Whether a day with a block of this kind counts as a care day in the week's status line (\"14 care days\").",
+          "type": "boolean"
+        },
+        "label": {
+          "description": "The full words. {helpers} is replaced by the helpers' short names joined with \"and\"; {person} by one person's name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "short": {
+          "description": "The short words used on blocks and tags; {helper} is the first helper's short name (\"Oma at ours\").",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

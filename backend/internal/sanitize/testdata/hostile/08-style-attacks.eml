@@ -1,0 +1,14 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 08
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<style>
+@import url(https://evil.example/a.css);
+@import "https://evil.example/b.css";
+@font-face { font-family: X; src: url(https://evil.example/f.woff); }
+p { color: #c00; behavior: url(x.htc); -moz-binding: url(x.xml#b); width: expression(alert(1)); background: url(javascript:alert(2)); }
+.keep { color: #036; font-size: 14px }
+</style>
+<p class="keep">MARKER-08</p>

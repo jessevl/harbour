@@ -1,0 +1,28 @@
+{
+  "DTStart": "2026-11-26T16:30:00Z",
+  "DTEnd": "2026-11-26T16:45:00Z",
+  "RangeStart": "2026-11-26T16:30:00Z",
+  "RangeEnd": "2026-11-26T16:45:00Z",
+  "AllDay": false,
+  "Recurs": false,
+  "TZID": "Europe/Amsterdam",
+  "Summary": "Pick up Tim",
+  "Location": "Het Speelhoek",
+  "Notes": "",
+  "Place": "",
+  "Transp": "OPAQUE",
+  "Status": "",
+  "Class": "PUBLIC",
+  "For": [
+    "m4r4000000000aa"
+  ],
+  "FN": "",
+  "SortName": "",
+  "Kind": "",
+  "BDay": "",
+  "BDayMD": "",
+  "UserRef": "",
+  "Version": "",
+  "Members": null,
+  "Keys": null
+}

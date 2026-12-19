@@ -1,0 +1,5754 @@
+{
+  "$schema": "./when-vectors.schema.json",
+  "description": "Typed-entry grammar vectors, English and Dutch. Run by Vitest (frontend/src/lib/when) and go test (backend/internal/extract/when). Offsets are UTF-16 code units, end exclusive.",
+  "context": {
+    "tz": "Europe/Amsterdam",
+    "now": "2026-11-09T08:00:00+01:00",
+    "author": "jelle",
+    "people": [
+      {
+        "id": "jelle",
+        "name": "Jelle",
+        "role": "adult",
+        "group": null
+      },
+      {
+        "id": "mila",
+        "name": "Mila",
+        "role": "adult",
+        "group": null
+      },
+      {
+        "id": "nina",
+        "name": "Nina",
+        "role": "kid",
+        "group": "5"
+      },
+      {
+        "id": "tim",
+        "name": "Tim",
+        "role": "kid",
+        "group": "3"
+      },
+      {
+        "id": "pip",
+        "name": "Pip",
+        "role": "kid",
+        "group": null
+      }
+    ],
+    "places": [
+      {
+        "ref": "urn:uuid:vv-parkland",
+        "name": "VV Parkland",
+        "aliases": []
+      },
+      {
+        "ref": "urn:uuid:de-rozenhoek",
+        "name": "De Rozenhoek",
+        "aliases": []
+      },
+      {
+        "ref": "urn:uuid:oma-opa",
+        "name": "Oma en Opa",
+        "aliases": [
+          "Oma's",
+          "Oma and Opa's",
+          "Opa and Oma's",
+          "oma en opa",
+          "Oma"
+        ]
+      },
+      {
+        "ref": "urn:uuid:de-vries",
+        "name": "The de Vries home",
+        "aliases": [
+          "Linde's",
+          "de Vries",
+          "the de Vries home"
+        ]
+      },
+      {
+        "ref": "urn:uuid:het-speelhoek",
+        "name": "Het Speelhoek",
+        "aliases": []
+      },
+      {
+        "ref": "urn:uuid:de-berkhof",
+        "name": "De Berkhof",
+        "aliases": []
+      },
+      {
+        "ref": "urn:uuid:home",
+        "name": "Home",
+        "aliases": [
+          "home",
+          "thuis"
+        ]
+      }
+    ],
+    "calendars": [
+      {
+        "id": "family",
+        "name": "Family"
+      },
+      {
+        "id": "personal",
+        "name": "Personal"
+      }
+    ],
+    "contacts": [
+      {
+        "name": "Anna de Vries",
+        "email": "anna@devries.test"
+      },
+      {
+        "name": "Silke Visser",
+        "email": "silke@visser.test"
+      },
+      {
+        "name": "Silke Jansen",
+        "email": "silke.jansen@example.test"
+      },
+      {
+        "name": "Wil Bakker",
+        "email": "wil@bakker.test"
+      },
+      {
+        "name": "Oma Pietersen",
+        "email": ""
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "football, the typed line",
+      "lang": "en",
+      "input": "Football Tim every wed 16:45 to 18:15 at VV Parkland",
+      "expect": {
+        "title": "Football",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-11T16:45:00",
+        "end": "2026-11-11T18:15:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "until": null,
+          "termOnly": false
+        },
+        "place": {
+          "ref": "urn:uuid:vv-parkland",
+          "text": "VV Parkland"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 12,
+            "text": "Tim"
+          },
+          {
+            "kind": "repeat",
+            "start": 13,
+            "end": 22,
+            "text": "every wed"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 37,
+            "text": "16:45 to 18:15"
+          },
+          {
+            "kind": "place",
+            "start": 41,
+            "end": 52,
+            "text": "VV Parkland"
+          }
+        ]
+      }
+    },
+    {
+      "name": "football, term time only",
+      "lang": "en",
+      "input": "Football Tim every wed 16:45 to 18:15 at VV Parkland term time",
+      "expect": {
+        "title": "Football",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-11T16:45:00",
+        "end": "2026-11-11T18:15:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "until": null,
+          "termOnly": true
+        },
+        "place": {
+          "ref": "urn:uuid:vv-parkland",
+          "text": "VV Parkland"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 12,
+            "text": "Tim"
+          },
+          {
+            "kind": "repeat",
+            "start": 13,
+            "end": 22,
+            "text": "every wed"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 37,
+            "text": "16:45 to 18:15"
+          },
+          {
+            "kind": "place",
+            "start": 41,
+            "end": 52,
+            "text": "VV Parkland"
+          },
+          {
+            "kind": "repeat",
+            "start": 53,
+            "end": 62,
+            "text": "term time"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lower-case input keeps the span text as typed",
+      "lang": "en",
+      "input": "football tim every wed 16:45 to 18:15 at vv parkland",
+      "expect": {
+        "title": "Football",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-11T16:45:00",
+        "end": "2026-11-11T18:15:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "until": null,
+          "termOnly": false
+        },
+        "place": {
+          "ref": "urn:uuid:vv-parkland",
+          "text": "vv parkland"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 12,
+            "text": "tim"
+          },
+          {
+            "kind": "repeat",
+            "start": 13,
+            "end": 22,
+            "text": "every wed"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 37,
+            "text": "16:45 to 18:15"
+          },
+          {
+            "kind": "place",
+            "start": 41,
+            "end": 52,
+            "text": "vv parkland"
+          }
+        ]
+      }
+    },
+    {
+      "name": "swimming, weekly from today",
+      "lang": "en",
+      "input": "Swimming Nina every mon 16:45 to 17:45",
+      "expect": {
+        "title": "Swimming",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-09T16:45:00",
+        "end": "2026-11-09T17:45:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=MO",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 13,
+            "text": "Nina"
+          },
+          {
+            "kind": "repeat",
+            "start": 14,
+            "end": 23,
+            "text": "every mon"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 38,
+            "text": "16:45 to 17:45"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sports day: group 5, a full date, a free-text place",
+      "lang": "en",
+      "input": "Sports day group 5 Friday 13 November 09:00 to 14:30 at Sports park West",
+      "expect": {
+        "title": "Sports day",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-13T09:00:00",
+        "end": "2026-11-13T14:30:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": null,
+          "text": "Sports park West"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 11,
+            "end": 18,
+            "text": "group 5"
+          },
+          {
+            "kind": "date",
+            "start": 19,
+            "end": 37,
+            "text": "Friday 13 November"
+          },
+          {
+            "kind": "time",
+            "start": 38,
+            "end": 52,
+            "text": "09:00 to 14:30"
+          },
+          {
+            "kind": "place",
+            "start": 56,
+            "end": 72,
+            "text": "Sports park West"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dentist, short weekday",
+      "lang": "en",
+      "input": "Dentist Tim tue 16:00",
+      "expect": {
+        "title": "Dentist",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-10T16:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 11,
+            "text": "Tim"
+          },
+          {
+            "kind": "date",
+            "start": 12,
+            "end": 15,
+            "text": "tue"
+          },
+          {
+            "kind": "time",
+            "start": 16,
+            "end": 21,
+            "text": "16:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "play date at a home alias, for after the time",
+      "lang": "en",
+      "input": "Play date at Linde's sat 13:00 to 17:00 for Nina",
+      "expect": {
+        "title": "Play date",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-14T13:00:00",
+        "end": "2026-11-14T17:00:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": "urn:uuid:de-vries",
+          "text": "Linde's"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "place",
+            "start": 13,
+            "end": 20,
+            "text": "Linde's"
+          },
+          {
+            "kind": "date",
+            "start": 21,
+            "end": 24,
+            "text": "sat"
+          },
+          {
+            "kind": "time",
+            "start": 25,
+            "end": 39,
+            "text": "13:00 to 17:00"
+          },
+          {
+            "kind": "for",
+            "start": 44,
+            "end": 48,
+            "text": "Nina"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lunch at Oma and Opa, everyone",
+      "lang": "en",
+      "input": "Lunch at Oma and Opa's sunday 12:00 to 15:00 everyone",
+      "expect": {
+        "title": "Lunch",
+        "for": [
+          "jelle",
+          "mila",
+          "nina",
+          "tim",
+          "pip"
+        ],
+        "start": "2026-11-15T12:00:00",
+        "end": "2026-11-15T15:00:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": "urn:uuid:oma-opa",
+          "text": "Oma and Opa's"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "place",
+            "start": 9,
+            "end": 22,
+            "text": "Oma and Opa's"
+          },
+          {
+            "kind": "date",
+            "start": 23,
+            "end": 29,
+            "text": "sunday"
+          },
+          {
+            "kind": "time",
+            "start": 30,
+            "end": 44,
+            "text": "12:00 to 15:00"
+          },
+          {
+            "kind": "for",
+            "start": 45,
+            "end": 53,
+            "text": "everyone"
+          }
+        ]
+      },
+      "note": "The longest alias wins: \"Oma and Opa's\" over \"Oma\"."
+    },
+    {
+      "name": "paper bin, all-day weekly",
+      "lang": "en",
+      "input": "Paper bin out Tim every tuesday",
+      "expect": {
+        "title": "Paper bin out",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-10",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=TU",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 14,
+            "end": 17,
+            "text": "Tim"
+          },
+          {
+            "kind": "repeat",
+            "start": 18,
+            "end": 31,
+            "text": "every tuesday"
+          }
+        ]
+      }
+    },
+    {
+      "name": "office day, the name after the title",
+      "lang": "en",
+      "input": "Office day Mila friday",
+      "expect": {
+        "title": "Office day",
+        "for": [
+          "mila"
+        ],
+        "start": "2026-11-13",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 11,
+            "end": 15,
+            "text": "Mila"
+          },
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 22,
+            "text": "friday"
+          }
+        ]
+      }
+    },
+    {
+      "name": "office day said as a sentence: nothing is left for the title",
+      "lang": "en",
+      "input": "Mila at the office friday",
+      "expect": {
+        "title": "",
+        "for": [
+          "mila"
+        ],
+        "start": "2026-11-13",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": null,
+          "text": "the office"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 0,
+            "end": 4,
+            "text": "Mila"
+          },
+          {
+            "kind": "place",
+            "start": 8,
+            "end": 18,
+            "text": "the office"
+          },
+          {
+            "kind": "date",
+            "start": 19,
+            "end": 25,
+            "text": "friday"
+          }
+        ]
+      },
+      "note": "A free-text place runs to the next recognised span. The title is empty; the calendar layer shows the place instead."
+    },
+    {
+      "name": "groceries, a range on a short weekday",
+      "lang": "en",
+      "input": "Groceries delivered wed 13:45 to 14:45",
+      "expect": {
+        "title": "Groceries delivered",
+        "for": [],
+        "start": "2026-11-11T13:45:00",
+        "end": "2026-11-11T14:45:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 20,
+            "end": 23,
+            "text": "wed"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 38,
+            "text": "13:45 to 14:45"
+          }
+        ]
+      }
+    },
+    {
+      "name": "drop-off by a time at the school",
+      "lang": "en",
+      "input": "Drop-off Nina friday by 08:45 at De Rozenhoek",
+      "expect": {
+        "title": "Drop-off",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-13T08:45:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": "urn:uuid:de-rozenhoek",
+          "text": "De Rozenhoek"
+        },
+        "calendar": "family",
+        "timeHint": "by",
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 13,
+            "text": "Nina"
+          },
+          {
+            "kind": "date",
+            "start": 14,
+            "end": 20,
+            "text": "friday"
+          },
+          {
+            "kind": "time",
+            "start": 21,
+            "end": 29,
+            "text": "by 08:45"
+          },
+          {
+            "kind": "place",
+            "start": 33,
+            "end": 45,
+            "text": "De Rozenhoek"
+          }
+        ]
+      }
+    },
+    {
+      "name": "plan phrase: Friday 13 November, all day",
+      "lang": "en",
+      "input": "Sports day Friday 13 November",
+      "expect": {
+        "title": "Sports day",
+        "for": [],
+        "start": "2026-11-13",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 11,
+            "end": 29,
+            "text": "Friday 13 November"
+          }
+        ]
+      }
+    },
+    {
+      "name": "plan phrase: next Wednesday on a Monday is next week",
+      "lang": "en",
+      "input": "Parents evening next Wednesday 19:30",
+      "expect": {
+        "title": "Parents evening",
+        "for": [],
+        "start": "2026-11-18T19:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 30,
+            "text": "next Wednesday"
+          },
+          {
+            "kind": "time",
+            "start": 31,
+            "end": 36,
+            "text": "19:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "next weekday said on a Sunday",
+      "lang": "en",
+      "input": "Haircut next monday 10:00",
+      "now": "2026-11-15T10:00:00+01:00",
+      "expect": {
+        "title": "Haircut",
+        "for": [],
+        "start": "2026-11-16T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 8,
+            "end": 19,
+            "text": "next monday"
+          },
+          {
+            "kind": "time",
+            "start": 20,
+            "end": 25,
+            "text": "10:00"
+          }
+        ]
+      },
+      "note": "Weeks start on Monday, so on Sunday 15 November \"next monday\" is 16 November, the next day."
+    },
+    {
+      "name": "a bare weekday on a Sunday is the coming one",
+      "lang": "en",
+      "input": "Haircut tuesday 10:00",
+      "now": "2026-11-15T10:00:00+01:00",
+      "expect": {
+        "title": "Haircut",
+        "for": [],
+        "start": "2026-11-17T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 8,
+            "end": 15,
+            "text": "tuesday"
+          },
+          {
+            "kind": "time",
+            "start": 16,
+            "end": 21,
+            "text": "10:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "this weekday is the nearest one",
+      "lang": "en",
+      "input": "Pub quiz this friday 20:30",
+      "expect": {
+        "title": "Pub quiz",
+        "for": [],
+        "start": "2026-11-13T20:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 9,
+            "end": 20,
+            "text": "this friday"
+          },
+          {
+            "kind": "time",
+            "start": 21,
+            "end": 26,
+            "text": "20:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "plan phrase: tomorrow, all day",
+      "lang": "en",
+      "input": "Call the plumber tomorrow",
+      "expect": {
+        "title": "Call the plumber",
+        "for": [],
+        "start": "2026-11-10",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 17,
+            "end": 25,
+            "text": "tomorrow"
+          }
+        ]
+      }
+    },
+    {
+      "name": "day after tomorrow",
+      "lang": "en",
+      "input": "Return the drill day after tomorrow",
+      "expect": {
+        "title": "Return the drill",
+        "for": [],
+        "start": "2026-11-11",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 17,
+            "end": 35,
+            "text": "day after tomorrow"
+          }
+        ]
+      }
+    },
+    {
+      "name": "in 3 days",
+      "lang": "en",
+      "input": "Return library books in 3 days",
+      "expect": {
+        "title": "Return library books",
+        "for": [],
+        "start": "2026-11-12",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 21,
+            "end": 30,
+            "text": "in 3 days"
+          }
+        ]
+      }
+    },
+    {
+      "name": "plan phrase: from 13:00, start only",
+      "lang": "en",
+      "input": "Open house saturday from 13:00",
+      "expect": {
+        "title": "Open house",
+        "for": [],
+        "start": "2026-11-14T13:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 11,
+            "end": 19,
+            "text": "saturday"
+          },
+          {
+            "kind": "time",
+            "start": 20,
+            "end": 30,
+            "text": "from 13:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "plan phrase: around 17:00",
+      "lang": "en",
+      "input": "Parcel arrives thursday around 17:00",
+      "expect": {
+        "title": "Parcel arrives",
+        "for": [],
+        "start": "2026-11-12T17:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": "around",
+        "spans": [
+          {
+            "kind": "date",
+            "start": 15,
+            "end": 23,
+            "text": "thursday"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 36,
+            "text": "around 17:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a time without a date is today",
+      "lang": "en",
+      "input": "Deep work 09:00 to 12:00",
+      "expect": {
+        "title": "Deep work",
+        "for": [],
+        "start": "2026-11-09T09:00:00",
+        "end": "2026-11-09T12:00:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "time",
+            "start": 10,
+            "end": 24,
+            "text": "09:00 to 12:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a time already past today rolls to tomorrow",
+      "lang": "en",
+      "input": "Call Oma 07:30",
+      "expect": {
+        "title": "Call Oma",
+        "for": [],
+        "start": "2026-11-10T07:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "time",
+            "start": 9,
+            "end": 14,
+            "text": "07:30"
+          }
+        ]
+      },
+      "note": "\"Oma\" without a place connector is neither a person nor a place, so it stays in the title."
+    },
+    {
+      "name": "an explicit today keeps a past time and warns",
+      "lang": "en",
+      "input": "Breakfast meeting today 07:00",
+      "expect": {
+        "title": "Breakfast meeting",
+        "for": [],
+        "start": "2026-11-09T07:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 18,
+            "end": 23,
+            "text": "today"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 29,
+            "text": "07:00"
+          }
+        ],
+        "warnings": [
+          "past-time"
+        ]
+      },
+      "note": "Only a time with no date rolls to tomorrow; with \"today\" said, the past time is kept and flagged."
+    },
+    {
+      "name": "4pm",
+      "lang": "en",
+      "input": "Pick up the parcel 4pm",
+      "expect": {
+        "title": "Pick up the parcel",
+        "for": [],
+        "start": "2026-11-09T16:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "time",
+            "start": 19,
+            "end": 22,
+            "text": "4pm"
+          }
+        ]
+      }
+    },
+    {
+      "name": "4:45pm on a weekday",
+      "lang": "en",
+      "input": "Piano lesson Nina thursday 4:45pm",
+      "expect": {
+        "title": "Piano lesson",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-12T16:45:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 13,
+            "end": 17,
+            "text": "Nina"
+          },
+          {
+            "kind": "date",
+            "start": 18,
+            "end": 26,
+            "text": "thursday"
+          },
+          {
+            "kind": "time",
+            "start": 27,
+            "end": 33,
+            "text": "4:45pm"
+          }
+        ]
+      }
+    },
+    {
+      "name": "at 5 is a time, not a place",
+      "lang": "en",
+      "input": "Drinks at 5 friday",
+      "expect": {
+        "title": "Drinks",
+        "for": [],
+        "start": "2026-11-13T17:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "time",
+            "start": 7,
+            "end": 11,
+            "text": "at 5"
+          },
+          {
+            "kind": "date",
+            "start": 12,
+            "end": 18,
+            "text": "friday"
+          }
+        ]
+      },
+      "note": "\"at\" before a number starts a time; the time qualifier words (at, from, around, by) are part of the time span."
+    },
+    {
+      "name": "a duration sets the end",
+      "lang": "en",
+      "input": "Swimming lesson Pip saturday 10:00 for 2 hours",
+      "expect": {
+        "title": "Swimming lesson",
+        "for": [
+          "pip"
+        ],
+        "start": "2026-11-14T10:00:00",
+        "end": "2026-11-14T12:00:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 16,
+            "end": 19,
+            "text": "Pip"
+          },
+          {
+            "kind": "date",
+            "start": 20,
+            "end": 28,
+            "text": "saturday"
+          },
+          {
+            "kind": "time",
+            "start": 29,
+            "end": 34,
+            "text": "10:00"
+          },
+          {
+            "kind": "time",
+            "start": 35,
+            "end": 46,
+            "text": "for 2 hours"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a duration before the start",
+      "lang": "en",
+      "input": "Run for 45 min tomorrow 07:00",
+      "expect": {
+        "title": "Run",
+        "for": [],
+        "start": "2026-11-10T07:00:00",
+        "end": "2026-11-10T07:45:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "time",
+            "start": 4,
+            "end": 14,
+            "text": "for 45 min"
+          },
+          {
+            "kind": "date",
+            "start": 15,
+            "end": 23,
+            "text": "tomorrow"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 29,
+            "text": "07:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "weekday that disagrees with the date",
+      "lang": "en",
+      "input": "Party Thursday 13 November",
+      "expect": {
+        "title": "Party",
+        "for": [],
+        "start": "2026-11-13",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 6,
+            "end": 26,
+            "text": "Thursday 13 November"
+          }
+        ],
+        "warnings": [
+          "weekday-mismatch"
+        ]
+      }
+    },
+    {
+      "name": "month before day",
+      "lang": "en",
+      "input": "Book fair November 13 15:00",
+      "expect": {
+        "title": "Book fair",
+        "for": [],
+        "start": "2026-11-13T15:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 10,
+            "end": 21,
+            "text": "November 13"
+          },
+          {
+            "kind": "time",
+            "start": 22,
+            "end": 27,
+            "text": "15:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "short month, group 3 after the date",
+      "lang": "en",
+      "input": "School photos 20 nov group 3",
+      "expect": {
+        "title": "School photos",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-20",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 14,
+            "end": 20,
+            "text": "20 nov"
+          },
+          {
+            "kind": "for",
+            "start": 21,
+            "end": 28,
+            "text": "group 3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "day/month with slashes",
+      "lang": "en",
+      "input": "Vet 13/11 10:30",
+      "expect": {
+        "title": "Vet",
+        "for": [],
+        "start": "2026-11-13T10:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 4,
+            "end": 9,
+            "text": "13/11"
+          },
+          {
+            "kind": "time",
+            "start": 10,
+            "end": 15,
+            "text": "10:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "an ordinal day",
+      "lang": "en",
+      "input": "Bake sale on the 20th",
+      "expect": {
+        "title": "Bake sale",
+        "for": [],
+        "start": "2026-11-20",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 13,
+            "end": 21,
+            "text": "the 20th"
+          }
+        ]
+      },
+      "note": "An ordinal day takes its \"the\" into the date span; \"on\" before a date is a connector and leaves the title."
+    },
+    {
+      "name": "a day and month already past means next year",
+      "lang": "en",
+      "input": "Ski trip 14 February",
+      "expect": {
+        "title": "Ski trip",
+        "for": [],
+        "start": "2027-02-14",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 9,
+            "end": 20,
+            "text": "14 February"
+          }
+        ]
+      }
+    },
+    {
+      "name": "year rollover from the last week of December",
+      "lang": "en",
+      "input": "New year drinks 3 January",
+      "now": "2026-12-28T09:00:00+01:00",
+      "expect": {
+        "title": "New year drinks",
+        "for": [],
+        "start": "2027-01-03",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 25,
+            "text": "3 January"
+          }
+        ]
+      }
+    },
+    {
+      "name": "every other weekday",
+      "lang": "en",
+      "input": "Cleaner every other wed 10:00",
+      "expect": {
+        "title": "Cleaner",
+        "for": [],
+        "start": "2026-11-11T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;INTERVAL=2;BYDAY=WE",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "repeat",
+            "start": 8,
+            "end": 23,
+            "text": "every other wed"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 29,
+            "text": "10:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "every mon and wed",
+      "lang": "en",
+      "input": "Hockey Nina every mon and wed 18:00",
+      "expect": {
+        "title": "Hockey",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-09T18:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,WE",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 7,
+            "end": 11,
+            "text": "Nina"
+          },
+          {
+            "kind": "repeat",
+            "start": 12,
+            "end": 29,
+            "text": "every mon and wed"
+          },
+          {
+            "kind": "time",
+            "start": 30,
+            "end": 35,
+            "text": "18:00"
+          }
+        ]
+      },
+      "note": "\"and\" between weekdays joins weekdays inside the repeat span, not people."
+    },
+    {
+      "name": "every last friday, with a non-person",
+      "lang": "en",
+      "input": "Drinks with the team every last friday 17:00",
+      "expect": {
+        "title": "Drinks with the team",
+        "for": [],
+        "start": "2026-11-27T17:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=MONTHLY;BYDAY=-1FR",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "repeat",
+            "start": 21,
+            "end": 38,
+            "text": "every last friday"
+          },
+          {
+            "kind": "time",
+            "start": 39,
+            "end": 44,
+            "text": "17:00"
+          }
+        ]
+      },
+      "note": "\"with\" followed by something that is not a household person stays in the title and adds nobody."
+    },
+    {
+      "name": "every first monday starts next month",
+      "lang": "en",
+      "input": "Book club every first monday 20:00",
+      "expect": {
+        "title": "Book club",
+        "for": [],
+        "start": "2026-12-07T20:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=MONTHLY;BYDAY=1MO",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "repeat",
+            "start": 10,
+            "end": 28,
+            "text": "every first monday"
+          },
+          {
+            "kind": "time",
+            "start": 29,
+            "end": 34,
+            "text": "20:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "every weekday",
+      "lang": "en",
+      "input": "Stand-up every weekday 09:15",
+      "expect": {
+        "title": "Stand-up",
+        "for": [],
+        "start": "2026-11-09T09:15:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "repeat",
+            "start": 9,
+            "end": 22,
+            "text": "every weekday"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 28,
+            "text": "09:15"
+          }
+        ]
+      }
+    },
+    {
+      "name": "every day",
+      "lang": "en",
+      "input": "Medicine Pip every day 08:30",
+      "expect": {
+        "title": "Medicine",
+        "for": [
+          "pip"
+        ],
+        "start": "2026-11-09T08:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=DAILY",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 12,
+            "text": "Pip"
+          },
+          {
+            "kind": "repeat",
+            "start": 13,
+            "end": 22,
+            "text": "every day"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 28,
+            "text": "08:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "every month on an ordinal day",
+      "lang": "en",
+      "input": "Pocket money on the 1st every month",
+      "expect": {
+        "title": "Pocket money",
+        "for": [],
+        "start": "2026-12-01",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=MONTHLY;BYMONTHDAY=1",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 23,
+            "text": "the 1st"
+          },
+          {
+            "kind": "repeat",
+            "start": 24,
+            "end": 35,
+            "text": "every month"
+          }
+        ]
+      },
+      "note": "A monthly repeat with an ordinal day writes BYMONTHDAY; a yearly repeat with a day and month writes FREQ=YEARLY only (DTSTART carries the date)."
+    },
+    {
+      "name": "every year on a date",
+      "lang": "en",
+      "input": "Anniversary every year 3 June",
+      "expect": {
+        "title": "Anniversary",
+        "for": [],
+        "start": "2027-06-03",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=YEARLY",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "repeat",
+            "start": 12,
+            "end": 22,
+            "text": "every year"
+          },
+          {
+            "kind": "date",
+            "start": 23,
+            "end": 29,
+            "text": "3 June"
+          }
+        ]
+      }
+    },
+    {
+      "name": "an until date",
+      "lang": "en",
+      "input": "Swimming Nina every mon 16:45 until 18 December",
+      "expect": {
+        "title": "Swimming",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-09T16:45:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=MO",
+          "until": "2026-12-18",
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 13,
+            "text": "Nina"
+          },
+          {
+            "kind": "repeat",
+            "start": 14,
+            "end": 23,
+            "text": "every mon"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 29,
+            "text": "16:45"
+          },
+          {
+            "kind": "repeat",
+            "start": 30,
+            "end": 47,
+            "text": "until 18 December"
+          }
+        ]
+      }
+    },
+    {
+      "name": "school weeks only",
+      "lang": "en",
+      "input": "Swimming Nina every mon 16:45 to 17:45 school weeks only",
+      "expect": {
+        "title": "Swimming",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-09T16:45:00",
+        "end": "2026-11-09T17:45:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=MO",
+          "until": null,
+          "termOnly": true
+        },
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 13,
+            "text": "Nina"
+          },
+          {
+            "kind": "repeat",
+            "start": 14,
+            "end": 23,
+            "text": "every mon"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 38,
+            "text": "16:45 to 17:45"
+          },
+          {
+            "kind": "repeat",
+            "start": 39,
+            "end": 56,
+            "text": "school weeks only"
+          }
+        ]
+      }
+    },
+    {
+      "name": "explicit my calendar wins over two people",
+      "lang": "en",
+      "input": "Dinner with Mila saturday 19:00 in my calendar",
+      "expect": {
+        "title": "Dinner",
+        "for": [
+          "jelle",
+          "mila"
+        ],
+        "start": "2026-11-14T19:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 12,
+            "end": 16,
+            "text": "Mila"
+          },
+          {
+            "kind": "date",
+            "start": 17,
+            "end": 25,
+            "text": "saturday"
+          },
+          {
+            "kind": "time",
+            "start": 26,
+            "end": 31,
+            "text": "19:00"
+          },
+          {
+            "kind": "calendar",
+            "start": 32,
+            "end": 46,
+            "text": "in my calendar"
+          }
+        ]
+      },
+      "note": "A calendar span covers the whole phrase, its preposition included."
+    },
+    {
+      "name": "explicit family calendar for the author alone",
+      "lang": "en",
+      "input": "Haircut Jelle saturday 10:00 family calendar",
+      "expect": {
+        "title": "Haircut",
+        "for": [
+          "jelle"
+        ],
+        "start": "2026-11-14T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 13,
+            "text": "Jelle"
+          },
+          {
+            "kind": "date",
+            "start": 14,
+            "end": 22,
+            "text": "saturday"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 28,
+            "text": "10:00"
+          },
+          {
+            "kind": "calendar",
+            "start": 29,
+            "end": 44,
+            "text": "family calendar"
+          }
+        ]
+      },
+      "note": "\"family\" followed by \"calendar\" is the calendar, not everyone."
+    },
+    {
+      "name": "the author alone is personal",
+      "lang": "en",
+      "input": "Haircut Jelle saturday 10:00",
+      "expect": {
+        "title": "Haircut",
+        "for": [
+          "jelle"
+        ],
+        "start": "2026-11-14T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 13,
+            "text": "Jelle"
+          },
+          {
+            "kind": "date",
+            "start": 14,
+            "end": 22,
+            "text": "saturday"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 28,
+            "text": "10:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nothing recognised",
+      "lang": "en",
+      "input": "Fix the bike light",
+      "expect": {
+        "title": "Fix the bike light",
+        "for": [],
+        "start": null,
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": []
+      }
+    },
+    {
+      "name": "a free-text place with nobody named",
+      "lang": "en",
+      "input": "Haircut tuesday 10:00 at Salon Mooi",
+      "expect": {
+        "title": "Haircut",
+        "for": [],
+        "start": "2026-11-10T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": null,
+          "text": "Salon Mooi"
+        },
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 8,
+            "end": 15,
+            "text": "tuesday"
+          },
+          {
+            "kind": "time",
+            "start": 16,
+            "end": 21,
+            "text": "10:00"
+          },
+          {
+            "kind": "place",
+            "start": 25,
+            "end": 35,
+            "text": "Salon Mooi"
+          }
+        ]
+      }
+    },
+    {
+      "name": "the alias home resolves to the Home place",
+      "lang": "en",
+      "input": "Playdate Tim saturday 14:00 at home",
+      "expect": {
+        "title": "Playdate",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-14T14:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": "urn:uuid:home",
+          "text": "home"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 12,
+            "text": "Tim"
+          },
+          {
+            "kind": "date",
+            "start": 13,
+            "end": 21,
+            "text": "saturday"
+          },
+          {
+            "kind": "time",
+            "start": 22,
+            "end": 27,
+            "text": "14:00"
+          },
+          {
+            "kind": "place",
+            "start": 31,
+            "end": 35,
+            "text": "home"
+          }
+        ]
+      }
+    },
+    {
+      "name": "with Mila adds the author",
+      "lang": "en",
+      "input": "Lunch with Mila friday 12:30",
+      "expect": {
+        "title": "Lunch",
+        "for": [
+          "jelle",
+          "mila"
+        ],
+        "start": "2026-11-13T12:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 11,
+            "end": 15,
+            "text": "Mila"
+          },
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 22,
+            "text": "friday"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 28,
+            "text": "12:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "two people joined by and",
+      "lang": "en",
+      "input": "Shoe shopping Mila and Nina saturday",
+      "expect": {
+        "title": "Shoe shopping",
+        "for": [
+          "mila",
+          "nina"
+        ],
+        "start": "2026-11-14",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 14,
+            "end": 27,
+            "text": "Mila and Nina"
+          },
+          {
+            "kind": "date",
+            "start": 28,
+            "end": 36,
+            "text": "saturday"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a possessive name",
+      "lang": "en",
+      "input": "Tim's football training thursday 17:00",
+      "expect": {
+        "title": "Football training",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-12T17:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 0,
+            "end": 5,
+            "text": "Tim's"
+          },
+          {
+            "kind": "date",
+            "start": 24,
+            "end": 32,
+            "text": "thursday"
+          },
+          {
+            "kind": "time",
+            "start": 33,
+            "end": 38,
+            "text": "17:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "the kids",
+      "lang": "en",
+      "input": "Cinema the kids saturday 14:00",
+      "expect": {
+        "title": "Cinema",
+        "for": [
+          "nina",
+          "tim",
+          "pip"
+        ],
+        "start": "2026-11-14T14:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 7,
+            "end": 15,
+            "text": "the kids"
+          },
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 24,
+            "text": "saturday"
+          },
+          {
+            "kind": "time",
+            "start": 25,
+            "end": 30,
+            "text": "14:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "family as a word means everyone",
+      "lang": "en",
+      "input": "Family walk sunday 14:00",
+      "expect": {
+        "title": "Walk",
+        "for": [
+          "jelle",
+          "mila",
+          "nina",
+          "tim",
+          "pip"
+        ],
+        "start": "2026-11-15T14:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 0,
+            "end": 6,
+            "text": "Family"
+          },
+          {
+            "kind": "date",
+            "start": 12,
+            "end": 18,
+            "text": "sunday"
+          },
+          {
+            "kind": "time",
+            "start": 19,
+            "end": 24,
+            "text": "14:00"
+          }
+        ]
+      },
+      "note": "\"Family\" not followed by calendar or agenda is everyone, even as the first word, so the title loses it."
+    },
+    {
+      "name": "tonight without a time",
+      "lang": "en",
+      "input": "Pizza tonight",
+      "expect": {
+        "title": "Pizza",
+        "for": [],
+        "start": "2026-11-09T19:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": "around",
+        "spans": [
+          {
+            "kind": "date",
+            "start": 6,
+            "end": 13,
+            "text": "tonight"
+          }
+        ]
+      },
+      "note": "\"tonight\" is one span of kind date that also sets 19:00 and timeHint around."
+    },
+    {
+      "name": "tonight with a time",
+      "lang": "en",
+      "input": "Movie tonight 20:00",
+      "expect": {
+        "title": "Movie",
+        "for": [],
+        "start": "2026-11-09T20:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 6,
+            "end": 13,
+            "text": "tonight"
+          },
+          {
+            "kind": "time",
+            "start": 14,
+            "end": 19,
+            "text": "20:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "all day said out loud",
+      "lang": "en",
+      "input": "Conference Mila friday all day",
+      "expect": {
+        "title": "Conference",
+        "for": [
+          "mila"
+        ],
+        "start": "2026-11-13",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 11,
+            "end": 15,
+            "text": "Mila"
+          },
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 22,
+            "text": "friday"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 30,
+            "text": "all day"
+          }
+        ]
+      }
+    },
+    {
+      "name": "an emoji before the spans (UTF-16 offsets)",
+      "lang": "en",
+      "input": "🎂 Cake Nina sunday",
+      "expect": {
+        "title": "🎂 Cake",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-15",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 12,
+            "text": "Nina"
+          },
+          {
+            "kind": "date",
+            "start": 13,
+            "end": 19,
+            "text": "sunday"
+          }
+        ]
+      },
+      "note": "The emoji is two UTF-16 code units; the title is not re-cased because its first character is not a letter."
+    },
+    {
+      "name": "voetbal, the Dutch twin",
+      "lang": "nl",
+      "input": "Voetbal Tim elke woensdag 16:45 tot 18:15 bij VV Parkland",
+      "expect": {
+        "title": "Voetbal",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-11T16:45:00",
+        "end": "2026-11-11T18:15:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "until": null,
+          "termOnly": false
+        },
+        "place": {
+          "ref": "urn:uuid:vv-parkland",
+          "text": "VV Parkland"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 11,
+            "text": "Tim"
+          },
+          {
+            "kind": "repeat",
+            "start": 12,
+            "end": 25,
+            "text": "elke woensdag"
+          },
+          {
+            "kind": "time",
+            "start": 26,
+            "end": 41,
+            "text": "16:45 tot 18:15"
+          },
+          {
+            "kind": "place",
+            "start": 46,
+            "end": 57,
+            "text": "VV Parkland"
+          }
+        ]
+      }
+    },
+    {
+      "name": "voetbal, alleen schoolweken",
+      "lang": "nl",
+      "input": "Voetbal Tim elke woensdag 16:45 tot 18:15 bij VV Parkland alleen schoolweken",
+      "expect": {
+        "title": "Voetbal",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-11T16:45:00",
+        "end": "2026-11-11T18:15:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "until": null,
+          "termOnly": true
+        },
+        "place": {
+          "ref": "urn:uuid:vv-parkland",
+          "text": "VV Parkland"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 11,
+            "text": "Tim"
+          },
+          {
+            "kind": "repeat",
+            "start": 12,
+            "end": 25,
+            "text": "elke woensdag"
+          },
+          {
+            "kind": "time",
+            "start": 26,
+            "end": 41,
+            "text": "16:45 tot 18:15"
+          },
+          {
+            "kind": "place",
+            "start": 46,
+            "end": 57,
+            "text": "VV Parkland"
+          },
+          {
+            "kind": "repeat",
+            "start": 58,
+            "end": 76,
+            "text": "alleen schoolweken"
+          }
+        ]
+      }
+    },
+    {
+      "name": "niet in de vakanties",
+      "lang": "nl",
+      "input": "Muziekles Nina iedere woensdag 15:00 niet in de vakanties",
+      "expect": {
+        "title": "Muziekles",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-11T15:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "until": null,
+          "termOnly": true
+        },
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 10,
+            "end": 14,
+            "text": "Nina"
+          },
+          {
+            "kind": "repeat",
+            "start": 15,
+            "end": 30,
+            "text": "iedere woensdag"
+          },
+          {
+            "kind": "time",
+            "start": 31,
+            "end": 36,
+            "text": "15:00"
+          },
+          {
+            "kind": "repeat",
+            "start": 37,
+            "end": 57,
+            "text": "niet in de vakanties"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zwemmen with dotted times",
+      "lang": "nl",
+      "input": "Zwemmen Nina elke maandag 16.45 tot 17.45",
+      "expect": {
+        "title": "Zwemmen",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-09T16:45:00",
+        "end": "2026-11-09T17:45:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=MO",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 12,
+            "text": "Nina"
+          },
+          {
+            "kind": "repeat",
+            "start": 13,
+            "end": 25,
+            "text": "elke maandag"
+          },
+          {
+            "kind": "time",
+            "start": 26,
+            "end": 41,
+            "text": "16.45 tot 17.45"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sportdag groep 5 with a free-text place",
+      "lang": "nl",
+      "input": "Sportdag groep 5 vrijdag 13 november 09:00 tot 14:30 bij Sportpark West",
+      "expect": {
+        "title": "Sportdag",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-13T09:00:00",
+        "end": "2026-11-13T14:30:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": null,
+          "text": "Sportpark West"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 16,
+            "text": "groep 5"
+          },
+          {
+            "kind": "date",
+            "start": 17,
+            "end": 36,
+            "text": "vrijdag 13 november"
+          },
+          {
+            "kind": "time",
+            "start": 37,
+            "end": 52,
+            "text": "09:00 tot 14:30"
+          },
+          {
+            "kind": "place",
+            "start": 57,
+            "end": 71,
+            "text": "Sportpark West"
+          }
+        ]
+      }
+    },
+    {
+      "name": "plan phrase: vrijdag 13 november, hele dag",
+      "lang": "nl",
+      "input": "Sportdag vrijdag 13 november",
+      "expect": {
+        "title": "Sportdag",
+        "for": [],
+        "start": "2026-11-13",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 9,
+            "end": 28,
+            "text": "vrijdag 13 november"
+          }
+        ]
+      }
+    },
+    {
+      "name": "volgende woensdag on a Monday",
+      "lang": "nl",
+      "input": "Ouderavond volgende woensdag 19:30",
+      "expect": {
+        "title": "Ouderavond",
+        "for": [],
+        "start": "2026-11-18T19:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 11,
+            "end": 28,
+            "text": "volgende woensdag"
+          },
+          {
+            "kind": "time",
+            "start": 29,
+            "end": 34,
+            "text": "19:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "volgende maandag on a Sunday",
+      "lang": "nl",
+      "input": "Kapper volgende maandag 10:00",
+      "now": "2026-11-15T10:00:00+01:00",
+      "expect": {
+        "title": "Kapper",
+        "for": [],
+        "start": "2026-11-16T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 7,
+            "end": 23,
+            "text": "volgende maandag"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 29,
+            "text": "10:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "aanstaande vrijdag",
+      "lang": "nl",
+      "input": "Etentje aanstaande vrijdag 19:00",
+      "expect": {
+        "title": "Etentje",
+        "for": [],
+        "start": "2026-11-13T19:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 8,
+            "end": 26,
+            "text": "aanstaande vrijdag"
+          },
+          {
+            "kind": "time",
+            "start": 27,
+            "end": 32,
+            "text": "19:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "morgen, hele dag",
+      "lang": "nl",
+      "input": "Loodgieter bellen morgen",
+      "expect": {
+        "title": "Loodgieter bellen",
+        "for": [],
+        "start": "2026-11-10",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 18,
+            "end": 24,
+            "text": "morgen"
+          }
+        ]
+      }
+    },
+    {
+      "name": "overmorgen",
+      "lang": "nl",
+      "input": "Boormachine terugbrengen overmorgen",
+      "expect": {
+        "title": "Boormachine terugbrengen",
+        "for": [],
+        "start": "2026-11-11",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 25,
+            "end": 35,
+            "text": "overmorgen"
+          }
+        ]
+      }
+    },
+    {
+      "name": "over 3 dagen",
+      "lang": "nl",
+      "input": "Bibliotheekboeken terugbrengen over 3 dagen",
+      "expect": {
+        "title": "Bibliotheekboeken terugbrengen",
+        "for": [],
+        "start": "2026-11-12",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 31,
+            "end": 43,
+            "text": "over 3 dagen"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vandaag met een tijd",
+      "lang": "nl",
+      "input": "Pakket ophalen vandaag 16:00",
+      "expect": {
+        "title": "Pakket ophalen",
+        "for": [],
+        "start": "2026-11-09T16:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 15,
+            "end": 22,
+            "text": "vandaag"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 28,
+            "text": "16:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tandarts on a weekday",
+      "lang": "nl",
+      "input": "Tandarts Tim dinsdag 16:00",
+      "expect": {
+        "title": "Tandarts",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-10T16:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 12,
+            "text": "Tim"
+          },
+          {
+            "kind": "date",
+            "start": 13,
+            "end": 20,
+            "text": "dinsdag"
+          },
+          {
+            "kind": "time",
+            "start": 21,
+            "end": 26,
+            "text": "16:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vanaf 13:00",
+      "lang": "nl",
+      "input": "Open dag zaterdag vanaf 13:00",
+      "expect": {
+        "title": "Open dag",
+        "for": [],
+        "start": "2026-11-14T13:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 9,
+            "end": 17,
+            "text": "zaterdag"
+          },
+          {
+            "kind": "time",
+            "start": 18,
+            "end": 29,
+            "text": "vanaf 13:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "van ... tot",
+      "lang": "nl",
+      "input": "Markt zaterdag van 10:00 tot 12:00",
+      "expect": {
+        "title": "Markt",
+        "for": [],
+        "start": "2026-11-14T10:00:00",
+        "end": "2026-11-14T12:00:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 6,
+            "end": 14,
+            "text": "zaterdag"
+          },
+          {
+            "kind": "time",
+            "start": 15,
+            "end": 34,
+            "text": "van 10:00 tot 12:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rond 17:00",
+      "lang": "nl",
+      "input": "Boodschappen bezorgd donderdag rond 17:00",
+      "expect": {
+        "title": "Boodschappen bezorgd",
+        "for": [],
+        "start": "2026-11-12T17:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": "around",
+        "spans": [
+          {
+            "kind": "date",
+            "start": 21,
+            "end": 30,
+            "text": "donderdag"
+          },
+          {
+            "kind": "time",
+            "start": 31,
+            "end": 41,
+            "text": "rond 17:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "omstreeks 17:00",
+      "lang": "nl",
+      "input": "Pakket komt omstreeks 17:00",
+      "expect": {
+        "title": "Pakket komt",
+        "for": [],
+        "start": "2026-11-09T17:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": "around",
+        "spans": [
+          {
+            "kind": "time",
+            "start": 12,
+            "end": 27,
+            "text": "omstreeks 17:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "uiterlijk 08:45 bij school",
+      "lang": "nl",
+      "input": "Wegbrengen Nina vrijdag uiterlijk 08:45 bij De Rozenhoek",
+      "expect": {
+        "title": "Wegbrengen",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-13T08:45:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": "urn:uuid:de-rozenhoek",
+          "text": "De Rozenhoek"
+        },
+        "calendar": "family",
+        "timeHint": "by",
+        "spans": [
+          {
+            "kind": "for",
+            "start": 11,
+            "end": 15,
+            "text": "Nina"
+          },
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 23,
+            "text": "vrijdag"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 39,
+            "text": "uiterlijk 08:45"
+          },
+          {
+            "kind": "place",
+            "start": 44,
+            "end": 56,
+            "text": "De Rozenhoek"
+          }
+        ]
+      }
+    },
+    {
+      "name": "speelafspraak bij een alias, voor Nina",
+      "lang": "nl",
+      "input": "Speelafspraak bij Linde's zaterdag 13:00 tot 17:00 voor Nina",
+      "expect": {
+        "title": "Speelafspraak",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-14T13:00:00",
+        "end": "2026-11-14T17:00:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": "urn:uuid:de-vries",
+          "text": "Linde's"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "place",
+            "start": 18,
+            "end": 25,
+            "text": "Linde's"
+          },
+          {
+            "kind": "date",
+            "start": 26,
+            "end": 34,
+            "text": "zaterdag"
+          },
+          {
+            "kind": "time",
+            "start": 35,
+            "end": 50,
+            "text": "13:00 tot 17:00"
+          },
+          {
+            "kind": "for",
+            "start": 56,
+            "end": 60,
+            "text": "Nina"
+          }
+        ]
+      }
+    },
+    {
+      "name": "lunch bij Oma en Opa, iedereen",
+      "lang": "nl",
+      "input": "Lunch bij Oma en Opa zondag 12:00 tot 15:00 iedereen",
+      "expect": {
+        "title": "Lunch",
+        "for": [
+          "jelle",
+          "mila",
+          "nina",
+          "tim",
+          "pip"
+        ],
+        "start": "2026-11-15T12:00:00",
+        "end": "2026-11-15T15:00:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": "urn:uuid:oma-opa",
+          "text": "Oma en Opa"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "place",
+            "start": 10,
+            "end": 20,
+            "text": "Oma en Opa"
+          },
+          {
+            "kind": "date",
+            "start": 21,
+            "end": 27,
+            "text": "zondag"
+          },
+          {
+            "kind": "time",
+            "start": 28,
+            "end": 43,
+            "text": "12:00 tot 15:00"
+          },
+          {
+            "kind": "for",
+            "start": 44,
+            "end": 52,
+            "text": "iedereen"
+          }
+        ]
+      }
+    },
+    {
+      "name": "oud papier, hele dag wekelijks",
+      "lang": "nl",
+      "input": "Oud papier Tim elke dinsdag",
+      "expect": {
+        "title": "Oud papier",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-10",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=TU",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 11,
+            "end": 14,
+            "text": "Tim"
+          },
+          {
+            "kind": "repeat",
+            "start": 15,
+            "end": 27,
+            "text": "elke dinsdag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "op before an unknown place stays in the title",
+      "lang": "nl",
+      "input": "Mila op kantoor vrijdag",
+      "expect": {
+        "title": "Op kantoor",
+        "for": [
+          "mila"
+        ],
+        "start": "2026-11-13",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 0,
+            "end": 4,
+            "text": "Mila"
+          },
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 23,
+            "text": "vrijdag"
+          }
+        ]
+      },
+      "note": "After \"op\" only known places count; \"op kantoor\" is not one, so both words stay in the title."
+    },
+    {
+      "name": "op before a weekday is a date connector",
+      "lang": "nl",
+      "input": "Zwemles Pip op vrijdag 15:30",
+      "expect": {
+        "title": "Zwemles",
+        "for": [
+          "pip"
+        ],
+        "start": "2026-11-13T15:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 11,
+            "text": "Pip"
+          },
+          {
+            "kind": "date",
+            "start": 15,
+            "end": 22,
+            "text": "vrijdag"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 28,
+            "text": "15:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "café met Mila (non-ASCII title)",
+      "lang": "nl",
+      "input": "Café met Mila morgen 10:00",
+      "expect": {
+        "title": "Café",
+        "for": [
+          "jelle",
+          "mila"
+        ],
+        "start": "2026-11-10T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 13,
+            "text": "Mila"
+          },
+          {
+            "kind": "date",
+            "start": 14,
+            "end": 20,
+            "text": "morgen"
+          },
+          {
+            "kind": "time",
+            "start": 21,
+            "end": 26,
+            "text": "10:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "met Mila",
+      "lang": "nl",
+      "input": "Lunch met Mila vrijdag 12:30",
+      "expect": {
+        "title": "Lunch",
+        "for": [
+          "jelle",
+          "mila"
+        ],
+        "start": "2026-11-13T12:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 10,
+            "end": 14,
+            "text": "Mila"
+          },
+          {
+            "kind": "date",
+            "start": 15,
+            "end": 22,
+            "text": "vrijdag"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 28,
+            "text": "12:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "jaarwisseling: 3 januari",
+      "lang": "nl",
+      "input": "Nieuwjaarsborrel 3 januari",
+      "now": "2026-12-28T09:00:00+01:00",
+      "expect": {
+        "title": "Nieuwjaarsborrel",
+        "for": [],
+        "start": "2027-01-03",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 17,
+            "end": 26,
+            "text": "3 januari"
+          }
+        ]
+      }
+    },
+    {
+      "name": "weekdag klopt niet met de datum",
+      "lang": "nl",
+      "input": "Feest donderdag 13 november",
+      "expect": {
+        "title": "Feest",
+        "for": [],
+        "start": "2026-11-13",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 6,
+            "end": 27,
+            "text": "donderdag 13 november"
+          }
+        ],
+        "warnings": [
+          "weekday-mismatch"
+        ]
+      }
+    },
+    {
+      "name": "een tijd die al voorbij is gaat naar morgen",
+      "lang": "nl",
+      "input": "Oma bellen 07:30",
+      "expect": {
+        "title": "Oma bellen",
+        "for": [],
+        "start": "2026-11-10T07:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "time",
+            "start": 11,
+            "end": 16,
+            "text": "07:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "half vijf",
+      "lang": "nl",
+      "input": "Pianoles Nina donderdag half vijf",
+      "expect": {
+        "title": "Pianoles",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-12T16:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 13,
+            "text": "Nina"
+          },
+          {
+            "kind": "date",
+            "start": 14,
+            "end": 23,
+            "text": "donderdag"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 33,
+            "text": "half vijf"
+          }
+        ]
+      }
+    },
+    {
+      "name": "16u",
+      "lang": "nl",
+      "input": "Kapper Mila woensdag 16u",
+      "expect": {
+        "title": "Kapper",
+        "for": [
+          "mila"
+        ],
+        "start": "2026-11-11T16:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 7,
+            "end": 11,
+            "text": "Mila"
+          },
+          {
+            "kind": "date",
+            "start": 12,
+            "end": 20,
+            "text": "woensdag"
+          },
+          {
+            "kind": "time",
+            "start": 21,
+            "end": 24,
+            "text": "16u"
+          }
+        ]
+      }
+    },
+    {
+      "name": "16 uur",
+      "lang": "nl",
+      "input": "Vergadering vrijdag 16 uur",
+      "expect": {
+        "title": "Vergadering",
+        "for": [],
+        "start": "2026-11-13T16:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 12,
+            "end": 19,
+            "text": "vrijdag"
+          },
+          {
+            "kind": "time",
+            "start": 20,
+            "end": 26,
+            "text": "16 uur"
+          }
+        ]
+      }
+    },
+    {
+      "name": "om 5 is in de middag",
+      "lang": "nl",
+      "input": "Borrel om 5 vrijdag",
+      "expect": {
+        "title": "Borrel",
+        "for": [],
+        "start": "2026-11-13T17:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "time",
+            "start": 7,
+            "end": 11,
+            "text": "om 5"
+          },
+          {
+            "kind": "date",
+            "start": 12,
+            "end": 19,
+            "text": "vrijdag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "2 uur lang",
+      "lang": "nl",
+      "input": "Zwemles Pip zaterdag 10:00 2 uur lang",
+      "expect": {
+        "title": "Zwemles",
+        "for": [
+          "pip"
+        ],
+        "start": "2026-11-14T10:00:00",
+        "end": "2026-11-14T12:00:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 11,
+            "text": "Pip"
+          },
+          {
+            "kind": "date",
+            "start": 12,
+            "end": 20,
+            "text": "zaterdag"
+          },
+          {
+            "kind": "time",
+            "start": 21,
+            "end": 26,
+            "text": "10:00"
+          },
+          {
+            "kind": "time",
+            "start": 27,
+            "end": 37,
+            "text": "2 uur lang"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tot followed by a date is an until",
+      "lang": "nl",
+      "input": "Zwemmen Nina elke maandag 16:45 tot 18 december",
+      "expect": {
+        "title": "Zwemmen",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-09T16:45:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=MO",
+          "until": "2026-12-18",
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 12,
+            "text": "Nina"
+          },
+          {
+            "kind": "repeat",
+            "start": 13,
+            "end": 25,
+            "text": "elke maandag"
+          },
+          {
+            "kind": "time",
+            "start": 26,
+            "end": 31,
+            "text": "16:45"
+          },
+          {
+            "kind": "repeat",
+            "start": 32,
+            "end": 47,
+            "text": "tot 18 december"
+          }
+        ]
+      },
+      "note": "\"tot 18\" could start a time range; because \"18 december\" reads as a date, \"tot\" is an until and the time has no end."
+    },
+    {
+      "name": "om de week woensdag",
+      "lang": "nl",
+      "input": "Schoonmaakster om de week woensdag 10:00",
+      "expect": {
+        "title": "Schoonmaakster",
+        "for": [],
+        "start": "2026-11-11T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;INTERVAL=2;BYDAY=WE",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "repeat",
+            "start": 15,
+            "end": 34,
+            "text": "om de week woensdag"
+          },
+          {
+            "kind": "time",
+            "start": 35,
+            "end": 40,
+            "text": "10:00"
+          }
+        ]
+      },
+      "note": "A weekday right after \"om de week\" or \"om de twee weken\" joins the repeat span, as in \"every other wed\"."
+    },
+    {
+      "name": "om de twee weken",
+      "lang": "nl",
+      "input": "Pianostemmer om de twee weken vrijdag",
+      "expect": {
+        "title": "Pianostemmer",
+        "for": [],
+        "start": "2026-11-13",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "repeat",
+            "start": 13,
+            "end": 37,
+            "text": "om de twee weken vrijdag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "elke maandag en woensdag",
+      "lang": "nl",
+      "input": "Hockey Nina elke maandag en woensdag 18:00",
+      "expect": {
+        "title": "Hockey",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-09T18:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,WE",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 7,
+            "end": 11,
+            "text": "Nina"
+          },
+          {
+            "kind": "repeat",
+            "start": 12,
+            "end": 36,
+            "text": "elke maandag en woensdag"
+          },
+          {
+            "kind": "time",
+            "start": 37,
+            "end": 42,
+            "text": "18:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "elke laatste vrijdag",
+      "lang": "nl",
+      "input": "Vrijdagmiddagborrel elke laatste vrijdag 17:00",
+      "expect": {
+        "title": "Vrijdagmiddagborrel",
+        "for": [],
+        "start": "2026-11-27T17:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=MONTHLY;BYDAY=-1FR",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "repeat",
+            "start": 20,
+            "end": 40,
+            "text": "elke laatste vrijdag"
+          },
+          {
+            "kind": "time",
+            "start": 41,
+            "end": 46,
+            "text": "17:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "elke eerste maandag",
+      "lang": "nl",
+      "input": "Leesclub elke eerste maandag 20:00",
+      "expect": {
+        "title": "Leesclub",
+        "for": [],
+        "start": "2026-12-07T20:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=MONTHLY;BYDAY=1MO",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "repeat",
+            "start": 9,
+            "end": 28,
+            "text": "elke eerste maandag"
+          },
+          {
+            "kind": "time",
+            "start": 29,
+            "end": 34,
+            "text": "20:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "doordeweeks",
+      "lang": "nl",
+      "input": "Stand-up doordeweeks 09:15",
+      "expect": {
+        "title": "Stand-up",
+        "for": [],
+        "start": "2026-11-09T09:15:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "repeat",
+            "start": 9,
+            "end": 20,
+            "text": "doordeweeks"
+          },
+          {
+            "kind": "time",
+            "start": 21,
+            "end": 26,
+            "text": "09:15"
+          }
+        ]
+      }
+    },
+    {
+      "name": "elke dag",
+      "lang": "nl",
+      "input": "Medicijn Pip elke dag 08:30",
+      "expect": {
+        "title": "Medicijn",
+        "for": [
+          "pip"
+        ],
+        "start": "2026-11-09T08:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=DAILY",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 12,
+            "text": "Pip"
+          },
+          {
+            "kind": "repeat",
+            "start": 13,
+            "end": 21,
+            "text": "elke dag"
+          },
+          {
+            "kind": "time",
+            "start": 22,
+            "end": 27,
+            "text": "08:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "jaarlijks",
+      "lang": "nl",
+      "input": "Trouwdag jaarlijks 3 juni",
+      "expect": {
+        "title": "Trouwdag",
+        "for": [],
+        "start": "2027-06-03",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=YEARLY",
+          "until": null,
+          "termOnly": false
+        },
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "repeat",
+            "start": 9,
+            "end": 18,
+            "text": "jaarlijks"
+          },
+          {
+            "kind": "date",
+            "start": 19,
+            "end": 25,
+            "text": "3 juni"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mijn agenda wins over two people",
+      "lang": "nl",
+      "input": "Etentje met Mila zaterdag 19:00 in mijn agenda",
+      "expect": {
+        "title": "Etentje",
+        "for": [
+          "jelle",
+          "mila"
+        ],
+        "start": "2026-11-14T19:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 12,
+            "end": 16,
+            "text": "Mila"
+          },
+          {
+            "kind": "date",
+            "start": 17,
+            "end": 25,
+            "text": "zaterdag"
+          },
+          {
+            "kind": "time",
+            "start": 26,
+            "end": 31,
+            "text": "19:00"
+          },
+          {
+            "kind": "calendar",
+            "start": 32,
+            "end": 46,
+            "text": "in mijn agenda"
+          }
+        ]
+      }
+    },
+    {
+      "name": "op de familieagenda for the author alone",
+      "lang": "nl",
+      "input": "Kapper Jelle zaterdag 10:00 op de familieagenda",
+      "expect": {
+        "title": "Kapper",
+        "for": [
+          "jelle"
+        ],
+        "start": "2026-11-14T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 7,
+            "end": 12,
+            "text": "Jelle"
+          },
+          {
+            "kind": "date",
+            "start": 13,
+            "end": 21,
+            "text": "zaterdag"
+          },
+          {
+            "kind": "time",
+            "start": 22,
+            "end": 27,
+            "text": "10:00"
+          },
+          {
+            "kind": "calendar",
+            "start": 28,
+            "end": 47,
+            "text": "op de familieagenda"
+          }
+        ]
+      }
+    },
+    {
+      "name": "niets herkend",
+      "lang": "nl",
+      "input": "Fietslampje maken",
+      "expect": {
+        "title": "Fietslampje maken",
+        "for": [],
+        "start": null,
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": []
+      }
+    },
+    {
+      "name": "een vrije plek zonder personen",
+      "lang": "nl",
+      "input": "Kapper dinsdag 10:00 bij Salon Mooi",
+      "expect": {
+        "title": "Kapper",
+        "for": [],
+        "start": "2026-11-10T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": null,
+          "text": "Salon Mooi"
+        },
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 7,
+            "end": 14,
+            "text": "dinsdag"
+          },
+          {
+            "kind": "time",
+            "start": 15,
+            "end": 20,
+            "text": "10:00"
+          },
+          {
+            "kind": "place",
+            "start": 25,
+            "end": 35,
+            "text": "Salon Mooi"
+          }
+        ]
+      }
+    },
+    {
+      "name": "de kinderen",
+      "lang": "nl",
+      "input": "Bioscoop de kinderen zaterdag 14:00",
+      "expect": {
+        "title": "Bioscoop",
+        "for": [
+          "nina",
+          "tim",
+          "pip"
+        ],
+        "start": "2026-11-14T14:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 20,
+            "text": "de kinderen"
+          },
+          {
+            "kind": "date",
+            "start": 21,
+            "end": 29,
+            "text": "zaterdag"
+          },
+          {
+            "kind": "time",
+            "start": 30,
+            "end": 35,
+            "text": "14:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tim en Pip, joined by en",
+      "lang": "nl",
+      "input": "Kapper Tim en Pip woensdag 15:00",
+      "expect": {
+        "title": "Kapper",
+        "for": [
+          "tim",
+          "pip"
+        ],
+        "start": "2026-11-11T15:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 7,
+            "end": 17,
+            "text": "Tim en Pip"
+          },
+          {
+            "kind": "date",
+            "start": 18,
+            "end": 26,
+            "text": "woensdag"
+          },
+          {
+            "kind": "time",
+            "start": 27,
+            "end": 32,
+            "text": "15:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "het gezin",
+      "lang": "nl",
+      "input": "Wandelen het gezin zondag 14:00",
+      "expect": {
+        "title": "Wandelen",
+        "for": [
+          "jelle",
+          "mila",
+          "nina",
+          "tim",
+          "pip"
+        ],
+        "start": "2026-11-15T14:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 18,
+            "text": "het gezin"
+          },
+          {
+            "kind": "date",
+            "start": 19,
+            "end": 25,
+            "text": "zondag"
+          },
+          {
+            "kind": "time",
+            "start": 26,
+            "end": 31,
+            "text": "14:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vanavond zonder tijd",
+      "lang": "nl",
+      "input": "Pizza vanavond",
+      "expect": {
+        "title": "Pizza",
+        "for": [],
+        "start": "2026-11-09T19:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": "around",
+        "spans": [
+          {
+            "kind": "date",
+            "start": 6,
+            "end": 14,
+            "text": "vanavond"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hele dag",
+      "lang": "nl",
+      "input": "Congres Mila vrijdag hele dag",
+      "expect": {
+        "title": "Congres",
+        "for": [
+          "mila"
+        ],
+        "start": "2026-11-13",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 12,
+            "text": "Mila"
+          },
+          {
+            "kind": "date",
+            "start": 13,
+            "end": 20,
+            "text": "vrijdag"
+          },
+          {
+            "kind": "time",
+            "start": 21,
+            "end": 29,
+            "text": "hele dag"
+          }
+        ]
+      }
+    },
+    {
+      "name": "schoolreisje groep 5 met een volledige datum",
+      "lang": "nl",
+      "input": "Schoolreisje groep 5 dinsdag 17 november",
+      "expect": {
+        "title": "Schoolreisje",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-17",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 13,
+            "end": 20,
+            "text": "groep 5"
+          },
+          {
+            "kind": "date",
+            "start": 21,
+            "end": 40,
+            "text": "dinsdag 17 november"
+          }
+        ]
+      }
+    },
+    {
+      "name": "datum met jaar",
+      "lang": "nl",
+      "input": "Dierenarts 13-11-2026 10:30",
+      "expect": {
+        "title": "Dierenarts",
+        "for": [],
+        "start": "2026-11-13T10:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 11,
+            "end": 21,
+            "text": "13-11-2026"
+          },
+          {
+            "kind": "time",
+            "start": 22,
+            "end": 27,
+            "text": "10:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "dag-maand met streepje",
+      "lang": "nl",
+      "input": "Schoolfoto 20-11",
+      "expect": {
+        "title": "Schoolfoto",
+        "for": [],
+        "start": "2026-11-20",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 11,
+            "end": 16,
+            "text": "20-11"
+          }
+        ]
+      }
+    },
+    {
+      "name": "een bezittelijke naam",
+      "lang": "nl",
+      "input": "Tim's voetbaltraining donderdag 17:00",
+      "expect": {
+        "title": "Voetbaltraining",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-12T17:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 0,
+            "end": 5,
+            "text": "Tim's"
+          },
+          {
+            "kind": "date",
+            "start": 22,
+            "end": 31,
+            "text": "donderdag"
+          },
+          {
+            "kind": "time",
+            "start": 32,
+            "end": 37,
+            "text": "17:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed: Dutch repeat, English range and place",
+      "lang": "mixed",
+      "input": "Football Tim elke woensdag 16:45 to 18:15 at VV Parkland",
+      "expect": {
+        "title": "Football",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-11T16:45:00",
+        "end": "2026-11-11T18:15:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": {
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "until": null,
+          "termOnly": false
+        },
+        "place": {
+          "ref": "urn:uuid:vv-parkland",
+          "text": "VV Parkland"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 12,
+            "text": "Tim"
+          },
+          {
+            "kind": "repeat",
+            "start": 13,
+            "end": 26,
+            "text": "elke woensdag"
+          },
+          {
+            "kind": "time",
+            "start": 27,
+            "end": 41,
+            "text": "16:45 to 18:15"
+          },
+          {
+            "kind": "place",
+            "start": 45,
+            "end": 56,
+            "text": "VV Parkland"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed: English title, Dutch day, known place",
+      "lang": "mixed",
+      "input": "Swimming Pip zaterdag 10:00 at Het Speelhoek",
+      "expect": {
+        "title": "Swimming",
+        "for": [
+          "pip"
+        ],
+        "start": "2026-11-14T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": "urn:uuid:het-speelhoek",
+          "text": "Het Speelhoek"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 9,
+            "end": 12,
+            "text": "Pip"
+          },
+          {
+            "kind": "date",
+            "start": 13,
+            "end": 21,
+            "text": "zaterdag"
+          },
+          {
+            "kind": "time",
+            "start": 22,
+            "end": 27,
+            "text": "10:00"
+          },
+          {
+            "kind": "place",
+            "start": 31,
+            "end": 44,
+            "text": "Het Speelhoek"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed: Dutch title, English day, Oma alias",
+      "lang": "mixed",
+      "input": "Logeren Nina friday at Oma's",
+      "expect": {
+        "title": "Logeren",
+        "for": [
+          "nina"
+        ],
+        "start": "2026-11-13",
+        "end": null,
+        "allDay": true,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": "urn:uuid:oma-opa",
+          "text": "Oma's"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 12,
+            "text": "Nina"
+          },
+          {
+            "kind": "date",
+            "start": 13,
+            "end": 19,
+            "text": "friday"
+          },
+          {
+            "kind": "place",
+            "start": 23,
+            "end": 28,
+            "text": "Oma's"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed: @ as a place connector",
+      "lang": "mixed",
+      "input": "Ophalen Tim woensdag 17:30 @ De Berkhof",
+      "expect": {
+        "title": "Ophalen",
+        "for": [
+          "tim"
+        ],
+        "start": "2026-11-11T17:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": {
+          "ref": "urn:uuid:de-berkhof",
+          "text": "De Berkhof"
+        },
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 8,
+            "end": 11,
+            "text": "Tim"
+          },
+          {
+            "kind": "date",
+            "start": 12,
+            "end": 20,
+            "text": "woensdag"
+          },
+          {
+            "kind": "time",
+            "start": 21,
+            "end": 26,
+            "text": "17:30"
+          },
+          {
+            "kind": "place",
+            "start": 29,
+            "end": 39,
+            "text": "De Berkhof"
+          }
+        ]
+      }
+    },
+    {
+      "name": "guest address after with",
+      "lang": "en",
+      "input": "Sprint review Wed 11:00 to 12:00 with anna@example.test",
+      "expect": {
+        "title": "Sprint review",
+        "for": [],
+        "guests": [
+          {
+            "email": "anna@example.test",
+            "name": ""
+          }
+        ],
+        "start": "2026-11-11T11:00:00",
+        "end": "2026-11-11T12:00:00",
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 14,
+            "end": 17,
+            "text": "Wed"
+          },
+          {
+            "kind": "time",
+            "start": 18,
+            "end": 32,
+            "text": "11:00 to 12:00"
+          },
+          {
+            "kind": "guest",
+            "start": 38,
+            "end": 55,
+            "text": "anna@example.test"
+          }
+        ]
+      }
+    },
+    {
+      "name": "two addresses joined with and",
+      "lang": "en",
+      "input": "Planning call tomorrow 14:00 with anna@example.test and wil@example.test",
+      "expect": {
+        "title": "Planning call",
+        "for": [],
+        "guests": [
+          {
+            "email": "anna@example.test",
+            "name": ""
+          },
+          {
+            "email": "wil@example.test",
+            "name": ""
+          }
+        ],
+        "start": "2026-11-10T14:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 14,
+            "end": 22,
+            "text": "tomorrow"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 28,
+            "text": "14:00"
+          },
+          {
+            "kind": "guest",
+            "start": 34,
+            "end": 51,
+            "text": "anna@example.test"
+          },
+          {
+            "kind": "guest",
+            "start": 56,
+            "end": 72,
+            "text": "wil@example.test"
+          }
+        ]
+      }
+    },
+    {
+      "name": "adres na met",
+      "lang": "nl",
+      "input": "Lunch met anna@example.test vrijdag 12:30",
+      "expect": {
+        "title": "Lunch",
+        "for": [],
+        "guests": [
+          {
+            "email": "anna@example.test",
+            "name": ""
+          }
+        ],
+        "start": "2026-11-13T12:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "guest",
+            "start": 10,
+            "end": 27,
+            "text": "anna@example.test"
+          },
+          {
+            "kind": "date",
+            "start": 28,
+            "end": 35,
+            "text": "vrijdag"
+          },
+          {
+            "kind": "time",
+            "start": 36,
+            "end": 41,
+            "text": "12:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "address first, no connector",
+      "lang": "en",
+      "input": "anna@example.test coffee friday 10:00",
+      "expect": {
+        "title": "Coffee",
+        "for": [],
+        "guests": [
+          {
+            "email": "anna@example.test",
+            "name": ""
+          }
+        ],
+        "start": "2026-11-13T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "guest",
+            "start": 0,
+            "end": 17,
+            "text": "anna@example.test"
+          },
+          {
+            "kind": "date",
+            "start": 25,
+            "end": 31,
+            "text": "friday"
+          },
+          {
+            "kind": "time",
+            "start": 32,
+            "end": 37,
+            "text": "10:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "contact by full name",
+      "lang": "en",
+      "input": "Coffee with Wil Bakker friday 10:00",
+      "expect": {
+        "title": "Coffee",
+        "for": [],
+        "guests": [
+          {
+            "email": "wil@bakker.test",
+            "name": "Wil Bakker"
+          }
+        ],
+        "start": "2026-11-13T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "guest",
+            "start": 12,
+            "end": 22,
+            "text": "Wil Bakker"
+          },
+          {
+            "kind": "date",
+            "start": 23,
+            "end": 29,
+            "text": "friday"
+          },
+          {
+            "kind": "time",
+            "start": 30,
+            "end": 35,
+            "text": "10:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "contact by first name when only one has it",
+      "lang": "en",
+      "input": "Review with Anna friday 15:00",
+      "expect": {
+        "title": "Review",
+        "for": [],
+        "guests": [
+          {
+            "email": "anna@devries.test",
+            "name": "Anna de Vries"
+          }
+        ],
+        "start": "2026-11-13T15:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "guest",
+            "start": 12,
+            "end": 16,
+            "text": "Anna"
+          },
+          {
+            "kind": "date",
+            "start": 17,
+            "end": 23,
+            "text": "friday"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 29,
+            "text": "15:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "an ambiguous first name stays in the title",
+      "lang": "en",
+      "input": "Lunch with Silke friday 12:30",
+      "expect": {
+        "title": "Lunch with Silke",
+        "for": [],
+        "start": "2026-11-13T12:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 17,
+            "end": 23,
+            "text": "friday"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 29,
+            "text": "12:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "contact met voornaam",
+      "lang": "nl",
+      "input": "Overleg met Wil donderdag 16:00",
+      "expect": {
+        "title": "Overleg",
+        "for": [],
+        "guests": [
+          {
+            "email": "wil@bakker.test",
+            "name": "Wil Bakker"
+          }
+        ],
+        "start": "2026-11-12T16:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "guest",
+            "start": 12,
+            "end": 15,
+            "text": "Wil"
+          },
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 25,
+            "text": "donderdag"
+          },
+          {
+            "kind": "time",
+            "start": 26,
+            "end": 31,
+            "text": "16:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "household member after with is not a guest",
+      "lang": "en",
+      "input": "Lunch with Mila friday 12:30",
+      "expect": {
+        "title": "Lunch",
+        "for": [
+          "jelle",
+          "mila"
+        ],
+        "start": "2026-11-13T12:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "family",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "for",
+            "start": 11,
+            "end": 15,
+            "text": "Mila"
+          },
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 22,
+            "text": "friday"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 28,
+            "text": "12:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a contact without an address is not a guest",
+      "lang": "en",
+      "input": "Visit with Oma friday 14:00",
+      "expect": {
+        "title": "Visit with Oma",
+        "for": [],
+        "start": "2026-11-13T14:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 15,
+            "end": 21,
+            "text": "friday"
+          },
+          {
+            "kind": "time",
+            "start": 22,
+            "end": 27,
+            "text": "14:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a past day and month within 45 days stays this year",
+      "lang": "en",
+      "input": "Parents evening 11 nov 19:30",
+      "now": "2026-11-30T09:00:00+01:00",
+      "expect": {
+        "title": "Parents evening",
+        "for": [],
+        "start": "2026-11-11T19:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 22,
+            "text": "11 nov"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 28,
+            "text": "19:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "een verleden dag en maand binnen 45 dagen blijft dit jaar",
+      "lang": "nl",
+      "input": "Ouderavond 11 november 19:30",
+      "now": "2026-11-30T09:00:00+01:00",
+      "expect": {
+        "title": "Ouderavond",
+        "for": [],
+        "start": "2026-11-11T19:30:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 11,
+            "end": 22,
+            "text": "11 november"
+          },
+          {
+            "kind": "time",
+            "start": 23,
+            "end": 28,
+            "text": "19:30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "an older past day and month means next year",
+      "lang": "en",
+      "input": "Sauna 3 sep 20:00",
+      "now": "2026-11-30T09:00:00+01:00",
+      "expect": {
+        "title": "Sauna",
+        "for": [],
+        "start": "2027-09-03T20:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 6,
+            "end": 11,
+            "text": "3 sep"
+          },
+          {
+            "kind": "time",
+            "start": 12,
+            "end": 17,
+            "text": "20:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a weekday inside the viewed week, when it is not this week",
+      "lang": "en",
+      "input": "Sprint planning wed 14:00",
+      "now": "2026-11-30T09:00:00+01:00",
+      "view": "2026-11-09",
+      "expect": {
+        "title": "Sprint planning",
+        "for": [],
+        "start": "2026-11-11T14:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 19,
+            "text": "wed"
+          },
+          {
+            "kind": "time",
+            "start": 20,
+            "end": 25,
+            "text": "14:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a weekday in a viewed week after this one",
+      "lang": "en",
+      "input": "Sprint planning fri 10:00",
+      "now": "2026-11-09T08:00:00+01:00",
+      "view": "2026-11-16",
+      "expect": {
+        "title": "Sprint planning",
+        "for": [],
+        "start": "2026-11-20T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 19,
+            "text": "fri"
+          },
+          {
+            "kind": "time",
+            "start": 20,
+            "end": 25,
+            "text": "10:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a weekday in the current week stays the next occurrence",
+      "lang": "en",
+      "input": "Sprint planning wed 14:00",
+      "now": "2026-11-12T09:00:00+01:00",
+      "view": "2026-11-09",
+      "expect": {
+        "title": "Sprint planning",
+        "for": [],
+        "start": "2026-11-18T14:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 19,
+            "text": "wed"
+          },
+          {
+            "kind": "time",
+            "start": 20,
+            "end": 25,
+            "text": "14:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "next weekday is still relative to today when another week is viewed",
+      "lang": "en",
+      "input": "Sprint planning next wed 14:00",
+      "now": "2026-11-30T09:00:00+01:00",
+      "view": "2026-11-09",
+      "expect": {
+        "title": "Sprint planning",
+        "for": [],
+        "start": "2026-12-09T14:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 16,
+            "end": 24,
+            "text": "next wed"
+          },
+          {
+            "kind": "time",
+            "start": 25,
+            "end": 30,
+            "text": "14:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a zone after the time: New York time",
+      "lang": "en",
+      "input": "Standup Fri 9:00 New York time",
+      "expect": {
+        "title": "Standup",
+        "for": [],
+        "start": "2026-11-13T09:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "America/New_York",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 8,
+            "end": 11,
+            "text": "Fri"
+          },
+          {
+            "kind": "time",
+            "start": 12,
+            "end": 16,
+            "text": "9:00"
+          },
+          {
+            "kind": "zone",
+            "start": 17,
+            "end": 30,
+            "text": "New York time"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a zone abbreviation: 9am ET",
+      "lang": "en",
+      "input": "Review Wed 9am ET",
+      "expect": {
+        "title": "Review",
+        "for": [],
+        "start": "2026-11-11T09:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "America/New_York",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 7,
+            "end": 10,
+            "text": "Wed"
+          },
+          {
+            "kind": "time",
+            "start": 11,
+            "end": 14,
+            "text": "9am"
+          },
+          {
+            "kind": "zone",
+            "start": 15,
+            "end": 17,
+            "text": "ET"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CET is the household zone when it is a Central European one",
+      "lang": "en",
+      "input": "Sync Tue 15:00 CET",
+      "expect": {
+        "title": "Sync",
+        "for": [],
+        "start": "2026-11-10T15:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 5,
+            "end": 8,
+            "text": "Tue"
+          },
+          {
+            "kind": "time",
+            "start": 9,
+            "end": 14,
+            "text": "15:00"
+          },
+          {
+            "kind": "zone",
+            "start": 15,
+            "end": 18,
+            "text": "CET"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a range with a city zone",
+      "lang": "en",
+      "input": "Planning Tue 15:00 to 16:00 London time",
+      "expect": {
+        "title": "Planning",
+        "for": [],
+        "start": "2026-11-10T15:00:00",
+        "end": "2026-11-10T16:00:00",
+        "allDay": false,
+        "tzid": "Europe/London",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 9,
+            "end": 12,
+            "text": "Tue"
+          },
+          {
+            "kind": "time",
+            "start": 13,
+            "end": 27,
+            "text": "15:00 to 16:00"
+          },
+          {
+            "kind": "zone",
+            "start": 28,
+            "end": 39,
+            "text": "London time"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a city without time is not a zone",
+      "lang": "en",
+      "input": "Visit New York Fri 9:00",
+      "expect": {
+        "title": "Visit New York",
+        "for": [],
+        "start": "2026-11-13T09:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 15,
+            "end": 18,
+            "text": "Fri"
+          },
+          {
+            "kind": "time",
+            "start": 19,
+            "end": 23,
+            "text": "9:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "an abbreviation needs a clock before it",
+      "lang": "en",
+      "input": "Meet the pt teacher Fri 9:00",
+      "expect": {
+        "title": "Meet the pt teacher",
+        "for": [],
+        "start": "2026-11-13T09:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 20,
+            "end": 23,
+            "text": "Fri"
+          },
+          {
+            "kind": "time",
+            "start": 24,
+            "end": 28,
+            "text": "9:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a city at the end after the times is the zone: 15:00 to 16:00 New York",
+      "lang": "en",
+      "input": "Call Thu 15:00 to 16:00 New York",
+      "expect": {
+        "title": "Call",
+        "for": [],
+        "start": "2026-11-12T15:00:00",
+        "end": "2026-11-12T16:00:00",
+        "allDay": false,
+        "tzid": "America/New_York",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 5,
+            "end": 8,
+            "text": "Thu"
+          },
+          {
+            "kind": "time",
+            "start": 9,
+            "end": 23,
+            "text": "15:00 to 16:00"
+          },
+          {
+            "kind": "zone",
+            "start": 24,
+            "end": 32,
+            "text": "New York"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a city after a single time at the end is the zone",
+      "lang": "en",
+      "input": "Call Thu 15:00 New York",
+      "expect": {
+        "title": "Call",
+        "for": [],
+        "start": "2026-11-12T15:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "America/New_York",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 5,
+            "end": 8,
+            "text": "Thu"
+          },
+          {
+            "kind": "time",
+            "start": 9,
+            "end": 14,
+            "text": "15:00"
+          },
+          {
+            "kind": "zone",
+            "start": 15,
+            "end": 23,
+            "text": "New York"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a city with the word time after it is the zone",
+      "lang": "en",
+      "input": "Call Thu 9am New York time",
+      "expect": {
+        "title": "Call",
+        "for": [],
+        "start": "2026-11-12T09:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "America/New_York",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 5,
+            "end": 8,
+            "text": "Thu"
+          },
+          {
+            "kind": "time",
+            "start": 9,
+            "end": 12,
+            "text": "9am"
+          },
+          {
+            "kind": "zone",
+            "start": 13,
+            "end": 26,
+            "text": "New York time"
+          }
+        ]
+      }
+    },
+    {
+      "name": "in and a short name: in NY",
+      "lang": "en",
+      "input": "Call Thu 10:00 in NY",
+      "expect": {
+        "title": "Call",
+        "for": [],
+        "start": "2026-11-12T10:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "America/New_York",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 5,
+            "end": 8,
+            "text": "Thu"
+          },
+          {
+            "kind": "time",
+            "start": 9,
+            "end": 14,
+            "text": "10:00"
+          },
+          {
+            "kind": "zone",
+            "start": 18,
+            "end": 20,
+            "text": "NY"
+          }
+        ]
+      }
+    },
+    {
+      "name": "in and a city before the date: in Paris",
+      "lang": "en",
+      "input": "Lunch in Paris Fri 12:00",
+      "expect": {
+        "title": "Lunch",
+        "for": [],
+        "start": "2026-11-13T12:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Paris",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "zone",
+            "start": 9,
+            "end": 14,
+            "text": "Paris"
+          },
+          {
+            "kind": "date",
+            "start": 15,
+            "end": 18,
+            "text": "Fri"
+          },
+          {
+            "kind": "time",
+            "start": 19,
+            "end": 24,
+            "text": "12:00"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a city that is not the end of the line stays in the title",
+      "lang": "en",
+      "input": "Call 15:00 New York office Fri",
+      "expect": {
+        "title": "Call New York office",
+        "for": [],
+        "start": "2026-11-13T15:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "time",
+            "start": 5,
+            "end": 10,
+            "text": "15:00"
+          },
+          {
+            "kind": "date",
+            "start": 27,
+            "end": 30,
+            "text": "Fri"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a region word at the end after a time is not a zone",
+      "lang": "en",
+      "input": "Meet Fri 15:00 central",
+      "expect": {
+        "title": "Meet central",
+        "for": [],
+        "start": "2026-11-13T15:00:00",
+        "end": null,
+        "allDay": false,
+        "tzid": "Europe/Amsterdam",
+        "repeat": null,
+        "place": null,
+        "calendar": "personal",
+        "timeHint": null,
+        "spans": [
+          {
+            "kind": "date",
+            "start": 5,
+            "end": 8,
+            "text": "Fri"
+          },
+          {
+            "kind": "time",
+            "start": 9,
+            "end": 14,
+            "text": "15:00"
+          }
+        ]
+      }
+    }
+  ]
+}

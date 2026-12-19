@@ -1,0 +1,32 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 23
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="att"
+
+--att
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-23</p>
+--att
+Content-Type: application/octet-stream; name="invoice.pdf.exe"
+Content-Disposition: attachment; filename="invoice.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVqQAAMAAAAEAAAA
+--att
+Content-Type: text/html; name="page.html"
+Content-Disposition: attachment; filename="page.html"
+
+<script>alert(23)</script>MARKER-23-ATTACHED-HTML
+--att
+Content-Type: text/html
+Content-Disposition: inline; filename="inline.html"
+
+<p>MARKER-23-inline</p><script>alert(24)</script>
+--att
+Content-Type: application/pdf; name="gnp.pdf"
+Content-Disposition: attachment; filename="‮fdp.exe"
+
+JVBERi0=
+--att--

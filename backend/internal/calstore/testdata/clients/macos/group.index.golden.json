@@ -1,0 +1,29 @@
+{
+  "DTStart": "",
+  "DTEnd": "",
+  "RangeStart": "",
+  "RangeEnd": "",
+  "AllDay": false,
+  "Recurs": false,
+  "TZID": "",
+  "Summary": "",
+  "Location": "",
+  "Notes": "",
+  "Place": "",
+  "Transp": "",
+  "Status": "",
+  "Class": "",
+  "For": null,
+  "FN": "Football parents",
+  "SortName": "football parents",
+  "Kind": "group",
+  "BDay": "",
+  "BDayMD": "",
+  "UserRef": "",
+  "Version": "3.0",
+  "Members": [
+    "urn:uuid:9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+    "urn:uuid:3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f"
+  ],
+  "Keys": null
+}

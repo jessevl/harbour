@@ -1,0 +1,13 @@
+[
+  {"id": "choir", "iCalUID": "choir@google.com", "etag": "\"1007\"", "status": "confirmed", "summary": "Choir", "description": "Bring the blue folder\nand water", "location": "Church hall, Dorpsstraat 1",
+   "start": {"dateTime": "2026-11-12T19:00:00+01:00", "timeZone": "Europe/Amsterdam"}, "end": {"dateTime": "2026-11-12T20:30:00+01:00", "timeZone": "Europe/Amsterdam"},
+   "recurrence": ["RRULE:FREQ=WEEKLY;BYDAY=TH;COUNT=8"], "updated": "2026-11-01T08:00:00.000Z", "colorId": "7",
+   "reminders": {"useDefault": false, "overrides": [{"method": "popup", "minutes": 30}]},
+   "organizer": {"email": "choir@example.org", "displayName": "Choir board"},
+   "attendees": [{"email": "mila.fake@gmail.com", "responseStatus": "accepted"}, {"email": "jelle@example.org", "displayName": "Jelle", "responseStatus": "needsAction", "optional": true}]},
+  {"id": "choir_20261119T180000Z", "iCalUID": "choir@google.com", "etag": "\"2007\"", "recurringEventId": "choir", "status": "confirmed", "summary": "Choir (moved)",
+   "originalStartTime": {"dateTime": "2026-11-19T19:00:00+01:00", "timeZone": "Europe/Amsterdam"},
+   "start": {"dateTime": "2026-11-19T20:00:00+01:00", "timeZone": "Europe/Amsterdam"}, "end": {"dateTime": "2026-11-19T21:30:00+01:00", "timeZone": "Europe/Amsterdam"}, "updated": "2026-11-01T08:00:00.000Z"},
+  {"id": "choir_20261126T180000Z", "iCalUID": "choir@google.com", "etag": "\"3007\"", "recurringEventId": "choir", "status": "cancelled",
+   "originalStartTime": {"dateTime": "2026-11-26T19:00:00+01:00", "timeZone": "Europe/Amsterdam"}}
+]

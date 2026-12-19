@@ -1,0 +1,32 @@
+{
+  "changes": {
+    "emails": {
+      "from": [
+        {
+          "value": "Opa.Willem@Example.org",
+          "types": [
+            "home"
+          ]
+        }
+      ],
+      "to": [
+        {
+          "value": "Opa.Willem@Example.org",
+          "types": [
+            "home"
+          ]
+        },
+        {
+          "value": "willem@work.example",
+          "types": [
+            "work"
+          ]
+        }
+      ]
+    },
+    "org": {
+      "from": "",
+      "to": "Tuinvereniging"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "series",
+  "changes": {
+    "summary": {
+      "from": "Linde's birthday",
+      "to": "Linde's party (9)"
+    },
+    "end": {
+      "from": {
+        "date": "2026-12-03"
+      },
+      "to": {
+        "date": "2026-12-04"
+      }
+    }
+  }
+}

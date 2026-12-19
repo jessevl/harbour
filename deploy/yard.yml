@@ -1,0 +1,32 @@
+# Harbour for Yard (docs/api/suite.md in the Yard repository). Yard copies this file at release, fills the
+# variables below and deploys it; do not edit the values by hand. For a plain Docker install use docker-compose.yml.
+#
+# The image tag is the release this file shipped with; release tooling keeps it equal to VERSION.
+services:
+  harbour:
+    image: ghcr.io/jessevl/harbour:0.5.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8070:8070"
+    environment:
+      HARBOUR_PUBLIC_URL: ${HARBOUR_PUBLIC_URL}
+      HARBOUR_SETUP_TOKEN: ${HARBOUR_SETUP_TOKEN}
+      HARBOUR_TRUSTED_PROXY_HEADERS: ${HARBOUR_TRUSTED_PROXY_HEADERS}
+      # Both set by Yard make Harbour managed by it; empty, Harbour keeps its own accounts.
+      HARBOUR_YARD_URL: ${HARBOUR_YARD_URL}
+      HARBOUR_SUITE_SECRET: ${HARBOUR_SUITE_SECRET}
+    volumes:
+      - ./data:/app/pb_data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8070/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    labels:
+      yard.name: Harbour
+      yard.web-port: "8070"
+      yard.health-url: /api/health
+      yard.backup.mode: stop
+      yard.backup.exclude: /app/pb_data/mailcache
+      yard.files: /app/pb_data/mailcache

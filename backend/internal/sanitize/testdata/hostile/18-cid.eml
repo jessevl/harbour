@@ -1,0 +1,28 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 18
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="rel"
+
+--rel
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-18</p>
+<img src="cid:logo@news.example" alt="logo">
+<img src="cid:missing-1@news.example" alt="gone">
+<img src="CID:Upper@news.example" alt="upper">
+--rel
+Content-Type: image/png
+Content-ID: <logo@news.example>
+Content-Disposition: inline
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==
+--rel
+Content-Type: image/png
+Content-ID: <upper@news.example>
+Content-Disposition: inline
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==
+--rel--

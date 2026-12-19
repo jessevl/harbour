@@ -1,0 +1,1170 @@
+{
+  "$schema": "./recur-vectors.schema.json",
+  "description": "Recurrence expansion cases that backend/internal/recur must reproduce (go test). Each case expands the object in `ics` for the instants in `window`, with `zone` as the display zone (floating times and dates) and `closedDays` for X-HARBOUR-TERM-ONLY. Expected instances are sorted by start; starts and ends are in the event's own zone (UTC events with Z, all-day events as dates with an exclusive end); recurrenceId is the original start. Rules: wall-clock expansion for DAILY and longer, absolute steps for HOURLY and shorter; a nonexistent local time takes the offset before the gap and an ambiguous one the first occurrence (RFC 5545 3.3.5); DTSTART is always the first instance; UNTIL is inclusive; EXDATE and RECURRENCE-ID match by instant (by date for all-day); an instance's end is its start plus the master's exact duration.",
+  "cases": [
+    {
+      "name": "the weekly football keeps 16:45 local across the October change",
+      "zone": "Europe/Amsterdam",
+      "notes": "A football event. Amsterdam leaves summer time on 25 October 2026: the offset moves from +02:00 to +01:00 and the wall clock stays.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-19T00:00:00+02:00",
+        "to": "2026-11-16T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-21T16:45:00+02:00",
+          "start": "2026-10-21T16:45:00+02:00",
+          "end": "2026-10-21T18:15:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-28T16:45:00+01:00",
+          "start": "2026-10-28T16:45:00+01:00",
+          "end": "2026-10-28T18:15:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-04T16:45:00+01:00",
+          "start": "2026-11-04T16:45:00+01:00",
+          "end": "2026-11-04T18:15:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-11T16:45:00+01:00",
+          "end": "2026-11-11T18:15:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a daily 02:30 in Amsterdam moves to 03:30 on the spring gap day",
+      "zone": "Europe/Amsterdam",
+      "notes": "02:30 does not exist on 29 March 2026: the offset before the gap (+01:00) applies, which is 03:30+02:00. The end is the exact hour later.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:daily-0230-spring@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20260328T023000\r\nDTEND;TZID=Europe/Amsterdam:20260328T033000\r\nRRULE:FREQ=DAILY;COUNT=3\r\nSUMMARY:Night feed\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-03-28T00:00:00+01:00",
+        "to": "2026-03-31T00:00:00+02:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-03-28T02:30:00+01:00",
+          "start": "2026-03-28T02:30:00+01:00",
+          "end": "2026-03-28T03:30:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-03-29T03:30:00+02:00",
+          "start": "2026-03-29T03:30:00+02:00",
+          "end": "2026-03-29T04:30:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-03-30T02:30:00+02:00",
+          "start": "2026-03-30T02:30:00+02:00",
+          "end": "2026-03-30T03:30:00+02:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a daily 02:30 in Amsterdam is the first 02:30 on the autumn overlap day",
+      "zone": "Europe/Amsterdam",
+      "notes": "02:30 happens twice on 25 October 2026; RFC 5545 takes the first (+02:00). One exact hour later is the second 02:30 (+01:00).",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:daily-0230-autumn@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261024T023000\r\nDTEND;TZID=Europe/Amsterdam:20261024T033000\r\nRRULE:FREQ=DAILY;COUNT=3\r\nSUMMARY:Night feed\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-24T00:00:00+02:00",
+        "to": "2026-10-27T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-24T02:30:00+02:00",
+          "start": "2026-10-24T02:30:00+02:00",
+          "end": "2026-10-24T03:30:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-25T02:30:00+02:00",
+          "start": "2026-10-25T02:30:00+02:00",
+          "end": "2026-10-25T02:30:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-26T02:30:00+01:00",
+          "start": "2026-10-26T02:30:00+01:00",
+          "end": "2026-10-26T03:30:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a weekly UTC event keeps its UTC time and shifts an hour locally after the change",
+      "zone": "Europe/Amsterdam",
+      "notes": "17:45 local before 25 October, 16:45 local after. Starts and ends stay in UTC.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:standup-utc@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART:20261014T154500Z\r\nDTEND:20261014T161500Z\r\nRRULE:FREQ=WEEKLY\r\nSUMMARY:Stand-up\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-14T00:00:00+02:00",
+        "to": "2026-11-05T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-14T15:45:00Z",
+          "start": "2026-10-14T15:45:00Z",
+          "end": "2026-10-14T16:15:00Z",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-21T15:45:00Z",
+          "start": "2026-10-21T15:45:00Z",
+          "end": "2026-10-21T16:15:00Z",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-28T15:45:00Z",
+          "start": "2026-10-28T15:45:00Z",
+          "end": "2026-10-28T16:15:00Z",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-04T15:45:00Z",
+          "start": "2026-11-04T15:45:00Z",
+          "end": "2026-11-04T16:15:00Z",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a floating daily event takes the display zone's wall clock",
+      "zone": "Europe/Amsterdam",
+      "notes": "No TZID and no Z: the times float and are expanded in the case's zone.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:floating-walk@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART:20261023T090000\r\nDTEND:20261023T100000\r\nRRULE:FREQ=DAILY;COUNT=4\r\nSUMMARY:Walk the dog\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-23T00:00:00+02:00",
+        "to": "2026-10-27T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-23T09:00:00+02:00",
+          "start": "2026-10-23T09:00:00+02:00",
+          "end": "2026-10-23T10:00:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-24T09:00:00+02:00",
+          "start": "2026-10-24T09:00:00+02:00",
+          "end": "2026-10-24T10:00:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-25T09:00:00+01:00",
+          "start": "2026-10-25T09:00:00+01:00",
+          "end": "2026-10-25T10:00:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-26T09:00:00+01:00",
+          "start": "2026-10-26T09:00:00+01:00",
+          "end": "2026-10-26T10:00:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "an all-day weekly event keeps its dates across the change",
+      "zone": "Europe/Amsterdam",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:paper-bin@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;VALUE=DATE:20261023\r\nDTEND;VALUE=DATE:20261024\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nSUMMARY:Paper bin out\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-19T00:00:00+02:00",
+        "to": "2026-11-09T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-23",
+          "start": "2026-10-23",
+          "end": "2026-10-24",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-30",
+          "start": "2026-10-30",
+          "end": "2026-10-31",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-06",
+          "start": "2026-11-06",
+          "end": "2026-11-07",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "an overnight event keeps its exact ten hours on the change night",
+      "zone": "Europe/Amsterdam",
+      "notes": "The duration is the exact 10 hours of the master, so the instance that spans 25 October ends at 07:00 local.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:night-shift@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261023T220000\r\nDTEND;TZID=Europe/Amsterdam:20261024T080000\r\nRRULE:FREQ=DAILY;COUNT=3\r\nSUMMARY:Night shift\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-23T00:00:00+02:00",
+        "to": "2026-10-27T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-23T22:00:00+02:00",
+          "start": "2026-10-23T22:00:00+02:00",
+          "end": "2026-10-24T08:00:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-24T22:00:00+02:00",
+          "start": "2026-10-24T22:00:00+02:00",
+          "end": "2026-10-25T07:00:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-25T22:00:00+01:00",
+          "start": "2026-10-25T22:00:00+01:00",
+          "end": "2026-10-26T08:00:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a single EXDATE removes one Wednesday",
+      "zone": "Europe/Amsterdam",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nEXDATE;TZID=Europe/Amsterdam:20261028T164500\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-19T00:00:00+02:00",
+        "to": "2026-11-16T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-21T16:45:00+02:00",
+          "start": "2026-10-21T16:45:00+02:00",
+          "end": "2026-10-21T18:15:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-04T16:45:00+01:00",
+          "start": "2026-11-04T16:45:00+01:00",
+          "end": "2026-11-04T18:15:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-11T16:45:00+01:00",
+          "end": "2026-11-11T18:15:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "an EXDATE with a comma list removes two Wednesdays",
+      "zone": "Europe/Amsterdam",
+      "notes": "One EXDATE line may hold several values. go-ical's RecurrenceSet fails on this line.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nEXDATE;TZID=Europe/Amsterdam:20261021T164500,20261104T164500\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-19T00:00:00+02:00",
+        "to": "2026-11-16T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-28T16:45:00+01:00",
+          "start": "2026-10-28T16:45:00+01:00",
+          "end": "2026-10-28T18:15:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-11T16:45:00+01:00",
+          "end": "2026-11-11T18:15:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "an EXDATE in UTC removes the zoned instance at the same instant",
+      "zone": "Europe/Amsterdam",
+      "notes": "16:45+01:00 on 4 November is 15:45Z.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nEXDATE:20261104T154500Z\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-19T00:00:00+02:00",
+        "to": "2026-11-16T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-21T16:45:00+02:00",
+          "start": "2026-10-21T16:45:00+02:00",
+          "end": "2026-10-21T18:15:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-28T16:45:00+01:00",
+          "start": "2026-10-28T16:45:00+01:00",
+          "end": "2026-10-28T18:15:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-11T16:45:00+01:00",
+          "end": "2026-11-11T18:15:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "an RDATE adds a Saturday with the master's duration",
+      "zone": "Europe/Amsterdam",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nRDATE;TZID=Europe/Amsterdam:20261114T100000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-11-09T00:00:00+01:00",
+        "to": "2026-11-16T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-11T16:45:00+01:00",
+          "end": "2026-11-11T18:15:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-14T10:00:00+01:00",
+          "start": "2026-11-14T10:00:00+01:00",
+          "end": "2026-11-14T11:30:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "COUNT counts DTSTART even when it does not match the rule",
+      "zone": "Europe/Amsterdam",
+      "notes": "DTSTART is a Tuesday and the rule asks for Wednesdays: the Tuesday is the first of the three (RFC 5545 3.8.5.3).",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:swim-count@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261110T164500\r\nDTEND;TZID=Europe/Amsterdam:20261110T174500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE;COUNT=3\r\nSUMMARY:Swimming\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-11-09T00:00:00+01:00",
+        "to": "2026-11-30T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-11-10T16:45:00+01:00",
+          "start": "2026-11-10T16:45:00+01:00",
+          "end": "2026-11-10T17:45:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-11T16:45:00+01:00",
+          "end": "2026-11-11T17:45:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-18T16:45:00+01:00",
+          "start": "2026-11-18T16:45:00+01:00",
+          "end": "2026-11-18T17:45:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "UNTIL in UTC is inclusive",
+      "zone": "Europe/Amsterdam",
+      "notes": "The last instance starts exactly at UNTIL (16:45+01:00 = 15:45Z) and is kept.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-until@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261021T164500\r\nDTEND;TZID=Europe/Amsterdam:20261021T181500\r\nRRULE:FREQ=WEEKLY;UNTIL=20261111T154500Z\r\nSUMMARY:Football (autumn block)\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-19T00:00:00+02:00",
+        "to": "2026-11-30T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-21T16:45:00+02:00",
+          "start": "2026-10-21T16:45:00+02:00",
+          "end": "2026-10-21T18:15:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-28T16:45:00+01:00",
+          "start": "2026-10-28T16:45:00+01:00",
+          "end": "2026-10-28T18:15:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-04T16:45:00+01:00",
+          "start": "2026-11-04T16:45:00+01:00",
+          "end": "2026-11-04T18:15:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-11T16:45:00+01:00",
+          "end": "2026-11-11T18:15:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "the last Friday of the month crosses the October change",
+      "zone": "Europe/Amsterdam",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:last-friday@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20260925T150000\r\nDTEND;TZID=Europe/Amsterdam:20260925T160000\r\nRRULE:FREQ=MONTHLY;BYDAY=-1FR;COUNT=4\r\nSUMMARY:Pay the club\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-09-01T00:00:00+02:00",
+        "to": "2027-01-01T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-09-25T15:00:00+02:00",
+          "start": "2026-09-25T15:00:00+02:00",
+          "end": "2026-09-25T16:00:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-30T15:00:00+01:00",
+          "start": "2026-10-30T15:00:00+01:00",
+          "end": "2026-10-30T16:00:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-27T15:00:00+01:00",
+          "start": "2026-11-27T15:00:00+01:00",
+          "end": "2026-11-27T16:00:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-12-25T15:00:00+01:00",
+          "start": "2026-12-25T15:00:00+01:00",
+          "end": "2026-12-25T16:00:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "the 31st of each month skips the months without one",
+      "zone": "Europe/Amsterdam",
+      "notes": "November, February and April have no 31st (RFC 5545: invalid dates are ignored, not moved). March 31 is after the 28 March 2027 change.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:day-31@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261031T100000\r\nDTEND;TZID=Europe/Amsterdam:20261031T103000\r\nRRULE:FREQ=MONTHLY;BYMONTHDAY=31;COUNT=5\r\nSUMMARY:Meter reading\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-01T00:00:00+02:00",
+        "to": "2027-06-01T00:00:00+02:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-31T10:00:00+01:00",
+          "start": "2026-10-31T10:00:00+01:00",
+          "end": "2026-10-31T10:30:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-12-31T10:00:00+01:00",
+          "start": "2026-12-31T10:00:00+01:00",
+          "end": "2026-12-31T10:30:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2027-01-31T10:00:00+01:00",
+          "start": "2027-01-31T10:00:00+01:00",
+          "end": "2027-01-31T10:30:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2027-03-31T10:00:00+02:00",
+          "start": "2027-03-31T10:00:00+02:00",
+          "end": "2027-03-31T10:30:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2027-05-31T10:00:00+02:00",
+          "start": "2027-05-31T10:00:00+02:00",
+          "end": "2027-05-31T10:30:00+02:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a yearly all-day event on 29 February happens in leap years only",
+      "zone": "Europe/Amsterdam",
+      "notes": "Plain recurrence follows RFC 5545. The computed Birthdays collection moves 29 February to 28 February itself; that rule is not part of recur.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:leap-birthday@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;VALUE=DATE:20240229\r\nDTEND;VALUE=DATE:20240301\r\nRRULE:FREQ=YEARLY\r\nSUMMARY:Leap day\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2024-01-01T00:00:00+01:00",
+        "to": "2033-01-01T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2024-02-29",
+          "start": "2024-02-29",
+          "end": "2024-03-01",
+          "override": false
+        },
+        {
+          "recurrenceId": "2028-02-29",
+          "start": "2028-02-29",
+          "end": "2028-03-01",
+          "override": false
+        },
+        {
+          "recurrenceId": "2032-02-29",
+          "start": "2032-02-29",
+          "end": "2032-03-01",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "the RFC 5545 WKST example with WKST=MO",
+      "zone": "America/New_York",
+      "notes": "RFC 5545 3.3.10: 5, 10, 19 and 24 August 1997.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:rfc-wkst-mo@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=America/New_York:19970805T090000\r\nDTEND;TZID=America/New_York:19970805T100000\r\nRRULE:FREQ=WEEKLY;INTERVAL=2;COUNT=4;BYDAY=TU,SU;WKST=MO\r\nSUMMARY:WKST Monday\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "1997-08-01T00:00:00-04:00",
+        "to": "1997-09-30T00:00:00-04:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "1997-08-05T09:00:00-04:00",
+          "start": "1997-08-05T09:00:00-04:00",
+          "end": "1997-08-05T10:00:00-04:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "1997-08-10T09:00:00-04:00",
+          "start": "1997-08-10T09:00:00-04:00",
+          "end": "1997-08-10T10:00:00-04:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "1997-08-19T09:00:00-04:00",
+          "start": "1997-08-19T09:00:00-04:00",
+          "end": "1997-08-19T10:00:00-04:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "1997-08-24T09:00:00-04:00",
+          "start": "1997-08-24T09:00:00-04:00",
+          "end": "1997-08-24T10:00:00-04:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "the RFC 5545 WKST example with WKST=SU",
+      "zone": "America/New_York",
+      "notes": "RFC 5545 3.3.10: 5, 17, 19 and 31 August 1997.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:rfc-wkst-su@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=America/New_York:19970805T090000\r\nDTEND;TZID=America/New_York:19970805T100000\r\nRRULE:FREQ=WEEKLY;INTERVAL=2;COUNT=4;BYDAY=TU,SU;WKST=SU\r\nSUMMARY:WKST Sunday\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "1997-08-01T00:00:00-04:00",
+        "to": "1997-09-30T00:00:00-04:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "1997-08-05T09:00:00-04:00",
+          "start": "1997-08-05T09:00:00-04:00",
+          "end": "1997-08-05T10:00:00-04:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "1997-08-17T09:00:00-04:00",
+          "start": "1997-08-17T09:00:00-04:00",
+          "end": "1997-08-17T10:00:00-04:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "1997-08-19T09:00:00-04:00",
+          "start": "1997-08-19T09:00:00-04:00",
+          "end": "1997-08-19T10:00:00-04:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "1997-08-31T09:00:00-04:00",
+          "start": "1997-08-31T09:00:00-04:00",
+          "end": "1997-08-31T10:00:00-04:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "workdays only, across the October change",
+      "zone": "Europe/Amsterdam",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:deep-work@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261019T090000\r\nDTEND;TZID=Europe/Amsterdam:20261019T120000\r\nRRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\r\nSUMMARY:Deep work\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-22T00:00:00+02:00",
+        "to": "2026-10-28T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-22T09:00:00+02:00",
+          "start": "2026-10-22T09:00:00+02:00",
+          "end": "2026-10-22T12:00:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-23T09:00:00+02:00",
+          "start": "2026-10-23T09:00:00+02:00",
+          "end": "2026-10-23T12:00:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-26T09:00:00+01:00",
+          "start": "2026-10-26T09:00:00+01:00",
+          "end": "2026-10-26T12:00:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-27T09:00:00+01:00",
+          "start": "2026-10-27T09:00:00+01:00",
+          "end": "2026-10-27T12:00:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "an override moves one Wednesday to Thursday inside the window",
+      "zone": "Europe/Amsterdam",
+      "notes": "The moved instance keeps its RECURRENCE-ID (the original Wednesday) and takes the override's own times. This is 'a weekly event with one moved occurrence'.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nRECURRENCE-ID;TZID=Europe/Amsterdam:20261111T164500\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nDTSTART;TZID=Europe/Amsterdam:20261112T170000\r\nDTEND;TZID=Europe/Amsterdam:20261112T183000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-11-09T00:00:00+01:00",
+        "to": "2026-11-16T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-12T17:00:00+01:00",
+          "end": "2026-11-12T18:30:00+01:00",
+          "override": true
+        }
+      ]
+    },
+    {
+      "name": "an override moved out of the window is not returned",
+      "zone": "Europe/Amsterdam",
+      "notes": "The original 11 November instance is gone, and the override's own times (20 November) are outside the window.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nRECURRENCE-ID;TZID=Europe/Amsterdam:20261111T164500\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nDTSTART;TZID=Europe/Amsterdam:20261120T164500\r\nDTEND;TZID=Europe/Amsterdam:20261120T181500\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-11-09T00:00:00+01:00",
+        "to": "2026-11-16T00:00:00+01:00"
+      },
+      "expect": []
+    },
+    {
+      "name": "an override moved into the window from outside is returned",
+      "zone": "Europe/Amsterdam",
+      "notes": "The original instance (25 November) is outside the window; the override's own times decide.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nRECURRENCE-ID;TZID=Europe/Amsterdam:20261125T164500\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nDTSTART;TZID=Europe/Amsterdam:20261113T164500\r\nDTEND;TZID=Europe/Amsterdam:20261113T181500\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-11-09T00:00:00+01:00",
+        "to": "2026-11-16T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-11T16:45:00+01:00",
+          "end": "2026-11-11T18:15:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-25T16:45:00+01:00",
+          "start": "2026-11-13T16:45:00+01:00",
+          "end": "2026-11-13T18:15:00+01:00",
+          "override": true
+        }
+      ]
+    },
+    {
+      "name": "a cancelled override is returned with its status",
+      "zone": "Europe/Amsterdam",
+      "notes": "Expansion keeps cancelled instances; the views hide them.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nRECURRENCE-ID;TZID=Europe/Amsterdam:20261111T164500\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nDTSTART;TZID=Europe/Amsterdam:20261111T164500\r\nDTEND;TZID=Europe/Amsterdam:20261111T181500\r\nSTATUS:CANCELLED\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-11-09T00:00:00+01:00",
+        "to": "2026-11-16T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-11T16:45:00+01:00",
+          "end": "2026-11-11T18:15:00+01:00",
+          "override": true,
+          "status": "cancelled"
+        }
+      ]
+    },
+    {
+      "name": "an override whose RECURRENCE-ID matches no instance is returned as an orphan",
+      "zone": "Europe/Amsterdam",
+      "notes": "12 November is a Thursday, not part of the rule. RFC 5545 allows it; Harbour shows it and flags it.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nRECURRENCE-ID;TZID=Europe/Amsterdam:20261112T164500\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nDTSTART;TZID=Europe/Amsterdam:20261112T170000\r\nDTEND;TZID=Europe/Amsterdam:20261112T180000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-11-09T00:00:00+01:00",
+        "to": "2026-11-16T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-11T16:45:00+01:00",
+          "end": "2026-11-11T18:15:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-12T16:45:00+01:00",
+          "start": "2026-11-12T17:00:00+01:00",
+          "end": "2026-11-12T18:00:00+01:00",
+          "override": true,
+          "orphan": true
+        }
+      ]
+    },
+    {
+      "name": "a RECURRENCE-ID in UTC matches the zoned instance at the same instant",
+      "zone": "Europe/Amsterdam",
+      "notes": "Some clients write RECURRENCE-ID in UTC for a TZID master. The recurrenceId is reported in the master's zone.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nRECURRENCE-ID:20261111T154500Z\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nDTSTART;TZID=Europe/Amsterdam:20261111T171500\r\nDTEND;TZID=Europe/Amsterdam:20261111T184500\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-11-09T00:00:00+01:00",
+        "to": "2026-11-16T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-11T17:15:00+01:00",
+          "end": "2026-11-11T18:45:00+01:00",
+          "override": true
+        }
+      ]
+    },
+    {
+      "name": "RANGE=THISANDFUTURE is treated as a single-instance override",
+      "zone": "Europe/Amsterdam",
+      "notes": "Not supported: only 4 November moves; 11 November keeps the master's 16:45.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nRECURRENCE-ID;RANGE=THISANDFUTURE;TZID=Europe/Amsterdam:20261104T164500\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nDTSTART;TZID=Europe/Amsterdam:20261104T170000\r\nDTEND;TZID=Europe/Amsterdam:20261104T183000\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-11-02T00:00:00+01:00",
+        "to": "2026-11-16T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-11-04T16:45:00+01:00",
+          "start": "2026-11-04T17:00:00+01:00",
+          "end": "2026-11-04T18:30:00+01:00",
+          "override": true
+        },
+        {
+          "recurrenceId": "2026-11-11T16:45:00+01:00",
+          "start": "2026-11-11T16:45:00+01:00",
+          "end": "2026-11-11T18:15:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "term time only drops the autumn holiday and keeps an explicit override",
+      "zone": "Europe/Amsterdam",
+      "notes": "The Dutch autumn holiday (17 to 25 October 2026) is closed. The 21 October override was made on purpose and stays.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-term@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261007T164500\r\nDTEND;TZID=Europe/Amsterdam:20261007T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nX-HARBOUR-TERM-ONLY:TRUE\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:football-term@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nRECURRENCE-ID;TZID=Europe/Amsterdam:20261021T164500\r\nDTSTART;TZID=Europe/Amsterdam:20261021T100000\r\nDTEND;TZID=Europe/Amsterdam:20261021T120000\r\nSUMMARY:Football holiday camp\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-05T00:00:00+02:00",
+        "to": "2026-11-02T00:00:00+01:00"
+      },
+      "closedDays": [
+        "2026-10-17",
+        "2026-10-18",
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23",
+        "2026-10-24",
+        "2026-10-25"
+      ],
+      "expect": [
+        {
+          "recurrenceId": "2026-10-07T16:45:00+02:00",
+          "start": "2026-10-07T16:45:00+02:00",
+          "end": "2026-10-07T18:15:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-14T16:45:00+02:00",
+          "start": "2026-10-14T16:45:00+02:00",
+          "end": "2026-10-14T18:15:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-21T16:45:00+02:00",
+          "start": "2026-10-21T10:00:00+02:00",
+          "end": "2026-10-21T12:00:00+02:00",
+          "override": true
+        },
+        {
+          "recurrenceId": "2026-10-28T16:45:00+01:00",
+          "start": "2026-10-28T16:45:00+01:00",
+          "end": "2026-10-28T18:15:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a term EXDATE written by Harbour is an ordinary EXDATE",
+      "zone": "Europe/Amsterdam",
+      "notes": "No closedDays are given: the EXDATE Harbour wrote for phones removes 21 October on its own.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-term-auto@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261007T164500\r\nDTEND;TZID=Europe/Amsterdam:20261007T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nX-HARBOUR-TERM-ONLY:TRUE\r\nEXDATE;TZID=Europe/Amsterdam;X-HARBOUR-AUTO=TERM:20261021T164500\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-05T00:00:00+02:00",
+        "to": "2026-11-02T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-07T16:45:00+02:00",
+          "start": "2026-10-07T16:45:00+02:00",
+          "end": "2026-10-07T18:15:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-14T16:45:00+02:00",
+          "start": "2026-10-14T16:45:00+02:00",
+          "end": "2026-10-14T18:15:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-28T16:45:00+01:00",
+          "start": "2026-10-28T16:45:00+01:00",
+          "end": "2026-10-28T18:15:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a Windows zone name resolves through CLDR",
+      "zone": "Europe/Amsterdam",
+      "notes": "'W. Europe Standard Time' is Europe/Berlin in CLDR windowsZones; its offsets equal Amsterdam's.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:outlook-windows-zone@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=W. Europe Standard Time:20261021T100000\r\nDTEND;TZID=W. Europe Standard Time:20261021T110000\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nSUMMARY:Roadmap review\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-19T00:00:00+02:00",
+        "to": "2026-11-09T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-21T10:00:00+02:00",
+          "start": "2026-10-21T10:00:00+02:00",
+          "end": "2026-10-21T11:00:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-28T10:00:00+01:00",
+          "start": "2026-10-28T10:00:00+01:00",
+          "end": "2026-10-28T11:00:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-04T10:00:00+01:00",
+          "start": "2026-11-04T10:00:00+01:00",
+          "end": "2026-11-04T11:00:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a custom VTIMEZONE with EU rules resolves to the matching zone",
+      "zone": "Europe/Amsterdam",
+      "notes": "Outlook's 'Customized Time Zone' is not an IANA or Windows name. Its STANDARD and DAYLIGHT offsets and rules match the display zone, so the display zone is used.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VTIMEZONE\r\nTZID:Customized Time Zone\r\nBEGIN:STANDARD\r\nDTSTART:16010101T030000\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\r\nEND:STANDARD\r\nBEGIN:DAYLIGHT\r\nDTSTART:16010101T020000\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3\r\nEND:DAYLIGHT\r\nEND:VTIMEZONE\r\nBEGIN:VEVENT\r\nUID:outlook-custom-zone@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Customized Time Zone:20261021T140000\r\nDTEND;TZID=Customized Time Zone:20261021T150000\r\nRRULE:FREQ=WEEKLY;COUNT=3\r\nSUMMARY:1:1\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-19T00:00:00+02:00",
+        "to": "2026-11-09T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-21T14:00:00+02:00",
+          "start": "2026-10-21T14:00:00+02:00",
+          "end": "2026-10-21T15:00:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-28T14:00:00+01:00",
+          "start": "2026-10-28T14:00:00+01:00",
+          "end": "2026-10-28T15:00:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-04T14:00:00+01:00",
+          "start": "2026-11-04T14:00:00+01:00",
+          "end": "2026-11-04T15:00:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a New York event in the week the US is still on daylight time",
+      "zone": "Europe/Amsterdam",
+      "notes": "Expected in New York's own zone. Shown in Amsterdam: 15:00 on 19 October, 14:00 on 26 October (Europe has changed, the US has not), 15:00 on 2 November.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:ny-weekly-call@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=America/New_York:20261019T090000\r\nDTEND;TZID=America/New_York:20261019T100000\r\nRRULE:FREQ=WEEKLY;BYDAY=MO\r\nSUMMARY:Call with the New York team\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-19T00:00:00+02:00",
+        "to": "2026-11-03T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-19T09:00:00-04:00",
+          "start": "2026-10-19T09:00:00-04:00",
+          "end": "2026-10-19T10:00:00-04:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-26T09:00:00-04:00",
+          "start": "2026-10-26T09:00:00-04:00",
+          "end": "2026-10-26T10:00:00-04:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-02T09:00:00-05:00",
+          "start": "2026-11-02T09:00:00-05:00",
+          "end": "2026-11-02T10:00:00-05:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a rule twenty years on still lands on the right Wednesdays across DST",
+      "zone": "Europe/Amsterdam",
+      "notes": "Amsterdam leaves summer time on 28 October 2046.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:football-tim-wed@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20261014T164500\r\nDTEND;TZID=Europe/Amsterdam:20261014T181500\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:Football\r\nLOCATION:VV Parkland\r\nX-HARBOUR-FOR:tim000000000003\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2046-10-22T00:00:00+02:00",
+        "to": "2046-11-08T00:00:00+01:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2046-10-24T16:45:00+02:00",
+          "start": "2046-10-24T16:45:00+02:00",
+          "end": "2046-10-24T18:15:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2046-10-31T16:45:00+01:00",
+          "start": "2046-10-31T16:45:00+01:00",
+          "end": "2046-10-31T18:15:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2046-11-07T16:45:00+01:00",
+          "start": "2046-11-07T16:45:00+01:00",
+          "end": "2046-11-07T18:15:00+01:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a weekly Sunday lunch crosses the March 2027 change",
+      "zone": "Europe/Amsterdam",
+      "notes": "Amsterdam enters summer time on 28 March 2027, the day of one of the lunches.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:lunch-oma-opa@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20270314T120000\r\nDTEND;TZID=Europe/Amsterdam:20270314T150000\r\nRRULE:FREQ=WEEKLY;BYDAY=SU\r\nSUMMARY:Lunch at Oma and Opa's\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2027-03-20T00:00:00+01:00",
+        "to": "2027-04-05T00:00:00+02:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2027-03-21T12:00:00+01:00",
+          "start": "2027-03-21T12:00:00+01:00",
+          "end": "2027-03-21T15:00:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2027-03-28T12:00:00+02:00",
+          "start": "2027-03-28T12:00:00+02:00",
+          "end": "2027-03-28T15:00:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2027-04-04T12:00:00+02:00",
+          "start": "2027-04-04T12:00:00+02:00",
+          "end": "2027-04-04T15:00:00+02:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "an hourly rule steps in absolute time over the Amsterdam gap",
+      "zone": "Europe/Amsterdam",
+      "notes": "HOURLY adds real hours: 00:30, 01:30, then 03:30 and 04:30 summer time. rrule-go in the zone gives 03:30 twice.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:hourly-check@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Europe/Amsterdam:20260329T003000\r\nDURATION:PT15M\r\nRRULE:FREQ=HOURLY;COUNT=4\r\nSUMMARY:Check the heater\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-03-29T00:00:00+01:00",
+        "to": "2026-03-29T12:00:00+02:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-03-29T00:30:00+01:00",
+          "start": "2026-03-29T00:30:00+01:00",
+          "end": "2026-03-29T00:45:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-03-29T01:30:00+01:00",
+          "start": "2026-03-29T01:30:00+01:00",
+          "end": "2026-03-29T01:45:00+01:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-03-29T03:30:00+02:00",
+          "start": "2026-03-29T03:30:00+02:00",
+          "end": "2026-03-29T03:45:00+02:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-03-29T04:30:00+02:00",
+          "start": "2026-03-29T04:30:00+02:00",
+          "end": "2026-03-29T04:45:00+02:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a daily 02:30 in New York moves to 03:30 on the spring gap day",
+      "zone": "America/New_York",
+      "notes": "New York enters daylight time on 8 March 2026. Go's time.Date gives 01:30-05:00 here; RFC 5545 gives 03:30-04:00.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:ny-daily-spring@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=America/New_York:20260307T023000\r\nDTEND;TZID=America/New_York:20260307T033000\r\nRRULE:FREQ=DAILY;COUNT=3\r\nSUMMARY:Night feed\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-03-07T00:00:00-05:00",
+        "to": "2026-03-10T00:00:00-04:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-03-07T02:30:00-05:00",
+          "start": "2026-03-07T02:30:00-05:00",
+          "end": "2026-03-07T03:30:00-05:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-03-08T03:30:00-04:00",
+          "start": "2026-03-08T03:30:00-04:00",
+          "end": "2026-03-08T04:30:00-04:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-03-09T02:30:00-04:00",
+          "start": "2026-03-09T02:30:00-04:00",
+          "end": "2026-03-09T03:30:00-04:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a daily 01:30 in New York is the first 01:30 on the overlap day",
+      "zone": "America/New_York",
+      "notes": "New York leaves daylight time on 1 November 2026: 01:30 happens twice; the first is -04:00 and its exact hour ends at the second 01:30 (-05:00).",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:ny-daily-autumn@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=America/New_York:20261031T013000\r\nDTEND;TZID=America/New_York:20261031T023000\r\nRRULE:FREQ=DAILY;COUNT=3\r\nSUMMARY:Night feed\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-31T00:00:00-04:00",
+        "to": "2026-11-03T00:00:00-05:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-31T01:30:00-04:00",
+          "start": "2026-10-31T01:30:00-04:00",
+          "end": "2026-10-31T02:30:00-04:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-01T01:30:00-04:00",
+          "start": "2026-11-01T01:30:00-04:00",
+          "end": "2026-11-01T01:30:00-05:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-11-02T01:30:00-05:00",
+          "start": "2026-11-02T01:30:00-05:00",
+          "end": "2026-11-02T02:30:00-05:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a daily 02:30 in Sydney moves to 03:30 on the October gap day",
+      "zone": "Australia/Sydney",
+      "notes": "Sydney enters daylight time on 4 October 2026.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:syd-daily-spring@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Australia/Sydney:20261003T023000\r\nDTEND;TZID=Australia/Sydney:20261003T033000\r\nRRULE:FREQ=DAILY;COUNT=3\r\nSUMMARY:Night feed\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-10-03T00:00:00+10:00",
+        "to": "2026-10-06T00:00:00+11:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-10-03T02:30:00+10:00",
+          "start": "2026-10-03T02:30:00+10:00",
+          "end": "2026-10-03T03:30:00+10:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-04T03:30:00+11:00",
+          "start": "2026-10-04T03:30:00+11:00",
+          "end": "2026-10-04T04:30:00+11:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-05T02:30:00+11:00",
+          "start": "2026-10-05T02:30:00+11:00",
+          "end": "2026-10-05T03:30:00+11:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a daily 02:30 in Sydney is the first 02:30 on the April overlap day",
+      "zone": "Australia/Sydney",
+      "notes": "Sydney leaves daylight time on 5 April 2026: the first 02:30 is +11:00. Go's time.Date gives +10:00.",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:syd-daily-autumn@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Australia/Sydney:20260404T023000\r\nDTEND;TZID=Australia/Sydney:20260404T033000\r\nRRULE:FREQ=DAILY;COUNT=3\r\nSUMMARY:Night feed\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-04-04T00:00:00+11:00",
+        "to": "2026-04-07T00:00:00+10:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-04-04T02:30:00+11:00",
+          "start": "2026-04-04T02:30:00+11:00",
+          "end": "2026-04-04T03:30:00+11:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-04-05T02:30:00+11:00",
+          "start": "2026-04-05T02:30:00+11:00",
+          "end": "2026-04-05T02:30:00+10:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-04-06T02:30:00+10:00",
+          "start": "2026-04-06T02:30:00+10:00",
+          "end": "2026-04-06T03:30:00+10:00",
+          "override": false
+        }
+      ]
+    },
+    {
+      "name": "a weekly Saturday swim in Sydney keeps 08:00 across the October change",
+      "zone": "Australia/Sydney",
+      "ics": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Harbour//recur-vectors//EN\r\nBEGIN:VEVENT\r\nUID:syd-swim@harbour.home\r\nDTSTAMP:20261102T090000Z\r\nDTSTART;TZID=Australia/Sydney:20260926T080000\r\nDTEND;TZID=Australia/Sydney:20260926T090000\r\nRRULE:FREQ=WEEKLY;BYDAY=SA\r\nSUMMARY:Swimming\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "window": {
+        "from": "2026-09-26T00:00:00+10:00",
+        "to": "2026-10-17T00:00:00+11:00"
+      },
+      "expect": [
+        {
+          "recurrenceId": "2026-09-26T08:00:00+10:00",
+          "start": "2026-09-26T08:00:00+10:00",
+          "end": "2026-09-26T09:00:00+10:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-03T08:00:00+10:00",
+          "start": "2026-10-03T08:00:00+10:00",
+          "end": "2026-10-03T09:00:00+10:00",
+          "override": false
+        },
+        {
+          "recurrenceId": "2026-10-10T08:00:00+11:00",
+          "start": "2026-10-10T08:00:00+11:00",
+          "end": "2026-10-10T09:00:00+11:00",
+          "override": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "DTStart": "",
+  "DTEnd": "",
+  "RangeStart": "",
+  "RangeEnd": "",
+  "AllDay": false,
+  "Recurs": false,
+  "TZID": "",
+  "Summary": "",
+  "Location": "",
+  "Notes": "fatima.benali@example.org 06 12345678",
+  "Place": "",
+  "Transp": "",
+  "Status": "",
+  "Class": "",
+  "For": null,
+  "FN": "Fatima Benali",
+  "SortName": "benali fatima",
+  "Kind": "individual",
+  "BDay": "--12-02",
+  "BDayMD": "12-02",
+  "UserRef": "k2v8n3x9q4w7e1r",
+  "Version": "4.0",
+  "Members": null,
+  "Keys": [
+    {
+      "Kind": "email",
+      "Value": "fatima.benali@example.org"
+    },
+    {
+      "Kind": "phone",
+      "Value": "+31612345678"
+    }
+  ]
+}

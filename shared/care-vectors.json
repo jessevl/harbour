@@ -1,0 +1,428 @@
+{
+  "$schema": "./care-vectors.schema.json",
+  "description": "The care engine pinned to the seed (docs/api/care.md). `base` is the seed's household and plan: people, places, homes, the term calendar, plan rules, stored overrides and handoffs and helpers away. Each case adds inputs to a copy of the base, asks the engine one question and lists the answer expected. Ids are symbolic (jelle, rozenhoek, nina-1-school): the Go test maps them to records, the seed uses the same data. Times are wall-clock HH:MM in base.zone; dates are YYYY-MM-DD; weekday 1 is Monday. Lists are in the order the engine must return them. Words are not pinned here, except where a field says so: the frontend words structured facts.",
+  "base": {
+    "zone": "Europe/Amsterdam",
+    "day": { "start": "08:00", "midday": "12:30", "end": "18:00", "weekdays": [1, 2, 3, 4, 5] },
+    "people": [
+      { "id": "jelle", "name": "Jelle", "short": "Jelle", "role": "adult", "email": "jelle@harbour.test" },
+      { "id": "mila", "name": "Mila", "short": "Mila", "role": "adult", "email": "mila@harbour.test" },
+      { "id": "nina", "name": "Nina", "short": "Nina", "role": "kid", "group": "group 5" },
+      { "id": "tim", "name": "Tim", "short": "Tim", "role": "kid", "group": "group 3" },
+      { "id": "pip", "name": "Pip", "short": "Pip", "role": "kid" },
+      { "id": "rie", "name": "Oma Rie", "short": "Oma", "role": "contact" },
+      { "id": "hans", "name": "Opa Hans", "short": "Opa", "role": "contact" }
+    ],
+    "termCalendar": [
+      { "from": "2026-10-17", "to": "2026-10-25", "label": "Autumn break" },
+      { "from": "2026-12-19", "to": "2027-01-03", "label": "Christmas break" },
+      { "from": "2027-02-20", "to": "2027-02-28", "label": "Spring break" },
+      { "from": "2027-04-24", "to": "2027-05-09", "label": "May break" },
+      { "from": "2027-07-10", "to": "2027-08-22", "label": "Summer break" }
+    ],
+    "places": [
+      {
+        "id": "rozenhoek", "name": "De Rozenhoek", "kind": "school", "children": ["nina", "tim"],
+        "hours": [
+          { "weekdays": [1, 2, 4, 5], "from": "08:30", "to": "15:00" },
+          { "weekdays": [3], "from": "08:30", "to": "12:30" },
+          { "weekdays": [5], "group": "group 3", "from": "08:30", "to": "12:15" }
+        ],
+        "closed": { "termCalendar": true, "days": [] },
+        "pickupNote": "the side gate", "mail": "administratie@rozenhoek.example", "extraDays": null
+      },
+      {
+        "id": "preschool", "name": "Pre-school group", "kind": "pre", "site": "rozenhoek", "children": ["pip"],
+        "hours": [ { "weekdays": [2, 4], "from": "08:30", "to": "12:00" } ],
+        "closed": { "like": "rozenhoek", "days": [] },
+        "pickupNote": "", "mail": "peuters@rozenhoek.example", "extraDays": null
+      },
+      {
+        "id": "berkhof", "name": "De Berkhof", "kind": "day", "children": ["pip"], "group": "Egeltjes", "leader": "Fenna",
+        "hours": [ { "weekdays": [1, 2, 3, 4, 5], "from": "08:00", "to": "18:00" } ],
+        "closed": { "termCalendar": false, "days": [ { "from": "2026-12-24", "to": "2027-01-01", "label": "Christmas" }, { "from": "2027-03-29", "to": "2027-03-29", "label": "Easter Monday" } ] },
+        "pickupNote": "", "mail": "planning@berkhof.example", "extraDays": { "from": "08:00", "to": "18:00", "price": "€84 a day" }
+      },
+      {
+        "id": "speelhoek", "name": "Het Speelhoek", "kind": "bso", "children": ["nina", "tim"], "collectsFrom": "rozenhoek",
+        "hours": [ { "weekdays": [1, 2, 3, 4, 5], "from": "15:00", "to": "18:00" } ],
+        "closed": { "termCalendar": false, "days": [ { "from": "2026-12-24", "to": "2027-01-01", "label": "Christmas" } ] },
+        "pickupNote": "", "mail": "planning@speelhoek.example", "extraDays": { "from": "08:00", "to": "18:00", "price": "€62.50 a day" }
+      }
+    ],
+    "homes": [
+      {
+        "id": "devries", "name": "The de Vries home",
+        "members": [
+          { "id": "wil", "name": "Wil de Vries", "short": "Wil", "role": "PARENT", "email": "wil@example.org" },
+          { "id": "silke", "name": "Silke de Vries", "short": "Silke", "role": "PARENT", "email": "silke@example.org" },
+          { "id": "linde", "name": "Linde de Vries", "short": "Linde", "role": "CHILD", "email": "" }
+        ],
+        "knowsVia": [ { "person": "nina", "text": "same class as Linde" } ]
+      },
+      {
+        "id": "bakker", "name": "The Bakker home",
+        "members": [
+          { "id": "koos", "name": "Koos Bakker", "short": "Koos", "role": "PARENT", "email": "" },
+          { "id": "amber", "name": "Amber Bakker", "short": "Amber", "role": "PARENT", "email": "amber@example.org" },
+          { "id": "faas", "name": "Faas Bakker", "short": "Faas", "role": "CHILD", "email": "" }
+        ],
+        "knowsVia": [ { "person": "tim", "text": "same football team as Faas" } ]
+      },
+      {
+        "id": "elalaoui", "name": "The El Alaoui home",
+        "members": [
+          { "id": "yassine", "name": "Yassine El Alaoui", "short": "Yassine", "role": "PARENT", "email": "" },
+          { "id": "oumayra", "name": "Oumayra El Alaoui", "short": "Oumayra", "role": "PARENT", "email": "" },
+          { "id": "idris", "name": "Idris El Alaoui", "short": "Idris", "role": "CHILD", "email": "" }
+        ],
+        "knowsVia": [ { "person": "nina", "text": "same class as Idris" } ]
+      }
+    ],
+    "rules": [
+      { "id": "nina-1-school", "child": "nina", "weekday": 1, "kind": "school", "place": "rozenhoek", "halves": ["am"], "from": "08:30", "to": "15:00", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": true, "drop": { "time": "08:25", "by": "jelle" }, "pick": null },
+      { "id": "nina-1-bso", "child": "nina", "weekday": 1, "kind": "bso", "place": "speelhoek", "halves": ["pm"], "from": "15:00", "to": "18:00", "follows": true, "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": { "time": "17:45", "by": "mila" } },
+      { "id": "nina-2-school", "child": "nina", "weekday": 2, "kind": "school", "place": "rozenhoek", "halves": ["am"], "from": "08:30", "to": "15:00", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": true, "drop": { "time": "08:25", "by": "mila" }, "pick": { "time": "15:00", "by": "rie" } },
+      { "id": "nina-2-helper", "child": "nina", "weekday": 2, "kind": "helper-ours", "people": ["rie", "hans"], "halves": ["pm"], "from": "15:00", "to": "18:00", "follows": true, "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": null },
+      { "id": "nina-3-school", "child": "nina", "weekday": 3, "kind": "school", "place": "rozenhoek", "halves": ["am"], "from": "08:30", "to": "12:30", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": true, "drop": { "time": "08:25", "by": "jelle" }, "pick": { "time": "12:30", "by": "rie" } },
+      { "id": "nina-3-helper", "child": "nina", "weekday": 3, "kind": "helper-theirs", "people": ["rie", "hans"], "halves": ["pm"], "from": "12:30", "to": "18:00", "follows": true, "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": null },
+      { "id": "nina-4-school", "child": "nina", "weekday": 4, "kind": "school", "place": "rozenhoek", "halves": ["am"], "from": "08:30", "to": "15:00", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": true, "drop": { "time": "08:25", "by": "mila" }, "pick": null },
+      { "id": "nina-4-bso", "child": "nina", "weekday": 4, "kind": "bso", "place": "speelhoek", "halves": ["pm"], "from": "15:00", "to": "18:00", "follows": true, "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": { "time": "17:30", "by": "jelle" } },
+      { "id": "nina-5-school", "child": "nina", "weekday": 5, "kind": "school", "place": "rozenhoek", "halves": ["am"], "from": "08:30", "to": "15:00", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": true, "drop": { "time": "08:30", "by": "jelle" }, "pick": { "time": "15:00", "by": "jelle" } },
+      { "id": "nina-5-home", "child": "nina", "weekday": 5, "kind": "home", "people": ["jelle"], "halves": ["pm"], "from": "15:00", "to": "18:00", "follows": true, "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": null },
+
+      { "id": "tim-1-school", "child": "tim", "weekday": 1, "kind": "school", "place": "rozenhoek", "halves": ["am"], "from": "08:30", "to": "15:00", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": true, "drop": { "time": "08:25", "by": "jelle" }, "pick": null },
+      { "id": "tim-1-bso", "child": "tim", "weekday": 1, "kind": "bso", "place": "speelhoek", "halves": ["pm"], "from": "15:00", "to": "18:00", "follows": true, "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": { "time": "17:45", "by": "mila" } },
+      { "id": "tim-2-school", "child": "tim", "weekday": 2, "kind": "school", "place": "rozenhoek", "halves": ["am"], "from": "08:30", "to": "15:00", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": true, "drop": { "time": "08:25", "by": "mila" }, "pick": { "time": "15:00", "by": "rie" } },
+      { "id": "tim-2-helper", "child": "tim", "weekday": 2, "kind": "helper-ours", "people": ["rie", "hans"], "halves": ["pm"], "from": "15:00", "to": "18:00", "follows": true, "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": null },
+      { "id": "tim-3-school", "child": "tim", "weekday": 3, "kind": "school", "place": "rozenhoek", "halves": ["am"], "from": "08:30", "to": "12:30", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": true, "drop": { "time": "08:25", "by": "jelle" }, "pick": { "time": "12:30", "by": "rie" } },
+      { "id": "tim-3-helper", "child": "tim", "weekday": 3, "kind": "helper-theirs", "people": ["rie", "hans"], "halves": ["pm"], "from": "12:30", "to": "18:00", "follows": true, "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": null },
+      { "id": "tim-4-school", "child": "tim", "weekday": 4, "kind": "school", "place": "rozenhoek", "halves": ["am"], "from": "08:30", "to": "15:00", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": true, "drop": { "time": "08:25", "by": "mila" }, "pick": null },
+      { "id": "tim-4-bso", "child": "tim", "weekday": 4, "kind": "bso", "place": "speelhoek", "halves": ["pm"], "from": "15:00", "to": "18:00", "follows": true, "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": { "time": "17:30", "by": "jelle" } },
+      { "id": "tim-5-school", "child": "tim", "weekday": 5, "kind": "school", "place": "rozenhoek", "halves": ["am"], "from": "08:30", "to": "12:15", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": true, "drop": { "time": "08:30", "by": "jelle" }, "pick": { "time": "12:15", "by": "jelle" } },
+      { "id": "tim-5-home", "child": "tim", "weekday": 5, "kind": "home", "people": ["jelle"], "halves": ["pm"], "from": "12:15", "to": "18:00", "follows": true, "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": null },
+
+      { "id": "pip-1-day", "child": "pip", "weekday": 1, "kind": "day", "place": "berkhof", "halves": ["am", "pm"], "from": "08:00", "to": "18:00", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": { "time": "08:15", "by": "jelle" }, "pick": { "time": "17:45", "by": "mila" } },
+      { "id": "pip-2-pre", "child": "pip", "weekday": 2, "kind": "pre", "place": "preschool", "halves": ["am"], "from": "08:30", "to": "12:00", "weeks": "every", "start": "2026-08-31", "end": "2026-12-18", "termOnly": true, "drop": { "time": "08:25", "by": "mila" }, "pick": { "time": "12:00", "by": "rie" } },
+      { "id": "pip-2-helper", "child": "pip", "weekday": 2, "kind": "helper-ours", "people": ["rie", "hans"], "halves": ["pm"], "from": "12:00", "to": "18:00", "follows": true, "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": null },
+      { "id": "pip-3-day", "child": "pip", "weekday": 3, "kind": "day", "place": "berkhof", "halves": ["am", "pm"], "from": "08:00", "to": "18:00", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": { "time": "08:15", "by": "jelle" }, "pick": { "time": "17:45", "by": "mila" } },
+      { "id": "pip-4-pre", "child": "pip", "weekday": 4, "kind": "pre", "place": "preschool", "halves": ["am"], "from": "08:30", "to": "12:00", "weeks": "every", "start": "2026-08-31", "end": "2026-12-18", "termOnly": true, "drop": { "time": "08:25", "by": "mila" }, "pick": { "time": "12:00", "by": "rie" } },
+      { "id": "pip-4-helper", "child": "pip", "weekday": 4, "kind": "helper-theirs", "people": ["rie", "hans"], "halves": ["pm"], "from": "12:00", "to": "18:00", "follows": true, "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": { "time": "17:30", "by": "jelle" } },
+      { "id": "pip-5-home", "child": "pip", "weekday": 5, "kind": "home", "people": ["jelle"], "halves": ["am", "pm"], "from": "08:00", "to": "18:00", "weeks": "every", "start": "2026-08-31", "end": "2027-07-09", "termOnly": false, "drop": null, "pick": null }
+    ],
+    "overrides": [
+      {
+        "id": "o-sports-day", "date": "2026-11-13", "child": "nina", "reason": "event", "replaces": ["nina-5-school"],
+        "block": { "kind": "school", "place": "rozenhoek", "halves": ["am"], "from": "08:30", "to": "14:30", "label": "Sports day", "where": "Sports park West", "event": "h3-sports-day@harbour", "drop": { "time": "08:30", "by": "jelle" }, "pick": { "time": "14:30", "by": "jelle" } }
+      }
+    ],
+    "closures": [],
+    "handoffs": [
+      { "id": "x-swim-mon", "date": "2026-11-09", "time": "16:15", "kind": "pick", "children": ["nina"], "by": "mila", "event": "h3-swim-mon@harbour" },
+      { "id": "x-dentist", "date": "2026-11-10", "time": "16:00", "kind": "pick", "children": ["tim"], "by": "jelle", "event": "h3-dentist@harbour" },
+      { "id": "x-football", "weekday": 3, "start": "2026-11-11", "end": null, "time": "16:45", "kind": "pick", "children": ["tim"], "by": null, "event": "h3-football@harbour" },
+      { "id": "x-swim-thu", "date": "2026-11-12", "time": "16:30", "kind": "pick", "children": ["nina"], "by": "jelle", "event": "h3-swim-thu@harbour" }
+    ],
+    "marks": [],
+    "helperAway": [
+      { "id": "a-13-nov", "helpers": ["rie", "hans"], "from": "2026-11-13", "to": "2026-11-13" },
+      { "id": "a-holiday", "helpers": ["rie", "hans"], "from": "2026-11-23", "to": "2026-12-06" }
+    ],
+    "events": [
+      { "person": "jelle", "date": "2026-11-11", "start": "10:00", "end": "11:00", "busy": true, "category": "online" },
+      { "person": "jelle", "date": "2026-11-11", "start": "14:00", "end": "14:30", "busy": true, "category": "office" },
+      { "person": "mila", "date": "2026-11-11", "start": "09:00", "end": "17:30", "busy": true, "category": "office" },
+      { "person": "jelle", "date": "2026-11-20", "start": "10:00", "end": "11:00", "busy": true, "category": "online" },
+      { "person": "jelle", "date": "2026-11-20", "start": "14:00", "end": "14:30", "busy": true, "category": "office" }
+    ]
+  },
+  "cases": [
+    {
+      "name": "the week of 9 November reproduces the blocks, handoffs, helpers row and status line",
+      "today": "2026-11-09",
+      "viewer": "jelle",
+      "query": { "kind": "week", "from": "2026-11-09" },
+      "expect": {
+        "days": [
+          {
+            "date": "2026-11-09",
+            "blocks": [
+              { "child": "nina", "kind": "school", "place": "rozenhoek", "from": "08:30", "to": "15:00", "halves": ["am"] },
+              { "child": "nina", "kind": "bso", "place": "speelhoek", "from": "15:00", "to": "18:00", "halves": ["pm"] },
+              { "child": "tim", "kind": "school", "place": "rozenhoek", "from": "08:30", "to": "15:00", "halves": ["am"] },
+              { "child": "tim", "kind": "bso", "place": "speelhoek", "from": "15:00", "to": "18:00", "halves": ["pm"] },
+              { "child": "pip", "kind": "day", "place": "berkhof", "from": "08:00", "to": "18:00", "halves": ["am", "pm"] }
+            ],
+            "handoffs": [
+              { "time": "08:15", "kind": "drop", "by": "jelle", "children": ["pip"], "at": ["berkhof"] },
+              { "time": "08:25", "kind": "drop", "by": "jelle", "children": ["nina", "tim"], "at": ["rozenhoek"] },
+              { "time": "16:15", "kind": "pick", "by": "mila", "children": ["nina"], "at": ["speelhoek"], "event": "h3-swim-mon@harbour" },
+              { "time": "17:45", "kind": "pick", "by": "mila", "children": ["tim", "pip"], "at": ["speelhoek", "berkhof"] }
+            ],
+            "helpers": [ { "helpers": ["rie", "hans"], "state": "free", "entries": [] } ]
+          },
+          {
+            "date": "2026-11-10",
+            "blocks": [
+              { "child": "nina", "kind": "school", "place": "rozenhoek", "from": "08:30", "to": "15:00", "halves": ["am"] },
+              { "child": "nina", "kind": "helper-ours", "people": ["rie", "hans"], "from": "15:00", "to": "18:00", "halves": ["pm"] },
+              { "child": "tim", "kind": "school", "place": "rozenhoek", "from": "08:30", "to": "15:00", "halves": ["am"] },
+              { "child": "tim", "kind": "helper-ours", "people": ["rie", "hans"], "from": "15:00", "to": "18:00", "halves": ["pm"] },
+              { "child": "pip", "kind": "pre", "place": "preschool", "from": "08:30", "to": "12:00", "halves": ["am"] },
+              { "child": "pip", "kind": "helper-ours", "people": ["rie", "hans"], "from": "12:00", "to": "18:00", "halves": ["pm"] }
+            ],
+            "handoffs": [
+              { "time": "08:25", "kind": "drop", "by": "mila", "children": ["nina", "tim", "pip"], "at": ["rozenhoek", "preschool"] },
+              { "time": "12:00", "kind": "pick", "by": "rie", "children": ["pip"], "at": ["preschool"] },
+              { "time": "15:00", "kind": "pick", "by": "rie", "children": ["nina", "tim"], "at": ["rozenhoek"] },
+              { "time": "16:00", "kind": "pick", "by": "jelle", "children": ["tim"], "at": ["helper-ours"], "event": "h3-dentist@harbour" }
+            ],
+            "helpers": [ { "helpers": ["rie", "hans"], "state": "busy", "entries": [ { "kind": "helper-ours", "from": "12:00", "children": ["pip", "nina", "tim"] } ] } ]
+          },
+          {
+            "date": "2026-11-11",
+            "blocks": [
+              { "child": "nina", "kind": "school", "place": "rozenhoek", "from": "08:30", "to": "12:30", "halves": ["am"] },
+              { "child": "nina", "kind": "helper-theirs", "people": ["rie", "hans"], "from": "12:30", "to": "18:00", "halves": ["pm"] },
+              { "child": "tim", "kind": "school", "place": "rozenhoek", "from": "08:30", "to": "12:30", "halves": ["am"] },
+              { "child": "tim", "kind": "helper-theirs", "people": ["rie", "hans"], "from": "12:30", "to": "18:00", "halves": ["pm"] },
+              { "child": "pip", "kind": "day", "place": "berkhof", "from": "08:00", "to": "18:00", "halves": ["am", "pm"] }
+            ],
+            "handoffs": [
+              { "time": "08:15", "kind": "drop", "by": "jelle", "children": ["pip"], "at": ["berkhof"] },
+              { "time": "08:25", "kind": "drop", "by": "jelle", "children": ["nina", "tim"], "at": ["rozenhoek"] },
+              { "time": "12:30", "kind": "pick", "by": "rie", "children": ["nina", "tim"], "at": ["rozenhoek"] },
+              { "time": "16:45", "kind": "pick", "by": null, "children": ["tim"], "at": ["helper-theirs"], "event": "h3-football@harbour" },
+              { "time": "17:45", "kind": "pick", "by": "mila", "children": ["pip"], "at": ["berkhof"] }
+            ],
+            "helpers": [ { "helpers": ["rie", "hans"], "state": "busy", "entries": [ { "kind": "helper-theirs", "from": "12:30", "children": ["nina", "tim"] } ] } ]
+          },
+          {
+            "date": "2026-11-12",
+            "blocks": [
+              { "child": "nina", "kind": "school", "place": "rozenhoek", "from": "08:30", "to": "15:00", "halves": ["am"] },
+              { "child": "nina", "kind": "bso", "place": "speelhoek", "from": "15:00", "to": "18:00", "halves": ["pm"] },
+              { "child": "tim", "kind": "school", "place": "rozenhoek", "from": "08:30", "to": "15:00", "halves": ["am"] },
+              { "child": "tim", "kind": "bso", "place": "speelhoek", "from": "15:00", "to": "18:00", "halves": ["pm"] },
+              { "child": "pip", "kind": "pre", "place": "preschool", "from": "08:30", "to": "12:00", "halves": ["am"] },
+              { "child": "pip", "kind": "helper-theirs", "people": ["rie", "hans"], "from": "12:00", "to": "18:00", "halves": ["pm"] }
+            ],
+            "handoffs": [
+              { "time": "08:25", "kind": "drop", "by": "mila", "children": ["nina", "tim", "pip"], "at": ["rozenhoek", "preschool"] },
+              { "time": "12:00", "kind": "pick", "by": "rie", "children": ["pip"], "at": ["preschool"] },
+              { "time": "16:30", "kind": "pick", "by": "jelle", "children": ["nina"], "at": ["speelhoek"], "event": "h3-swim-thu@harbour" },
+              { "time": "17:30", "kind": "pick", "by": "jelle", "children": ["tim", "pip"], "at": ["speelhoek", "helper-theirs"] }
+            ],
+            "helpers": [ { "helpers": ["rie", "hans"], "state": "busy", "entries": [ { "kind": "helper-theirs", "from": "12:00", "children": ["pip"] } ] } ]
+          },
+          {
+            "date": "2026-11-13",
+            "blocks": [
+              { "child": "nina", "kind": "school", "place": "rozenhoek", "from": "08:30", "to": "14:30", "halves": ["am"], "label": "Sports day", "where": "Sports park West", "event": "h3-sports-day@harbour", "override": "o-sports-day" },
+              { "child": "nina", "kind": "home", "people": ["jelle"], "from": "14:30", "to": "18:00", "halves": ["pm"] },
+              { "child": "tim", "kind": "school", "place": "rozenhoek", "from": "08:30", "to": "12:15", "halves": ["am"] },
+              { "child": "tim", "kind": "home", "people": ["jelle"], "from": "12:15", "to": "18:00", "halves": ["pm"] },
+              { "child": "pip", "kind": "home", "people": ["jelle"], "from": "08:00", "to": "18:00", "halves": ["am", "pm"] }
+            ],
+            "handoffs": [
+              { "time": "08:30", "kind": "drop", "by": "jelle", "children": ["nina", "tim"], "at": ["rozenhoek"] },
+              { "time": "12:15", "kind": "pick", "by": "jelle", "children": ["tim"], "at": ["rozenhoek"] },
+              { "time": "14:30", "kind": "pick", "by": "jelle", "children": ["nina"], "at": ["rozenhoek"], "where": "Sports park West" }
+            ],
+            "helpers": [ { "helpers": ["rie", "hans"], "state": "away", "entries": [] } ]
+          }
+        ],
+        "status": {
+          "children": 3,
+          "careDays": 14,
+          "openHandoffs": [ { "date": "2026-11-11", "time": "16:45" } ]
+        },
+        "panel": {
+          "child": "pip",
+          "date": "2026-11-11",
+          "block": { "kind": "day", "place": "berkhof", "from": "08:00", "to": "18:00", "halves": ["am", "pm"] },
+          "drop": { "time": "08:15", "by": "jelle" },
+          "pick": { "time": "17:45", "by": "mila" },
+          "group": "Egeltjes",
+          "leader": "Fenna"
+        }
+      }
+    },
+    {
+      "name": "the usual week, the helpers' days and the places' summary",
+      "today": "2026-11-09",
+      "viewer": "jelle",
+      "query": { "kind": "plan", "date": "2026-11-09" },
+      "expect": {
+        "usual": {
+          "nina": [ { "am": "school", "pm": "bso" }, { "am": "school", "pm": "helper-ours" }, { "am": "school", "pm": "helper-theirs" }, { "am": "school", "pm": "bso" }, { "am": "school", "pm": "home" } ],
+          "tim": [ { "am": "school", "pm": "bso" }, { "am": "school", "pm": "helper-ours" }, { "am": "school", "pm": "helper-theirs" }, { "am": "school", "pm": "bso" }, { "am": "school", "pm": "home" } ],
+          "pip": [ { "full": "day" }, { "am": "pre", "pm": "helper-ours" }, { "full": "day" }, { "am": "pre", "pm": "helper-theirs" }, { "full": "home" } ]
+        },
+        "weeks": "every",
+        "careDaysPerWeek": 14,
+        "helperDays": [
+          { "helpers": ["rie", "hans"], "weekday": 2, "kind": "helper-ours", "from": "12:00", "to": "18:00", "children": ["pip", "nina", "tim"] },
+          { "helpers": ["rie", "hans"], "weekday": 3, "kind": "helper-theirs", "from": "12:30", "to": "18:00", "children": ["nina", "tim"] },
+          { "helpers": ["rie", "hans"], "weekday": 4, "kind": "helper-theirs", "from": "12:00", "to": "18:00", "children": ["pip"] }
+        ],
+        "nextAway": { "helpers": ["rie", "hans"], "from": "2026-11-13", "to": "2026-11-13" },
+        "places": [
+          { "place": "rozenhoek", "children": ["nina", "tim"], "nextClosed": { "from": "2026-12-19", "to": "2027-01-03", "label": "Christmas break" } },
+          { "place": "preschool", "children": ["pip"], "nextClosed": { "from": "2026-12-19", "to": "2027-01-03", "label": "Christmas break" } },
+          { "place": "berkhof", "children": ["pip"], "nextClosed": { "from": "2026-12-24", "to": "2027-01-01", "label": "Christmas" } },
+          { "place": "speelhoek", "children": ["nina", "tim"], "nextClosed": { "from": "2026-12-24", "to": "2027-01-01", "label": "Christmas" } }
+        ]
+      },
+      "notes": "De Rozenhoek's next closed days are the Christmas break."
+    },
+    {
+      "name": "Pip is ill on Wednesday: who can stay, what moves, the mail",
+      "today": "2026-11-11",
+      "viewer": "jelle",
+      "query": { "kind": "sick", "child": "pip", "date": "2026-11-11" },
+      "expect": {
+        "blocks": [ { "kind": "day", "place": "berkhof", "from": "08:00", "to": "18:00", "halves": ["am", "pm"] } ],
+        "options": [
+          { "kind": "helper", "helpers": ["rie", "hans"], "selected": true, "facts": [ { "kind": "free-until", "time": "12:30" } ] },
+          { "kind": "adult", "person": "jelle", "selected": false, "facts": [ { "kind": "meetings", "count": 2, "starts": ["10:00", "14:00"] } ] },
+          { "kind": "adult", "person": "mila", "selected": false, "facts": [ { "kind": "office" } ] }
+        ],
+        "moves": [
+          { "time": "08:15", "kind": "drop", "by": "jelle", "children": ["pip"], "at": ["berkhof"] },
+          { "time": "17:45", "kind": "pick", "by": "mila", "children": ["pip"], "at": ["berkhof"] }
+        ],
+        "mail": { "template": "sick", "to": ["planning@berkhof.example"], "subject": "Pip is ill today", "place": "berkhof" },
+        "apply": {
+          "stays": { "kind": "helper", "helpers": ["rie", "hans"] },
+          "tellPlace": true,
+          "move": true,
+          "result": {
+            "blocks": [ { "child": "pip", "kind": "helper-ours", "people": ["rie", "hans"], "from": "08:00", "to": "18:00", "halves": ["am", "pm"], "reason": "sick", "state": "asked" } ],
+            "handoffs": [
+              { "time": "08:25", "kind": "drop", "by": "jelle", "children": ["nina", "tim"], "at": ["rozenhoek"] },
+              { "time": "12:30", "kind": "pick", "by": "rie", "children": ["nina", "tim"], "at": ["rozenhoek"] },
+              { "time": "16:45", "kind": "pick", "by": null, "children": ["tim"], "at": ["helper-theirs"], "event": "h3-football@harbour" }
+            ],
+            "ask": { "to": ["rie", "hans"], "kind": "sick", "date": "2026-11-11", "child": "pip" }
+          }
+        }
+      },
+      "notes": "Helpers come first when they are free at the sick block's start (Oma's first commitment that day is the 12:30 pick-up: free until 12:30). Adults follow: a home block that weekday first, then fewest busy hours (Jelle 1.5 h, Mila 8.5 h), then household order. `moves` are the child's handoffs that day; the switch for each one held by someone other than the viewer reads \"Move the 17:45 pick-up off Mila's day\". The sick block replaces the daycare block, so its handoffs go with it."
+    },
+    {
+      "name": "care today on Wednesday, with three check-ins and the open football pick-up",
+      "today": "2026-11-11",
+      "viewer": "jelle",
+      "add": {
+        "marks": [
+          { "leg": "r:pip-3-day:2026-11-11:drop", "state": "done", "at": "08:17", "by": "jelle" },
+          { "leg": "r:nina-3-school:2026-11-11:drop", "state": "done", "at": "08:29", "by": "jelle" },
+          { "leg": "r:tim-3-school:2026-11-11:drop", "state": "done", "at": "08:29", "by": "jelle" },
+          { "leg": "r:nina-3-school:2026-11-11:pick", "state": "done", "at": "12:34", "by": "rie" },
+          { "leg": "r:tim-3-school:2026-11-11:pick", "state": "done", "at": "12:34", "by": "rie" }
+        ]
+      },
+      "query": { "kind": "today", "date": "2026-11-11", "now": "16:40" },
+      "expect": {
+        "steps": [
+          { "time": "08:15", "kind": "drop", "by": "jelle", "children": ["pip"], "at": ["berkhof"], "state": "done", "doneAt": "08:17", "doneBy": "jelle" },
+          { "time": "08:25", "kind": "drop", "by": "jelle", "children": ["nina", "tim"], "at": ["rozenhoek"], "state": "done", "doneAt": "08:29", "doneBy": "jelle" },
+          { "time": "12:30", "kind": "pick", "by": "rie", "children": ["nina", "tim"], "at": ["rozenhoek"], "state": "done", "doneAt": "12:34", "doneBy": "rie" },
+          { "time": "16:45", "kind": "pick", "by": null, "children": ["tim"], "at": ["helper-theirs"], "event": "h3-football@harbour", "state": "open", "current": true, "askable": ["hans"] },
+          { "time": "17:45", "kind": "pick", "by": "mila", "children": ["pip"], "at": ["berkhof"], "state": "later" }
+        ]
+      },
+      "notes": "A merged handoff is done when all its legs are; doneAt is the latest leg's. `current` is the first step that is not done and not later than now plus an hour. `askable` lists the helpers of the block the child is in who hold no other leg that day (Oma holds the 12:30 pick-up, so the seed's button is \"Ask Opa\")."
+    },
+    {
+      "name": "adding Pip's spring-term pre-school shows a clash-free preview and asks Oma on save",
+      "today": "2026-11-09",
+      "viewer": "jelle",
+      "query": {
+        "kind": "preview",
+        "draft": [
+          { "id": "pip-2-pre-spring", "child": "pip", "weekday": 2, "kind": "pre", "place": "preschool", "halves": ["am"], "from": "08:30", "to": "12:00", "weeks": "every", "start": "2027-01-04", "end": "2027-07-09", "termOnly": true, "drop": { "time": "08:25", "by": "mila" }, "pick": { "time": "12:00", "by": "rie" } },
+          { "id": "pip-4-pre-spring", "child": "pip", "weekday": 4, "kind": "pre", "place": "preschool", "halves": ["am"], "from": "08:30", "to": "12:00", "weeks": "every", "start": "2027-01-04", "end": "2027-07-09", "termOnly": true, "drop": { "time": "08:25", "by": "mila" }, "pick": { "time": "12:00", "by": "rie" } }
+        ]
+      },
+      "expect": {
+        "week": "2027-01-04",
+        "blocks": [
+          { "date": "2027-01-04", "kind": "day", "from": "08:00", "to": "18:00", "new": false },
+          { "date": "2027-01-05", "kind": "pre", "from": "08:30", "to": "12:00", "new": true },
+          { "date": "2027-01-05", "kind": "helper-ours", "from": "12:00", "to": "18:00", "new": false },
+          { "date": "2027-01-06", "kind": "day", "from": "08:00", "to": "18:00", "new": false },
+          { "date": "2027-01-07", "kind": "pre", "from": "08:30", "to": "12:00", "new": true },
+          { "date": "2027-01-07", "kind": "helper-theirs", "from": "12:00", "to": "18:00", "new": false },
+          { "date": "2027-01-08", "kind": "home", "from": "08:00", "to": "18:00", "new": false }
+        ],
+        "taken": [
+          { "weekday": 1, "am": "day", "pm": "day" },
+          { "weekday": 2, "am": null, "pm": "helper-ours" },
+          { "weekday": 3, "am": "day", "pm": "day" },
+          { "weekday": 4, "am": null, "pm": "helper-theirs" },
+          { "weekday": 5, "am": "home", "pm": "home" }
+        ],
+        "halvesPerWeek": 2,
+        "minutesPerWeek": 420,
+        "clashes": [],
+        "asks": [ { "to": ["rie"], "kind": "rule", "weekdays": [2, 4], "handoff": "pick", "time": "12:00", "from": "2027-01-04" } ]
+      },
+      "notes": "The preview week is the first Monday on or after the draft's start. `taken` is the grid's state before the draft: the plan's halves on that week, null where free. A handoff given to a helper who is not already on that leg in the plan is asked on save; until the helper answers it shows as asked."
+    },
+    {
+      "name": "Term time: the autumn break removes school and pre-school blocks and leaves daycare and after-school care",
+      "today": "2026-10-12",
+      "viewer": "jelle",
+      "query": { "kind": "day", "date": "2026-10-19" },
+      "expect": {
+        "blocks": [
+          { "child": "nina", "kind": "bso", "place": "speelhoek", "from": "15:00", "to": "18:00", "halves": ["pm"] },
+          { "child": "tim", "kind": "bso", "place": "speelhoek", "from": "15:00", "to": "18:00", "halves": ["pm"] },
+          { "child": "pip", "kind": "day", "place": "berkhof", "from": "08:00", "to": "18:00", "halves": ["am", "pm"] }
+        ],
+        "handoffs": [
+          { "time": "08:15", "kind": "drop", "by": "jelle", "children": ["pip"], "at": ["berkhof"] },
+          { "time": "17:45", "kind": "pick", "by": "mila", "children": ["nina", "tim", "pip"], "at": ["speelhoek", "berkhof"] }
+        ]
+      },
+      "notes": "A block at a place is removed on the place's closed days (the term calendar for De Rozenhoek). The after-school blocks follow nothing that day and keep their own 15:00 start; the place's bso collection from school does not happen, so nobody drops them off."
+    },
+    {
+      "name": "A and B weeks count from the rule's start; weeks without the rule are free",
+      "today": "2026-11-02",
+      "viewer": "jelle",
+      "add": {
+        "rules": [
+          { "id": "tim-5-ab", "child": "tim", "weekday": 5, "kind": "helper-theirs", "people": ["rie", "hans"], "halves": ["pm"], "from": "12:15", "to": "18:00", "follows": true, "weeks": "A", "start": "2026-11-02", "end": "2026-11-30", "termOnly": false, "drop": null, "pick": null }
+        ]
+      },
+      "query": { "kind": "rule-dates", "rule": "tim-5-ab", "from": "2026-11-02", "to": "2026-11-30" },
+      "expect": { "dates": ["2026-11-06", "2026-11-20"] },
+      "notes": "The week holding the start is week A. 13 and 27 November are B weeks. The helpers' away day on 13 November would also remove it; 27 November is inside their holiday. Neither matters here: B weeks have no block to remove."
+    },
+    {
+      "name": "Swap this day: a swap moves Monday's daycare to Tuesday",
+      "today": "2026-11-09",
+      "viewer": "mila",
+      "add": {
+        "overrides": [
+          { "id": "o-swap-out", "date": "2026-11-16", "child": "pip", "reason": "swap", "replaces": ["pip-1-day"], "block": null, "pair": "o-swap-in" },
+          { "id": "o-swap-in", "date": "2026-11-17", "child": "pip", "reason": "swap", "replaces": ["pip-2-pre", "pip-2-helper"], "block": { "kind": "day", "place": "berkhof", "halves": ["am", "pm"], "from": "08:00", "to": "18:00", "drop": { "time": "08:15", "by": "jelle" }, "pick": { "time": "17:45", "by": "mila" } }, "pair": "o-swap-out" }
+        ]
+      },
+      "query": { "kind": "day", "date": "2026-11-17" },
+      "expect": {
+        "blocks": [
+          { "child": "nina", "kind": "school", "from": "08:30", "to": "15:00" },
+          { "child": "nina", "kind": "helper-ours", "from": "15:00", "to": "18:00" },
+          { "child": "tim", "kind": "school", "from": "08:30", "to": "15:00" },
+          { "child": "tim", "kind": "helper-ours", "from": "15:00", "to": "18:00" },
+          { "child": "pip", "kind": "day", "place": "berkhof", "from": "08:00", "to": "18:00", "halves": ["am", "pm"], "override": "o-swap-in", "reason": "swap" }
+        ]
+      },
+      "notes": "A swap is a pair of overrides; swaps are unlimited. Monday's daycare lands on Tuesday with its times and handoffs. The swap-in replaces Tuesday's pre-school and Oma blocks, so the day has no clash; a swap onto a day whose blocks it does not replace is refused with the clash (care.md, Swap a day)."
+    }
+  ]
+}

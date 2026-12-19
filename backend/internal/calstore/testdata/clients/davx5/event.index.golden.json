@@ -1,0 +1,29 @@
+{
+  "DTStart": "2026-10-14T14:45:00Z",
+  "DTEnd": "2026-10-14T15:30:00Z",
+  "RangeStart": "2026-10-14T14:45:00Z",
+  "RangeEnd": "2026-12-30T16:30:00Z",
+  "AllDay": false,
+  "Recurs": true,
+  "TZID": "Europe/Amsterdam",
+  "Summary": "Swimming",
+  "Location": "Zwembad De Hoek",
+  "Notes": "",
+  "Place": "",
+  "Transp": "OPAQUE",
+  "Status": "CONFIRMED",
+  "Class": "PUBLIC",
+  "For": [
+    "s3m00000000000a",
+    "n00r0000000000b"
+  ],
+  "FN": "",
+  "SortName": "",
+  "Kind": "",
+  "BDay": "",
+  "BDayMD": "",
+  "UserRef": "",
+  "Version": "",
+  "Members": null,
+  "Keys": null
+}

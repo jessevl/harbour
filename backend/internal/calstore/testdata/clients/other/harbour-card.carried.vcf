@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:4.0
+PRODID:-//Some Client//EN
+UID:urn:uuid:9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+FN:Fatima Benali
+N:Benali;Fatima;;;
+EMAIL:fatima.benali@example.org
+TEL;TYPE=cell:06 12345678
+BDAY:--1202
+NOTE:Added by a phone
+X-HARBOUR-USER:k2v8n3x9q4w7e1r
+X-HARBOUR-KNOWS-VIA;X-PERSON=n1m2b3v4c5x6z7a:same class as Linde
+X-HARBOUR-KNOWS-VIA;X-PERSON=s3m00000000000a:football
+X-HARBOUR-SITTER:TRUE
+END:VCARD

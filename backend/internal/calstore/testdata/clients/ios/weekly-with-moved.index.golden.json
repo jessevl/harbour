@@ -1,0 +1,28 @@
+{
+  "DTStart": "2026-11-11T15:45:00Z",
+  "DTEnd": "2026-11-11T17:15:00Z",
+  "RangeStart": "2026-11-11T15:45:00Z",
+  "RangeEnd": "9999-12-31T23:59:59Z",
+  "AllDay": false,
+  "Recurs": true,
+  "TZID": "Europe/Amsterdam",
+  "Summary": "Football",
+  "Location": "VV Parkland",
+  "Notes": "",
+  "Place": "",
+  "Transp": "OPAQUE",
+  "Status": "",
+  "Class": "PUBLIC",
+  "For": [
+    "s3m00000000000a"
+  ],
+  "FN": "",
+  "SortName": "",
+  "Kind": "",
+  "BDay": "",
+  "BDayMD": "",
+  "UserRef": "",
+  "Version": "",
+  "Members": null,
+  "Keys": null
+}

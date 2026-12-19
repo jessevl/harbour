@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harbour.local/shared/video-vectors.schema.json",
+  "title": "Harbour video link vectors",
+  "description": "Finding the address of a video call on an event: the provider's conference link, the URL property, the place and the notes in, the join address and the service out (or null). The Go finder (backend/internal/videolink) and the TypeScript one (frontend/src/lib/videoLink.ts) must both reproduce every case.",
+  "type": "object",
+  "required": ["$schema", "description", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "cases": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["name", "in", "out"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "note": { "type": "string" },
+          "in": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "conference": { "type": "string" },
+              "url": { "type": "string" },
+              "location": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          },
+          "out": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "required": ["url", "service"],
+                "additionalProperties": false,
+                "properties": {
+                  "url": { "type": "string" },
+                  "service": { "enum": ["Teams", "Meet", "Zoom", "Whereby", "Jitsi"] }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

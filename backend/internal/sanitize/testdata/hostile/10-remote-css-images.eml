@@ -1,0 +1,9 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 10
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-10</p>
+<div style="background:url(https://a.example/bg.png) no-repeat">styled</div>
+<table background="https://b.example/t.png"><tr><td background="https://c.example/c.png">cell</td></tr></table>

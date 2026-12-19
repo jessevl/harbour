@@ -1,0 +1,30 @@
+/*
+ * @file slide-days.css
+ * @description The phone's three days and the tablet's week slide sideways (useSlideSwipe: PhoneThreeDay, WeekSlide): every row of the time grid (the day names, the all-day row, the hours) is a grid whose first cell is the gutter and whose other cells are days. The days are laid out wider than the screen, `--slide-offset` of them (each `--slide-col` px wide) waiting to the left; a swipe writes `--slide-x` (px) on the wrapper, so the finger moves them on the compositor with no render, and they pass under the gutter, which stays. `data-settling` eases them to where the swipe lands, in `--slide-ms` (a fling takes longer, at about the finger's speed); reduced motion jumps.
+ * Used by: PhoneThreeDay, WeekSlide, TimeGrid (data-days-row), AllDayRow, FamilyBand and CareRow (data-days-row).
+ */
+/* Clip, not hidden: a hidden overflow is a scroll container, and the sticky rows would stick to it instead of the page. */
+[data-slide] {
+  overflow: clip;
+}
+
+[data-slide] [data-days-row] > :not(:first-child) {
+  transform: translate3d(calc(var(--slide-offset, 0) * -1 * var(--slide-col, 0px) + var(--slide-x, 0px)), 0, 0);
+}
+
+[data-slide] [data-days-row] > :first-child {
+  align-self: stretch;
+  position: relative;
+  z-index: 5;
+  background: var(--paper);
+}
+
+[data-slide][data-settling] [data-days-row] > :not(:first-child) {
+  transition: transform var(--slide-ms, 240ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slide][data-settling] [data-days-row] > :not(:first-child) {
+    transition: none;
+  }
+}

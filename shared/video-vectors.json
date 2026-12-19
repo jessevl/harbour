@@ -1,0 +1,33 @@
+{
+  "$schema": "./video-vectors.schema.json",
+  "description": "The join address of an event's video call. The sources are read in order: the provider's conference link (kept from Google or Microsoft), the URL property, the place, then the notes; the first address on a known service wins. Known services: Teams (teams.microsoft.com, teams.live.com, gov.teams.microsoft.us), Meet (meet.google.com), Zoom (zoom.us, zoomgov.com and their subdomains), Whereby (whereby.com and its subdomains) and Jitsi (meet.jit.si, 8x8.vc). The host must be the service or a subdomain of it, and the address needs a path (a bare meet.google.com is no meeting). An address without a scheme gets https://; one with http:// keeps it. Punctuation that ends a sentence, and a closing bracket, are not part of the address. Only http and https.",
+  "cases": [
+    { "name": "a Zoom link in the notes", "in": { "description": "Join here: https://us02web.zoom.us/j/81234567890?pwd=abc123. See you!" }, "out": { "url": "https://us02web.zoom.us/j/81234567890?pwd=abc123", "service": "Zoom" } },
+    { "name": "a Meet link as the place", "in": { "location": "https://meet.google.com/abc-defg-hij" }, "out": { "url": "https://meet.google.com/abc-defg-hij", "service": "Meet" } },
+    { "name": "a Meet address without a scheme", "in": { "location": "meet.google.com/abc-defg-hij" }, "out": { "url": "https://meet.google.com/abc-defg-hij", "service": "Meet" } },
+    { "name": "a Teams link in Outlook's notes", "in": { "description": "Microsoft Teams meeting\nJoin on your computer or mobile app\nClick here to join the meeting<https://teams.microsoft.com/l/meetup-join/19%3ameeting_NjA%40thread.v2/0?context=%7b%22Tid%22%3a%22x%22%7d>\nMeeting ID: 123" }, "out": { "url": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_NjA%40thread.v2/0?context=%7b%22Tid%22%3a%22x%22%7d", "service": "Teams" } },
+    { "name": "a Teams for home link", "in": { "description": "https://teams.live.com/meet/9345678901234?p=abc" }, "out": { "url": "https://teams.live.com/meet/9345678901234?p=abc", "service": "Teams" } },
+    { "name": "a Whereby room", "in": { "location": "Online (https://whereby.com/de-vries-family)" }, "out": { "url": "https://whereby.com/de-vries-family", "service": "Whereby" } },
+    { "name": "a Jitsi room", "in": { "description": "Video: https://meet.jit.si/HarbourFamilyCall!" }, "out": { "url": "https://meet.jit.si/HarbourFamilyCall", "service": "Jitsi" } },
+    { "name": "Jitsi on 8x8", "in": { "url": "https://8x8.vc/vpaas-magic-cookie-123/room" }, "out": { "url": "https://8x8.vc/vpaas-magic-cookie-123/room", "service": "Jitsi" } },
+    { "name": "the provider's link wins over the notes", "in": { "conference": "https://meet.google.com/xyz-abcd-efg", "description": "Or dial in: https://zoom.us/j/123" }, "out": { "url": "https://meet.google.com/xyz-abcd-efg", "service": "Meet" } },
+    { "name": "the URL property comes before the place", "in": { "url": "https://zoom.us/j/555", "location": "https://meet.google.com/aaa-bbbb-ccc" }, "out": { "url": "https://zoom.us/j/555", "service": "Zoom" } },
+    { "name": "the place comes before the notes", "in": { "location": "https://whereby.com/room-a", "description": "https://zoom.us/j/1" }, "out": { "url": "https://whereby.com/room-a", "service": "Whereby" } },
+    { "name": "an unknown address is skipped for a later known one", "in": { "description": "Agenda: https://example.org/agenda.pdf\nCall: https://zoom.us/j/42" }, "out": { "url": "https://zoom.us/j/42", "service": "Zoom" } },
+    { "name": "a host that only looks like a service", "in": { "description": "https://zoom.us.example.com/j/1 and https://notzoom.us/j/2 and https://evil-meet.google.com.example/x" }, "out": null },
+    { "name": "a bare service with no meeting", "in": { "location": "meet.google.com" }, "out": null },
+    { "name": "a bare service with a slash only", "in": { "description": "https://zoom.us/" }, "out": null },
+    { "name": "a service name in words", "in": { "location": "Zoom", "description": "We will meet on Teams" }, "out": null },
+    { "name": "no fields", "in": {}, "out": null },
+    { "name": "a company subdomain of Zoom", "in": { "description": "https://acme.zoom.us/my/jelle" }, "out": { "url": "https://acme.zoom.us/my/jelle", "service": "Zoom" } },
+    { "name": "Zoom for government", "in": { "description": "https://www.zoomgov.com/j/1601234567" }, "out": { "url": "https://www.zoomgov.com/j/1601234567", "service": "Zoom" } },
+    { "name": "http keeps its scheme", "in": { "description": "http://meet.jit.si/OldRoom" }, "out": { "url": "http://meet.jit.si/OldRoom", "service": "Jitsi" } },
+    { "name": "a host in capitals", "in": { "description": "HTTPS://Meet.Google.com/abc-defg-hij" }, "out": { "url": "HTTPS://Meet.Google.com/abc-defg-hij", "service": "Meet" } },
+    { "name": "another scheme is not a link", "in": { "description": "javascript://zoom.us/j/1 ftp://zoom.us/j/2" }, "out": null },
+    { "name": "a link in angle brackets", "in": { "description": "<https://zoom.us/j/9988>" }, "out": { "url": "https://zoom.us/j/9988", "service": "Zoom" } },
+    { "name": "a link at the end of a sentence in brackets", "in": { "description": "(join at https://whereby.com/oma.)" }, "out": { "url": "https://whereby.com/oma", "service": "Whereby" } },
+    { "name": "a provider link that is not a known service", "in": { "conference": "https://webex.com/meet/jelle", "location": "https://zoom.us/j/7" }, "out": { "url": "https://zoom.us/j/7", "service": "Zoom" } },
+    { "name": "an address inside a word is not one", "in": { "description": "mymeet.google.com/abc-defg-hij" }, "out": null },
+    { "name": "Teams for government", "in": { "url": "https://gov.teams.microsoft.us/l/meetup-join/abc" }, "out": { "url": "https://gov.teams.microsoft.us/l/meetup-join/abc", "service": "Teams" } }
+  ]
+}

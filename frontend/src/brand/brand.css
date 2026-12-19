@@ -1,0 +1,13 @@
+/*
+ * @file brand.css
+ * @description The mark's motion: it lifts when the link or button around it is hovered or focused, and the boat sails to the harbour's opening (Frameer's styles/suite-mark.css, on hover, or on its own while `data-syncing`). Everything is switched off with reduced motion.
+ * Used by: HarbourMark (imported from src/index.css).
+ */
+
+.harbour-mark { display: block; flex: none; }
+.harbour-mark svg { display: block; transition: transform var(--dur-gentle, 320ms) var(--spring, cubic-bezier(0.2, 0.9, 0.25, 1.15)); }
+:is(a, button, .icon-hv):is(:hover, :focus-visible) .harbour-mark svg { transform: translateY(-1.5px); }
+:is(a, button, .icon-hv):active .harbour-mark svg { transform: scale(0.94); }
+@media (prefers-reduced-motion: reduce) {
+  .harbour-mark svg { transform: none !important; }
+}

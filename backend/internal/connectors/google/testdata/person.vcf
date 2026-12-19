@@ -1,0 +1,19 @@
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:google:people/c42
+FN:Piet J. de Vries
+N:de Vries;Piet;J.;;
+NICKNAME:Pietje
+EMAIL;TYPE=work:piet@example.org
+EMAIL;TYPE=home:piet.privé@example.org
+TEL;TYPE=cell:+31 6 1111 2222
+TEL;TYPE=work:020 555 0000
+ADR;TYPE=home:;;Dorpsstraat 1;Utrecht;;3511 AA;Netherlands
+BDAY:--0517
+ORG:De Vries Bouw;Sales
+TITLE:Foreman
+NOTE:Likes\; semicolons\, commas
+X-HARBOUR-GOOGLE;X-FIELD=urls:[{"type":"work"\,"value":"https://devries.exa
+ mple"}]
+X-HARBOUR-GOOGLE;X-FIELD=userDefined:[{"key":"Boat"\,"value":"Zeeuw"}]
+END:VCARD

@@ -1,0 +1,14 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 15
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-15</p>
+<img src="https://t1.example/p.gif" width="1" height="1">
+<img src="https://t2.example/p.gif" style="width:1px;height:1px">
+<img src="https://t3.example/p.gif" style="display:none">
+<img src="https://www.google-analytics.com/collect?v=1&t=event">
+<img src="https://ad.doubleclick.net/pixel?x=1">
+<img src="https://mailtrack.io/trace/mail/abc.png">
+<img src="https://img.example/real.png" width="200" height="100" alt="real">

@@ -1,0 +1,32 @@
+/*
+ * @file print.css
+ * @description Harbour's print rules on top of Frameer's (`@frameer/ui/styles/print.css`, which hides the rail, the pane, the docked bar and the side panel): the calendar's printed week or month (a sheet on the body, shown only on paper); a view that marks itself `data-print-page` (the print view of a mail) prints in full, so every box around it stops clipping and scrolling.
+ * Used by: index.css, after Frameer's print.css.
+ */
+@media print {
+  *:has([data-print-page]),
+  [data-print-page] {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* The calendar's printed week or month (PrintSheet): a sheet on the body that shows only on paper, while the app under it is left out. */
+[data-print-sheet] {
+  display: none;
+}
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+  body[data-printing='calendar'] > *:not([data-print-sheet]) {
+    display: none !important;
+  }
+  body[data-printing='calendar'] [data-print-sheet] {
+    display: block;
+    color: black;
+    background: white;
+  }
+}

@@ -1,0 +1,20 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 24
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="fwd"
+
+--fwd
+Content-Type: text/plain
+
+MARKER-24-outer, forwarded below
+--fwd
+Content-Type: message/rfc822
+
+From: inner@example.org
+Subject: inner
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-24-inner</p><script>alert(1)</script><img src="https://inner.example/p.png" onerror="alert(2)">
+--fwd--

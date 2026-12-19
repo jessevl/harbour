@@ -1,0 +1,54 @@
+name: Nightly
+
+# Slow tests that `make check` skips: behind the `long` build tag, indexing a 100k-message mailbox under the memory
+# budget and a week of ICS polling against a test server; behind the `nightly` tag, 20 years of recurrence across DST
+# changes in three zones.
+# The provider tests run only when their secrets exist. Microsoft has none, because its sign-in cannot be automated.
+# Run by hand only (Actions, Nightly, Run workflow): there is no schedule.
+on:
+  workflow_dispatch:
+
+jobs:
+  long:
+    name: Long tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - run: cd backend && go test -tags long -timeout 30m ./...
+      - run: cd backend && go test -tags nightly -timeout 30m ./internal/recur/...
+
+  providers:
+    name: Provider tests (Google, iCloud)
+    runs-on: ubuntu-latest
+    env:
+      HARBOUR_TEST_GOOGLE_REFRESH_TOKEN: ${{ secrets.HARBOUR_TEST_GOOGLE_REFRESH_TOKEN }}
+      HARBOUR_TEST_GOOGLE_CLIENT_ID: ${{ secrets.HARBOUR_TEST_GOOGLE_CLIENT_ID }}
+      HARBOUR_TEST_GOOGLE_CLIENT_SECRET: ${{ secrets.HARBOUR_TEST_GOOGLE_CLIENT_SECRET }}
+      HARBOUR_TEST_ICLOUD_ID: ${{ secrets.HARBOUR_TEST_ICLOUD_ID }}
+      HARBOUR_TEST_ICLOUD_APP_PASSWORD: ${{ secrets.HARBOUR_TEST_ICLOUD_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      # Each test skips itself when its variables are empty, so a fork without the secrets still passes.
+      - name: Google
+        if: env.HARBOUR_TEST_GOOGLE_REFRESH_TOKEN != ''
+        run: cd backend && go test -count=1 -tags provider -run 'TestGoogle' -timeout 15m ./internal/connectors/...
+
+      - name: iCloud
+        if: env.HARBOUR_TEST_ICLOUD_APP_PASSWORD != ''
+        run: cd backend && go test -count=1 -tags provider -run 'TestICloud' -timeout 15m ./internal/connectors/...

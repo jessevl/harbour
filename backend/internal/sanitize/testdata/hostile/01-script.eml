@@ -1,0 +1,13 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 01
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-01</p>
+<script>alert(1)</script>
+<SCRIPT SRC=https://evil.example/x.js></SCRIPT>
+<ScRiPt
+>alert(3)</ScRiPt
+>
+<script type="text/javascript" src="//evil.example/y.js"></script>

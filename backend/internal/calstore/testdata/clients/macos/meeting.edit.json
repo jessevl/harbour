@@ -1,0 +1,45 @@
+{
+  "scope": "series",
+  "changes": {
+    "description": {
+      "from": "Agenda:\n- Summer camp\n- Football rota",
+      "to": "Agenda:\n- Summer camp\n- Football rota\n- Snacks"
+    },
+    "attendees": {
+      "from": [
+        {
+          "email": "mila@example.org",
+          "name": "Mila",
+          "partstat": "accepted",
+          "role": "req-participant"
+        },
+        {
+          "email": "jelle@example.org",
+          "name": "Jelle",
+          "partstat": "accepted",
+          "role": "chair"
+        }
+      ],
+      "to": [
+        {
+          "email": "mila@example.org",
+          "name": "Mila",
+          "partstat": "declined",
+          "role": "req-participant"
+        },
+        {
+          "email": "jelle@example.org",
+          "name": "Jelle",
+          "partstat": "accepted",
+          "role": "chair"
+        },
+        {
+          "email": "oma@example.org",
+          "name": "Oma",
+          "partstat": "needs-action",
+          "role": "opt-participant"
+        }
+      ]
+    }
+  }
+}

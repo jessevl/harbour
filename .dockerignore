@@ -1,0 +1,9 @@
+.git
+**/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+frontend/.e2e-data
+backend/pb_data
+backend/harbour
+docs

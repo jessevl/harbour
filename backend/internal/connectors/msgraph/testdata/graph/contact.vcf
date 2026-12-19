@@ -1,0 +1,20 @@
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:graph:AAMkContact1
+FN:Anna Bakker
+N:Bakker;Anna;;Dr.;
+NICKNAME:Ans
+EMAIL:anna@example.com
+EMAIL:anna.work@example.com
+TEL;TYPE=cell:+31612345678
+TEL;TYPE=home:+31301234567
+TEL;TYPE=work:+31207654321
+ADR;TYPE=home:;;Kerkstraat 1;Utrecht;;3511 AB;Netherlands
+BDAY:19850517
+ORG:Acme;R&D
+TITLE:Engineer
+NOTE:Met at school\; likes tea\, no sugar.
+CATEGORIES:School
+X-HARBOUR-GRAPH;X-FIELD=imAddresses:["anna@im.example.com"]
+X-HARBOUR-GRAPH;X-FIELD=spouseName:"Pieter"
+END:VCARD

@@ -1,0 +1,9 @@
+{
+  "scope": "series",
+  "changes": {
+    "summary": {
+      "from": "No stamp",
+      "to": "Stamp added"
+    }
+  }
+}

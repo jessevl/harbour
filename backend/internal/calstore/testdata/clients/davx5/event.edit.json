@@ -1,0 +1,36 @@
+{
+  "scope": "series",
+  "changes": {
+    "exdates": {
+      "from": [
+        {
+          "dateTime": "2026-10-21T16:45:00",
+          "tzid": "Europe/Amsterdam"
+        },
+        {
+          "dateTime": "2026-10-28T16:45:00",
+          "tzid": "Europe/Amsterdam"
+        }
+      ],
+      "to": [
+        {
+          "dateTime": "2026-10-28T16:45:00",
+          "tzid": "Europe/Amsterdam"
+        },
+        {
+          "dateTime": "2026-11-11T16:45:00",
+          "tzid": "Europe/Amsterdam"
+        }
+      ]
+    },
+    "for": {
+      "from": [
+        "s3m00000000000a",
+        "n00r0000000000b"
+      ],
+      "to": [
+        "s3m00000000000a"
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+# Harbour: the documented default. One container, one volume.
+#
+#   docker compose -f deploy/docker-compose.yml up -d
+#
+# Every variable below is passed through from your shell or a .env file beside this one, and is empty unless you set
+# it: Harbour then uses its own default (see deploy/README.md). Set HARBOUR_PUBLIC_URL to the address people reach
+# Harbour at; without it, links and device setups use whatever address each browser used, and the log warns at start.
+services:
+  harbour:
+    image: ${HARBOUR_IMAGE:-harbour:latest}
+    build:
+      context: ..
+    ports:
+      - "8070:8070"
+    environment:
+      HARBOUR_PUBLIC_URL: ${HARBOUR_PUBLIC_URL:-}
+      TZ: ${TZ:-}
+      HARBOUR_ADMIN_EMAIL: ${HARBOUR_ADMIN_EMAIL:-}
+      HARBOUR_ADMIN_PASSWORD: ${HARBOUR_ADMIN_PASSWORD:-}
+      HARBOUR_RESET_ADMIN_PASSWORD: ${HARBOUR_RESET_ADMIN_PASSWORD:-}
+      HARBOUR_RESET_ADMIN_EMAIL: ${HARBOUR_RESET_ADMIN_EMAIL:-}
+      HARBOUR_TRUSTED_PROXY_HEADERS: ${HARBOUR_TRUSTED_PROXY_HEADERS:-}
+      HARBOUR_MAIL_CACHE_GB: ${HARBOUR_MAIL_CACHE_GB:-}
+      HARBOUR_CONTACT: ${HARBOUR_CONTACT:-}
+      HARBOUR_SERVER_NAME: ${HARBOUR_SERVER_NAME:-}
+      HARBOUR_ALLOW_ADMIN_UI: ${HARBOUR_ALLOW_ADMIN_UI:-}
+      HARBOUR_DAV_LOG: ${HARBOUR_DAV_LOG:-}
+      HARBOUR_DAV_RATE: ${HARBOUR_DAV_RATE:-}
+      HARBOUR_JOB_WORKERS: ${HARBOUR_JOB_WORKERS:-}
+      HARBOUR_FAKE: ${HARBOUR_FAKE:-}
+    volumes:
+      - harbour-data:/app/pb_data
+    restart: unless-stopped
+
+volumes:
+  harbour-data:

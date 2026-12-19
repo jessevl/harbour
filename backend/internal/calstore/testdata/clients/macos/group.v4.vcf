@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:4.0
+PRODID:-//Apple Inc.//macOS 15.1//EN
+N:Football parents;;;;
+FN:Football parents
+KIND:group
+MEMBER:urn:uuid:9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+MEMBER:urn:uuid:3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f
+UID:6e7f8091-a2b3-4c4d-95e6-f708192a3b4c
+REV:20260912T073000Z
+END:VCARD

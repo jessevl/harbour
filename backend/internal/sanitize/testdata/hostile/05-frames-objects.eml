@@ -1,0 +1,14 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 05
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-05</p>
+<iframe src="https://evil.example/frame"></iframe>
+<iframe srcdoc="<script>alert(1)</script>"></iframe>
+<frameset><frame src="https://evil.example/f"></frameset>
+<object data="https://evil.example/o.swf"><param name="x" value="y"></object>
+<embed src="https://evil.example/e.swf">
+<applet code="Evil.class"></applet>
+<portal src="https://evil.example/portal"></portal>

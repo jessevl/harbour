@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harbour care vectors",
+  "description": "Cases that backend/internal/care/engine must reproduce (docs/api/care.md). A base household and plan, then cases that add inputs, ask one question and list the answer. Tests only: go test in internal/care/engine, and the seed test that checks the seeded plan against the seed case.",
+  "type": "object",
+  "required": ["$schema", "description", "base", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string", "minLength": 1 },
+    "base": { "$ref": "#/$defs/inputs", "required": ["zone", "day", "people", "termCalendar", "places", "homes", "rules", "overrides", "closures", "handoffs", "marks", "helperAway", "events"] },
+    "cases": {
+      "type": "array",
+      "minItems": 10,
+      "items": { "$ref": "#/$defs/case" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "time": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+    "weekday": { "description": "1 is Monday, 7 is Sunday.", "enum": [1, 2, 3, 4, 5, 6, 7] },
+    "half": { "enum": ["am", "pm"] },
+    "halves": { "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/half" } },
+    "kind": {
+      "description": "A care kind id from shared/care-kinds.json.",
+      "enum": ["school", "pre", "day", "bso", "helper-ours", "helper-theirs", "home"]
+    },
+    "handoffRef": {
+      "description": "Who drops off or picks up, and when; by null means nobody yet (\"Who?\").",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["time", "by"],
+          "additionalProperties": false,
+          "properties": { "time": { "$ref": "#/$defs/time" }, "by": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/id" }] } }
+        }
+      ]
+    },
+    "range": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": { "from": { "$ref": "#/$defs/date" }, "to": { "$ref": "#/$defs/date" }, "label": { "type": "string" } }
+    },
+    "rule": {
+      "type": "object",
+      "required": ["id", "child", "weekday", "kind", "halves", "from", "to", "weeks", "start", "end", "termOnly", "drop", "pick"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "child": { "$ref": "#/$defs/id" },
+        "weekday": { "$ref": "#/$defs/weekday" },
+        "kind": { "$ref": "#/$defs/kind" },
+        "place": { "$ref": "#/$defs/id" },
+        "people": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+        "halves": { "$ref": "#/$defs/halves" },
+        "from": { "$ref": "#/$defs/time" },
+        "to": { "$ref": "#/$defs/time" },
+        "follows": { "type": "boolean", "description": "Starts when the child's previous block that day ends; without one, at `from`." },
+        "weeks": { "enum": ["every", "A", "B"] },
+        "start": { "$ref": "#/$defs/date" },
+        "end": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/date" }] },
+        "termOnly": { "type": "boolean" },
+        "drop": { "$ref": "#/$defs/handoffRef" },
+        "pick": { "$ref": "#/$defs/handoffRef" }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": ["kind", "from", "to"],
+      "properties": {
+        "child": { "$ref": "#/$defs/id" },
+        "date": { "$ref": "#/$defs/date" },
+        "kind": { "$ref": "#/$defs/kind" },
+        "place": { "$ref": "#/$defs/id" },
+        "people": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "halves": { "$ref": "#/$defs/halves" },
+        "from": { "$ref": "#/$defs/time" },
+        "to": { "$ref": "#/$defs/time" },
+        "label": { "type": "string" },
+        "where": { "type": "string" },
+        "event": { "type": "string" },
+        "override": { "$ref": "#/$defs/id" },
+        "reason": { "enum": ["swap", "sick", "cover", "extra", "event"] },
+        "state": { "enum": ["asked"] },
+        "new": { "type": "boolean" },
+        "drop": { "$ref": "#/$defs/handoffRef" },
+        "pick": { "$ref": "#/$defs/handoffRef" }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "required": ["time", "kind", "by", "children"],
+      "properties": {
+        "time": { "$ref": "#/$defs/time" },
+        "kind": { "enum": ["drop", "pick"] },
+        "by": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/id" }] },
+        "children": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+        "at": { "type": "array", "items": { "type": "string" } },
+        "where": { "type": "string" },
+        "event": { "type": "string" },
+        "state": { "enum": ["open", "asked", "done", "later"] },
+        "doneAt": { "$ref": "#/$defs/time" },
+        "doneBy": { "$ref": "#/$defs/id" },
+        "current": { "type": "boolean" },
+        "askable": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zone": { "type": "string", "pattern": "^[A-Za-z_]+/[A-Za-z_]+$" },
+        "day": {
+          "type": "object",
+          "required": ["start", "midday", "end", "weekdays"],
+          "additionalProperties": false,
+          "properties": {
+            "start": { "$ref": "#/$defs/time" },
+            "midday": { "$ref": "#/$defs/time" },
+            "end": { "$ref": "#/$defs/time" },
+            "weekdays": { "type": "array", "items": { "$ref": "#/$defs/weekday" } }
+          }
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "short", "role"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "name": { "type": "string" }, "short": { "type": "string" },
+              "role": { "enum": ["adult", "kid", "contact"] }, "group": { "type": "string" }, "email": { "type": "string" }
+            }
+          }
+        },
+        "termCalendar": { "type": "array", "items": { "$ref": "#/$defs/range" } },
+        "places": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "kind", "children", "hours", "closed"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "name": { "type": "string" }, "kind": { "enum": ["school", "pre", "day", "bso"] },
+              "children": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+              "site": { "$ref": "#/$defs/id" }, "collectsFrom": { "$ref": "#/$defs/id" },
+              "group": { "type": "string" }, "leader": { "type": "string" },
+              "hours": {
+                "type": "array",
+                "items": {
+                  "type": "object", "required": ["weekdays", "from", "to"],
+                  "properties": { "weekdays": { "type": "array", "items": { "$ref": "#/$defs/weekday" } }, "group": { "type": "string" }, "from": { "$ref": "#/$defs/time" }, "to": { "$ref": "#/$defs/time" } }
+                }
+              },
+              "closed": {
+                "type": "object",
+                "properties": { "termCalendar": { "type": "boolean" }, "like": { "$ref": "#/$defs/id" }, "days": { "type": "array", "items": { "$ref": "#/$defs/range" } } }
+              },
+              "pickupNote": { "type": "string" }, "mail": { "type": "string" },
+              "extraDays": {
+                "oneOf": [
+                  { "type": "null" },
+                  { "type": "object", "required": ["from", "to", "price"], "properties": { "from": { "$ref": "#/$defs/time" }, "to": { "$ref": "#/$defs/time" }, "price": { "type": "string" } } }
+                ]
+              }
+            }
+          }
+        },
+        "homes": { "type": "array", "items": { "type": "object", "required": ["id", "name", "members", "knowsVia"] } },
+        "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" } },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "date", "child", "reason", "replaces", "block"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "date": { "$ref": "#/$defs/date" }, "child": { "$ref": "#/$defs/id" },
+              "reason": { "enum": ["swap", "sick", "cover", "extra", "event"] },
+              "replaces": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+              "block": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/block" }] },
+              "pair": { "$ref": "#/$defs/id" },
+              "state": { "enum": ["asked", "set"] }
+            }
+          }
+        },
+        "closures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "place", "from", "to", "times", "allGroups", "label"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "place": { "$ref": "#/$defs/id" }, "from": { "$ref": "#/$defs/date" }, "to": { "$ref": "#/$defs/date" },
+              "times": { "oneOf": [{ "type": "null" }, { "type": "object", "required": ["from", "to"], "properties": { "from": { "$ref": "#/$defs/time" }, "to": { "$ref": "#/$defs/time" } } }] },
+              "allGroups": { "type": "boolean" }, "label": { "type": "string" }
+            }
+          }
+        },
+        "handoffs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "time", "kind", "children", "by"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" }, "date": { "$ref": "#/$defs/date" }, "weekday": { "$ref": "#/$defs/weekday" },
+              "start": { "$ref": "#/$defs/date" }, "end": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/date" }] },
+              "time": { "$ref": "#/$defs/time" }, "kind": { "enum": ["drop", "pick"] },
+              "children": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+              "by": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/id" }] }, "event": { "type": "string" }
+            }
+          }
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["leg", "state"],
+            "properties": {
+              "leg": { "type": "string", "pattern": "^(r|o|x):[a-z0-9-]+:[0-9]{4}-[0-9]{2}-[0-9]{2}(:(drop|pick))?$" },
+              "state": { "enum": ["asked", "yes", "no", "done"] },
+              "at": { "$ref": "#/$defs/time" }, "by": { "$ref": "#/$defs/id" },
+              "person": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/id" }] }, "time": { "$ref": "#/$defs/time" }
+            }
+          }
+        },
+        "helperAway": { "type": "array", "items": { "type": "object", "required": ["id", "helpers", "from", "to"] } },
+        "asks": { "type": "array", "items": { "type": "object", "required": ["id", "from", "to", "kind", "state"] } },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["person", "date", "start", "end", "busy"],
+            "properties": {
+              "person": { "$ref": "#/$defs/id" }, "date": { "$ref": "#/$defs/date" }, "start": { "$ref": "#/$defs/time" }, "end": { "$ref": "#/$defs/time" },
+              "busy": { "type": "boolean" }, "category": { "enum": ["online", "office", "out"] }
+            }
+          }
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": ["name", "today", "viewer", "query", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "description": "One line, present tense; unique." },
+        "today": { "$ref": "#/$defs/date" },
+        "viewer": { "$ref": "#/$defs/id" },
+        "add": { "$ref": "#/$defs/inputs", "description": "Appended to the base's lists of the same name before the query." },
+        "query": {
+          "type": "object",
+          "required": ["kind"],
+          "properties": { "kind": { "enum": ["week", "day", "plan", "sick", "today", "preview", "rule-dates"] } }
+        },
+        "expect": { "type": "object" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

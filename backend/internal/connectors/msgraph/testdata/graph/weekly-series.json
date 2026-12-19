@@ -1,0 +1,23 @@
+{
+  "master": {
+    "@odata.etag": "W/\"etag-series-1\"", "id": "AAMkSeries", "iCalUId": "040000008200E00074C5B7101A82E00800000000SERIES", "type": "seriesMaster",
+    "subject": "Team stand-up", "body": {"contentType": "text", "content": "Quick sync.\nBring updates."},
+    "start": {"dateTime": "2026-11-10T08:00:00.0000000", "timeZone": "UTC"}, "end": {"dateTime": "2026-11-10T08:15:00.0000000", "timeZone": "UTC"},
+    "originalStartTimeZone": "W. Europe Standard Time", "originalEndTimeZone": "W. Europe Standard Time", "isAllDay": false,
+    "location": {"displayName": "Room 3.12"}, "showAs": "busy", "sensitivity": "normal", "isCancelled": false,
+    "isReminderOn": true, "reminderMinutesBeforeStart": 15, "categories": ["Work", "Weekly"], "importance": "normal",
+    "organizer": {"emailAddress": {"name": "Mila", "address": "mila@outlook.com"}},
+    "attendees": [{"type": "required", "status": {"response": "accepted"}, "emailAddress": {"name": "Jelle", "address": "jelle@example.org"}}],
+    "lastModifiedDateTime": "2026-11-02T08:00:00Z",
+    "recurrence": {"pattern": {"type": "weekly", "interval": 1, "daysOfWeek": ["tuesday"], "firstDayOfWeek": "monday"},
+      "range": {"type": "endDate", "startDate": "2026-11-10", "endDate": "2026-12-29", "recurrenceTimeZone": "W. Europe Standard Time"}},
+    "cancelledOccurrences": ["OID.AAMkSeries.2026-11-24"]
+  },
+  "exceptions": [
+    {"@odata.etag": "W/\"etag-exc-1\"", "id": "AAMkSeriesExc", "iCalUId": "040000008200E00074C5B7101A82E00800000000EXC", "type": "exception", "seriesMasterId": "AAMkSeries",
+     "originalStart": "2026-11-17T08:00:00Z", "subject": "Team stand-up (moved)", "body": {"contentType": "text", "content": "Quick sync.\nBring updates."},
+     "start": {"dateTime": "2026-11-17T09:30:00.0000000", "timeZone": "UTC"}, "end": {"dateTime": "2026-11-17T09:45:00.0000000", "timeZone": "UTC"},
+     "originalStartTimeZone": "W. Europe Standard Time", "isAllDay": false, "location": {"displayName": "Room 3.12"}, "showAs": "busy", "sensitivity": "normal",
+     "isCancelled": false, "isReminderOn": true, "reminderMinutesBeforeStart": 15, "categories": ["Work", "Weekly"], "lastModifiedDateTime": "2026-11-02T08:00:00Z"}
+  ]
+}

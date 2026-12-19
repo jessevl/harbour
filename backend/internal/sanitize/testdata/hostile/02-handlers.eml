@@ -1,0 +1,14 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 02
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<body onload="alert(1)" onpageshow="alert(2)">
+<img src="https://img.example/a.png" onerror="alert(3)" onload="alert(4)">
+<svg onload="alert(5)"><circle onclick="alert(6)"></circle></svg>
+<a href="https://ok.example/" onclick="alert(7)" onmouseover="alert(8)">link</a>
+<div onmouseover="alert(9)" onfocus="alert(10)" onclick="alert(11)">MARKER-02</div>
+<details open ontoggle="alert(12)"><summary>more</summary>detail</details>
+<marquee onstart="alert(13)">moving</marquee>
+</body>

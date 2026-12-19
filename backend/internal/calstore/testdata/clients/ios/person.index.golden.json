@@ -1,0 +1,43 @@
+{
+  "DTStart": "",
+  "DTEnd": "",
+  "RangeStart": "",
+  "RangeEnd": "",
+  "AllDay": false,
+  "Recurs": false,
+  "TZID": "",
+  "Summary": "",
+  "Location": "",
+  "Notes": "Rozenhoek School Teacher Class 4B, Tuesday and Thursday fatima.benali@example.org f.benali@rozenhoek.example +31 6 12345678 010 123 4567 Lindelaan 12 Parkland 4871 AB",
+  "Place": "",
+  "Transp": "",
+  "Status": "",
+  "Class": "",
+  "For": null,
+  "FN": "Fatima Benali",
+  "SortName": "benali fatima",
+  "Kind": "individual",
+  "BDay": "--12-02",
+  "BDayMD": "12-02",
+  "UserRef": "",
+  "Version": "3.0",
+  "Members": null,
+  "Keys": [
+    {
+      "Kind": "email",
+      "Value": "fatima.benali@example.org"
+    },
+    {
+      "Kind": "email",
+      "Value": "f.benali@rozenhoek.example"
+    },
+    {
+      "Kind": "phone",
+      "Value": "+31612345678"
+    },
+    {
+      "Kind": "phone",
+      "Value": "+31101234567"
+    }
+  ]
+}

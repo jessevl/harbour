@@ -1,0 +1,36 @@
+/*
+ * The mask of the visual specs: what changes between runs is hidden, not tolerated (CONTRIBUTING, Snapshot tests and masks).
+ * Avatars take one neutral fill, the status line does not draw (the sync dot is masked in the spec), and animation stops.
+ */
+[data-avatar] {
+  background: var(--paper-3) !important;
+  color: transparent !important;
+  box-shadow: none !important;
+}
+[data-avatar] img,
+[data-avatar] span {
+  visibility: hidden !important;
+}
+[data-testid='status-line'] {
+  visibility: hidden !important;
+}
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  caret-color: transparent !important;
+}
+/* Mail: the times a row and a message show follow the clock, so they do not draw. */
+[data-time] {
+  visibility: hidden !important;
+}
+/* Mail: folder, Drafts and Scheduled counts follow what the specs before this one sent, so they do not draw. */
+[data-count] {
+  visibility: hidden !important;
+}
+/* Home: which question leads depends on whether the mail extraction has finished, and a longer one wraps to more lines; the spec masks it, and its card keeps one height. */
+[data-testid='home-question'] {
+  height: 72px !important;
+  overflow: hidden !important;
+}

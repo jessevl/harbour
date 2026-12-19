@@ -1,0 +1,19 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 21
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="outer"
+
+--outer
+Content-Type: multipart/alternative
+
+MARKER-21a no boundary here <script>alert(1)</script>
+--outer
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-21b</p>
+<script>alert(2)</script>
+--outer
+Content-Type: text/plain
+
+MARKER-21c, and the boundary never closes

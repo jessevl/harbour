@@ -1,0 +1,14 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 13
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-13</p>
+<noscript><p title="</noscript><img src=x onerror=alert(1)>"></noscript>
+<textarea><p title="</textarea><img src=x onerror=alert(2)>"></textarea>
+<title><p title="</title><img src=x onerror=alert(3)>"></title>
+<xmp><p title="</xmp><img src=x onerror=alert(4)>"></xmp>
+<noembed><p title="</noembed><img src=x onerror=alert(5)>"></noembed>
+<iframe><p title="</iframe><img src=x onerror=alert(6)>"></iframe>
+<p>MARKER-13-end</p>

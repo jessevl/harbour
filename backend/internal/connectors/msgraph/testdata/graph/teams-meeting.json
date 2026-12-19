@@ -1,0 +1,12 @@
+{
+  "master": {
+    "@odata.etag": "W/\"etag-teams\"", "id": "AAMkTeams", "iCalUId": "040000008200E00074C5B7101A82E00800000000TEAMS", "type": "singleInstance",
+    "subject": "Planning with Joris", "body": {"contentType": "html", "content": "<html><head><style>p{color:red}</style></head><body><p>Agenda:</p><p>Budget &amp; hiring</p><br>See you there</body></html>"},
+    "start": {"dateTime": "2026-11-11T13:00:00.0000000", "timeZone": "UTC"}, "end": {"dateTime": "2026-11-11T13:45:00.0000000", "timeZone": "UTC"},
+    "originalStartTimeZone": "W. Europe Standard Time", "isAllDay": false, "location": {"displayName": "Microsoft Teams Meeting"}, "showAs": "tentative", "sensitivity": "normal",
+    "isCancelled": false, "isReminderOn": true, "reminderMinutesBeforeStart": 60, "categories": [], "importance": "high",
+    "isOnlineMeeting": true, "onlineMeetingProvider": "teamsForBusiness", "onlineMeeting": {"joinUrl": "https://teams.microsoft.com/l/meetup-join/fake"},
+    "attendees": [{"type": "optional", "status": {"response": "tentativelyAccepted"}, "emailAddress": {"name": "Joris", "address": "joris@example.com"}}],
+    "lastModifiedDateTime": "2026-11-02T08:00:00Z"
+  }
+}

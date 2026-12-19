@@ -1,0 +1,40 @@
+{
+  "scope": "series",
+  "changes": {
+    "location": {
+      "from": "Tandarts De Linde\nPrins Bernhardlaan 4, Parkland",
+      "to": "Tandarts De Linde"
+    },
+    "reminders": {
+      "from": [
+        {
+          "id": "7E1A33B0-5C2D-4B6B-9F02-5E7A0C1D2B3A",
+          "trigger": "-PT1H15M",
+          "related": "start"
+        },
+        {
+          "id": "0D1E2F3A-4B5C-4D6E-8F70-8192A3B4C5D6",
+          "trigger": "-P1D",
+          "related": "start"
+        }
+      ],
+      "to": [
+        {
+          "id": "7E1A33B0-5C2D-4B6B-9F02-5E7A0C1D2B3A",
+          "trigger": "-PT1H15M",
+          "related": "start"
+        },
+        {
+          "id": "0D1E2F3A-4B5C-4D6E-8F70-8192A3B4C5D6",
+          "trigger": "-PT2H",
+          "related": "start"
+        },
+        {
+          "id": "3B4C5D6E-7F80-4A91-B2C3-D4E5F6A7B8C9",
+          "trigger": "-PT10M",
+          "related": "start"
+        }
+      ]
+    }
+  }
+}

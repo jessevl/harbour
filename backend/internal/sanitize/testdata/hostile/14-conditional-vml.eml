@@ -1,0 +1,10 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 14
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<!--[if mso]><v:image src="https://evil.example/a.png" style="width:100px"><![endif]-->
+<!--[if !mso]><!--><p>MARKER-14</p><!--<![endif]-->
+<v:roundrect href="https://evil.example/r"><v:fill src="https://evil.example/fill.png"/>vml text</v:roundrect>
+<!--[if mso]><table><tr><td>mso only</td></tr></table><![endif]-->

@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("<div stYle= BACkground:position:0>")

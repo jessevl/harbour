@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:4.0
+PRODID:-//Mozilla.org//NONSGML Thunderbird//EN
+UID:urn:uuid:aa11bb22-cc33-4dd4-8ee5-ff6677889900
+FN:Marie Jansen
+N:Jansen;Marie;;;
+EMAIL;PREF=1:marie@example.org
+TEL;TYPE=work:+31 70 555 0100
+ADR;TYPE=home:;;Hoofdstraat 9;Den Haag;;2511 AA;Nederland
+ORG:Gemeente Parkland
+NOTE:Contact voor de speeltuin
+END:VCARD

@@ -1,0 +1,188 @@
+name: CI
+
+# Pull requests run this directly; a release (release.yml) calls it first and publishes only when it passes. A push to
+# main runs only the quick check.yml. On a pull request the `changes` job reads the files it touches and each job runs
+# only when its part changed; a release's call or a run by hand skips `changes` and runs every check (the release's
+# call leaves out the Docker build, which the release does itself right after).
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      release:
+        description: Called by release.yml, which builds the image itself
+        type: boolean
+        default: false
+  # Started by hand: also runs the screenshot job.
+  workflow_dispatch:
+
+# A newer push to the same pull request cancels the older run; a release's call and a manual run are never cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# `make check` split into parallel jobs (the Makefile's check-* targets), so a run takes as long as its slowest part.
+jobs:
+  # Pull requests only: what to check, from the files the pull request changes. Docs-only changes run nothing heavy; a
+  # change under .github/workflows runs everything. Skipped jobs report as skipped, which counts as passed for a
+  # required check.
+  changes:
+    name: Changes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      backend: ${{ steps.scope.outputs.backend }}
+      frontend: ${{ steps.scope.outputs.frontend }}
+      docker: ${{ steps.scope.outputs.docker }}
+      workflows: ${{ steps.scope.outputs.workflows }}
+    steps:
+      # The full history, only for a pull request: the diff needs the merge base. No submodules: this job runs no Go
+      # and builds nothing, and a moved pointer shows up as a changed path.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - id: scope
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          backend=false; frontend=false; docker=false; workflows=false
+          files=$(git diff --name-only "origin/$BASE_REF...HEAD")
+          echo "$files"
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            case "$f" in
+              .github/workflows/*) workflows=true ;;
+              frontend/e2e/__screenshots__/*) ;;
+              backend/go.mod|backend/go.sum) backend=true; docker=true ;;
+              backend/*) backend=true ;;
+              frontend/src/generated/*) backend=true; frontend=true ;;
+              frontend/package.json|frontend/package-lock.json|frontend/.npmrc) frontend=true; docker=true ;;
+              frontend/frameer) backend=true; frontend=true; docker=true ;; # Frameer: the UI and the Go kit (backend/go.mod replace)
+              frontend/*) frontend=true ;;
+              shared/*) backend=true; frontend=true ;;
+              *.md|docs/*|LICENSE|.gitignore|.github/ISSUE_TEMPLATE/*) ;;
+              Dockerfile|.dockerignore|deploy/*|scripts/container-entrypoint.sh) docker=true ;;
+              *) backend=true; frontend=true ;; # Makefile, scripts and anything not known
+            esac
+          done <<< "$files"
+          if [ "$workflows" = true ]; then backend=true; frontend=true; docker=true; fi
+          {
+            echo "backend=$backend"
+            echo "frontend=$frontend"
+            echo "docker=$docker"
+            echo "workflows=$workflows"
+          } | tee -a "$GITHUB_OUTPUT"
+
+  frontend:
+    name: Typecheck, lint, knip, build, Vitest
+    needs: changes
+    if: ${{ !cancelled() && (needs.changes.result == 'skipped' || needs.changes.outputs.frontend == 'true') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: make check-frontend
+
+      # Vitest in this job, unsharded: it still ends before the Go job, and one job fewer is rounded up.
+      - run: make check-frontend-test
+
+  backend:
+    name: Go (gofmt, vet, U1000, test), scripts and DAV conformance
+    needs: changes
+    if: ${{ !cancelled() && (needs.changes.result == 'skipped' || needs.changes.outputs.backend == 'true') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - run: make check-backend check-scripts
+
+      # Thirty seconds of fuzzing on recurrence expansion: it must never panic and must stop within its candidate cap.
+      - run: cd backend && go test -run XXX -fuzz FuzzExpand -fuzztime 30s ./internal/recur/
+
+      # CalDAV and CardDAV: the conformance suite in Go and a two-way vdirsyncer run against a fresh server
+      # (scripts/dav-test.sh), in this job so the Go setup and cache are shared.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Pinned: a new vdirsyncer release can change what it sends, and the run must fail only when Harbour changes.
+      - name: Install vdirsyncer
+        run: python -m pip install vdirsyncer==0.21.0
+
+      - run: make dav-test
+
+  # Pull requests that change the Dockerfile, dependencies or the workflows, and runs by hand; a release builds the image itself.
+  docker:
+    name: Docker build
+    needs: changes
+    if: ${{ !cancelled() && ((needs.changes.result == 'skipped' && !inputs.release) || needs.changes.outputs.docker == 'true') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          build-args: VERSION=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # The screenshot tests (@visual), in the same Playwright image as `make e2e-visual` (pinned in scripts/e2e-visual.sh), the one place
+  # baselines are rendered. The script starts the backend and Vite on the runner and runs the browser in the container.
+  visual:
+    name: Screenshots (Playwright container)
+    # Only when started by hand (Actions > CI > Run workflow): screenshots, like the full e2e suite, run on request, not on every change.
+    # (A manual release also runs this workflow with the dispatch event; it is not a request for screenshots.)
+    if: github.event_name == 'workflow_dispatch' && !inputs.release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: make e2e-visual CI=true
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report/
+            frontend/test-results/
+          retention-days: 14

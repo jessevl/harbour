@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harbour.local/shared/extract-vectors.schema.json",
+  "title": "Harbour mail extraction vectors",
+  "description": "Cases that backend/internal/extract (findings, the thread rollup) and backend/internal/mail (the tray and the children of a thread) must reproduce. Wall-clock times are local to context.tz; dates without a time are all-day, with an exclusive end. A case's expected findings are exactly the findings shown (confidence 0.6 or above), in order: by the position of their evidence sentence, then event, invite; a thread's rollup is ordered by start date. Every field of an expected finding is compared except evidence, which must be contained in the finding's evidence sentence.",
+  "type": "object",
+  "required": ["$schema", "description", "context", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "context": { "$ref": "#/$defs/context" },
+    "cases": { "type": "array", "minItems": 60, "items": { "$ref": "#/$defs/case" } }
+  },
+  "$defs": {
+    "personId": { "type": "string", "pattern": "^[a-z][a-z0-9]*$" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "wallTime": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$" },
+    "dateOrWall": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2})?$" },
+    "instant": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2}$" },
+    "hhmm": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+    "address": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+$" },
+    "placeRef": {
+      "type": "object",
+      "required": ["ref", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "ref": { "type": ["string", "null"], "pattern": "^urn:" },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "people": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/personId" } },
+    "context": {
+      "type": "object",
+      "required": ["tz", "me", "people", "places", "senders", "events"],
+      "additionalProperties": false,
+      "properties": {
+        "tz": { "type": "string", "minLength": 1 },
+        "me": { "$ref": "#/$defs/personId", "description": "The reader: the person whose account the mail is in. Requests to 'you' name them; their own messages are first person." },
+        "people": {
+          "type": "array",
+          "minItems": 1,
+          "description": "The household, in household order (the order of every 'for' list).",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "role", "group", "addresses"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/personId" },
+              "name": { "type": "string", "minLength": 1 },
+              "role": { "enum": ["adult", "kid", "contact"] },
+              "group": { "type": ["string", "null"], "description": "The school group number, for 'group 5' and 'groep 5'." },
+              "addresses": { "type": "array", "items": { "$ref": "#/$defs/address" } }
+            }
+          }
+        },
+        "places": {
+          "type": "array",
+          "description": "Places and homes from the Family book and the places of care.",
+          "items": {
+            "type": "object",
+            "required": ["ref", "name", "aliases", "kind", "children"],
+            "additionalProperties": false,
+            "properties": {
+              "ref": { "type": "string", "pattern": "^urn:" },
+              "name": { "type": "string", "minLength": 1 },
+              "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+              "kind": { "enum": ["school", "club", "daycare", "after-school", "home", "other"] },
+              "children": { "$ref": "#/$defs/people" }
+            }
+          }
+        },
+        "senders": {
+          "type": "array",
+          "description": "Cards with an e-mail address. A sender not listed has no card.",
+          "items": {
+            "type": "object",
+            "required": ["address", "name", "kind", "folder", "place", "home", "knowsVia"],
+            "additionalProperties": false,
+            "properties": {
+              "address": { "$ref": "#/$defs/address" },
+              "name": { "type": "string", "minLength": 1 },
+              "kind": { "enum": ["person", "org"] },
+              "folder": { "enum": ["household", "relatives", "school", "clubs", "services", "none"] },
+              "place": { "type": ["string", "null"], "pattern": "^urn:", "description": "The place an organisation's card stands for." },
+              "home": { "type": ["string", "null"], "pattern": "^urn:", "description": "The home the person is a member of." },
+              "knowsVia": { "$ref": "#/$defs/people" }
+            }
+          }
+        },
+        "events": {
+          "type": "array",
+          "description": "Events the reader already sees, for matching (state known, or a match with changes). A case's own events replace these.",
+          "items": { "$ref": "#/$defs/existingEvent" }
+        }
+      }
+    },
+    "existingEvent": {
+      "type": "object",
+      "required": ["id", "uid", "summary", "start", "end", "rrule", "for", "car"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "uid": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "start": { "$ref": "#/$defs/dateOrWall" },
+        "end": { "$ref": "#/$defs/dateOrWall" },
+        "rrule": { "type": ["string", "null"] },
+        "for": { "$ref": "#/$defs/people" },
+        "car": { "type": "boolean" }
+      }
+    },
+    "message": {
+      "type": "object",
+      "required": ["id", "from", "to", "date", "subject", "headers", "text", "attachments", "calendar"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^m[0-9]+$" },
+        "from": {
+          "type": "object",
+          "required": ["name", "address"],
+          "additionalProperties": false,
+          "properties": { "name": { "type": "string" }, "address": { "$ref": "#/$defs/address" } }
+        },
+        "to": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/address" } },
+        "date": { "$ref": "#/$defs/instant", "description": "When it was sent (a draft: now). The reference time for relative dates." },
+        "subject": { "type": "string" },
+        "headers": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Headers that matter for the tray: List-Id, List-Unsubscribe, Precedence, Auto-Submitted." },
+        "text": { "type": "string", "description": "The plain text part, as decoded. Quoted text and signatures are in it; extract removes them." },
+        "attachments": { "type": "array", "items": { "type": "string" } },
+        "calendar": { "type": ["string", "null"], "description": "A text/calendar part (iMIP), CRLF written as \\r\\n." }
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": ["name", "lang", "kind", "messages", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "lang": { "enum": ["en", "nl", "mixed"] },
+        "kind": {
+          "enum": ["message", "thread"],
+          "description": "message: one incoming message. thread: messages of one thread, oldest first; expect holds the rollup after the last."
+        },
+        "events": { "type": "array", "items": { "$ref": "#/$defs/existingEvent" } },
+        "messages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/message" } },
+        "expect": {
+          "type": "object",
+          "required": ["findings"],
+          "additionalProperties": false,
+          "properties": {
+            "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+            "tray": { "enum": ["needs-you", "family", "updates", null], "description": "The thread's tray after the last message (no rules, not muted)." },
+            "forPeople": { "$ref": "#/$defs/people" },
+            "quickReplies": { "type": "boolean", "description": "Whether the thread offers quick replies." }
+          }
+        },
+        "steps": {
+          "type": "array",
+          "description": "Thread cases: the rollup after the first `after` messages.",
+          "items": {
+            "type": "object",
+            "required": ["after", "findings"],
+            "additionalProperties": false,
+            "properties": {
+              "after": { "type": "integer", "minimum": 1 },
+              "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
+            }
+          }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "finding": {
+      "oneOf": [
+        { "$ref": "#/$defs/eventFinding" },
+        { "$ref": "#/$defs/inviteFinding" },
+        { "$ref": "#/$defs/icsFinding" }
+      ]
+    },
+    "common": {
+      "message": { "type": "string", "pattern": "^m[0-9]+$" },
+      "state": { "enum": ["offered", "known"] }
+    },
+    "eventFinding": {
+      "type": "object",
+      "required": ["kind", "message", "evidence", "state", "title", "start", "end", "allDay", "place", "for", "car", "arriveBy", "rrule", "role", "match"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "event" },
+        "message": { "$ref": "#/$defs/common/message" },
+        "evidence": { "type": "string", "minLength": 1 },
+        "state": { "$ref": "#/$defs/common/state" },
+        "title": { "type": "string", "minLength": 1 },
+        "start": { "$ref": "#/$defs/dateOrWall" },
+        "end": { "oneOf": [{ "$ref": "#/$defs/dateOrWall" }, { "type": "null" }] },
+        "allDay": { "type": "boolean" },
+        "place": { "oneOf": [{ "$ref": "#/$defs/placeRef" }, { "type": "null" }] },
+        "for": { "$ref": "#/$defs/people" },
+        "car": { "type": "boolean" },
+        "arriveBy": { "oneOf": [{ "$ref": "#/$defs/hhmm" }, { "type": "null" }] },
+        "rrule": { "type": ["string", "null"], "pattern": "^FREQ=WEEKLY;BYDAY=(MO|TU|WE|TH|FR|SA|SU)$" },
+        "role": { "enum": [null, "pickup", "dropoff"] },
+        "match": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["event", "recurrenceId", "changes"],
+              "additionalProperties": false,
+              "properties": {
+                "event": { "type": "string" },
+                "recurrenceId": { "oneOf": [{ "$ref": "#/$defs/wallTime" }, { "type": "null" }] },
+                "changes": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": { "car": { "type": "boolean" } }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "inviteFinding": {
+      "type": "object",
+      "required": ["kind", "message", "evidence", "state", "method", "uid", "title", "start", "end", "organizer"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "invite" },
+        "message": { "$ref": "#/$defs/common/message" },
+        "evidence": { "type": "null", "description": "An invitation has no sentence; the calendar part is its evidence." },
+        "state": { "$ref": "#/$defs/common/state" },
+        "method": { "enum": ["REQUEST", "CANCEL"] },
+        "uid": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "start": { "$ref": "#/$defs/dateOrWall" },
+        "end": { "oneOf": [{ "$ref": "#/$defs/dateOrWall" }, { "type": "null" }] },
+        "organizer": { "$ref": "#/$defs/address" }
+      }
+    },
+    "icsFinding": {
+      "type": "object",
+      "required": ["kind", "message", "evidence", "state", "name", "events"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "ics" },
+        "message": { "$ref": "#/$defs/common/message" },
+        "evidence": { "type": "null", "description": "A calendar file has no sentence; the file is its evidence." },
+        "state": { "$ref": "#/$defs/common/state", "description": "known when every event is already stored under its UID with the same times." },
+        "name": { "type": "string", "description": "X-WR-CALNAME, or an empty string. Also the thread key: a file sent again under the same name replaces the earlier finding." },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "description": "The events not yet over (a repeating event never is), by start. Cancelled events, overrides (RECURRENCE-ID) and a second event with the same UID are left out.",
+          "items": {
+            "type": "object",
+            "required": ["uid", "title", "start", "end", "allDay", "location", "rrule", "known"],
+            "additionalProperties": false,
+            "properties": {
+              "uid": { "type": "string", "minLength": 1 },
+              "title": { "type": "string" },
+              "start": { "$ref": "#/$defs/dateOrWall" },
+              "end": { "oneOf": [{ "$ref": "#/$defs/dateOrWall" }, { "type": "null" }] },
+              "allDay": { "type": "boolean" },
+              "location": { "type": ["string", "null"] },
+              "rrule": { "type": ["string", "null"], "description": "The RRULE as written in the file." },
+              "known": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "DTStart": "",
+  "DTEnd": "",
+  "RangeStart": "",
+  "RangeEnd": "",
+  "AllDay": false,
+  "Recurs": false,
+  "TZID": "",
+  "Summary": "",
+  "Location": "",
+  "Notes": "Opa Willem opa.willem@example.org +31 6 98765432 070-123 45 67 Dorpsstraat 1, 2 Naaldwijk 2671 EA",
+  "Place": "",
+  "Transp": "",
+  "Status": "",
+  "Class": "",
+  "For": null,
+  "FN": "Willem de Vries",
+  "SortName": "de vries willem",
+  "Kind": "individual",
+  "BDay": "1952-10-04",
+  "BDayMD": "10-04",
+  "UserRef": "",
+  "Version": "4.0",
+  "Members": null,
+  "Keys": [
+    {
+      "Kind": "email",
+      "Value": "opa.willem@example.org"
+    },
+    {
+      "Kind": "phone",
+      "Value": "+31698765432"
+    },
+    {
+      "Kind": "phone",
+      "Value": "+31701234567"
+    }
+  ]
+}

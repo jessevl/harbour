@@ -1,0 +1,10 @@
+From: Test Sender <sender@example.org>
+To: family@example.net
+Subject: Fixture 26
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<p>MARKER-26</p>
+<a ping="https://track.example/p" target="_self" href="https://ok.example/">tracked and self</a>
+<a target="_top" href="https://ok2.example/">top</a>
+<map name="m"><area shape="rect" coords="0,0,9,9" href="javascript:alert(1)" alt="area"><area href="https://evil.example/" shape="rect" coords="0,0,1,1"></map>

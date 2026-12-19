@@ -1,0 +1,344 @@
+{
+  "$schema": "./harbour-properties.schema.json",
+  "description": "The X-HARBOUR-* properties that Harbour adds to standard iCalendar and vCard objects. They are a contract with every DAV client: clients that do not know them keep them, and when a client drops them on a DAV write Harbour carries the previous values over (docs/api/dav.md, Writes). Person references are household user ids; card and home references are the card's UID as a urn:uuid URI.",
+  "properties": [
+    {
+      "name": "X-HARBOUR-FOR",
+      "key": "for",
+      "components": [
+        "VEVENT"
+      ],
+      "valueType": "TEXT",
+      "list": true,
+      "repeats": false,
+      "ref": "person",
+      "level": "titles",
+      "meaning": "Who the event is for. The event shows in each named person's lane and, for two or more people, as a dot per person on its block. Empty or absent means the owner of the calendar.",
+      "example": "X-HARBOUR-FOR:k2v8n3x9q4w7e1r,p0o9i8u7y6t5r4e"
+    },
+    {
+      "name": "X-HARBOUR-TERM-ONLY",
+      "key": "termOnly",
+      "components": [
+        "VEVENT"
+      ],
+      "valueType": "BOOLEAN",
+      "list": false,
+      "repeats": false,
+      "ref": "none",
+      "params": [
+        {
+          "name": "X-PLACE",
+          "key": "place",
+          "valueType": "TEXT",
+          "ref": "place",
+          "required": false,
+          "meaning": "The place whose closed days count. Without it, the household's term calendar is used."
+        }
+      ],
+      "level": "everything",
+      "meaning": "The recurrence skips school holidays and closed days. Harbour also writes those days as EXDATE;X-HARBOUR-AUTO=TERM so phones skip them too.",
+      "example": "X-HARBOUR-TERM-ONLY:TRUE"
+    },
+    {
+      "name": "X-HARBOUR-CAR",
+      "key": "car",
+      "components": [
+        "VEVENT"
+      ],
+      "valueType": "BOOLEAN",
+      "list": false,
+      "repeats": false,
+      "ref": "none",
+      "level": "titles",
+      "meaning": "The event needs the household's car: nobody else can take it then. The calendar shows a small car icon on the event. Absent means it does not.",
+      "example": "X-HARBOUR-CAR:TRUE"
+    },
+    {
+      "name": "X-HARBOUR-TRAVEL",
+      "key": "travel",
+      "components": [
+        "VEVENT"
+      ],
+      "valueType": "INTEGER",
+      "list": false,
+      "repeats": false,
+      "ref": "none",
+      "level": "titles",
+      "meaning": "Travel time before the event, in minutes. The calendar draws it as a hatched lead-in before the event, counts it as busy in free and busy and Find a time, and says when to leave. Harbour reads Apple's X-APPLE-TRAVEL-DURATION (an ISO duration such as PT30M) when this is absent, and keeps that line in step when it writes this one. Absent means no travel.",
+      "example": "X-HARBOUR-TRAVEL:30"
+    },
+    {
+      "name": "X-HARBOUR-PLACE",
+      "key": "place",
+      "components": [
+        "VEVENT"
+      ],
+      "valueType": "URI",
+      "list": false,
+      "repeats": false,
+      "ref": "place",
+      "level": "everything",
+      "meaning": "The contact, home or place the event happens at (\"from Contacts\"). LOCATION keeps the text phones show; this property keeps the link for With us.",
+      "example": "X-HARBOUR-PLACE:urn:uuid:0b9f3c2e-1d4a-4e6b-9c8d-7a6b5c4d3e2f"
+    },
+    {
+      "name": "X-HARBOUR-SOURCE",
+      "key": "source",
+      "components": [
+        "VEVENT"
+      ],
+      "valueType": "TEXT",
+      "list": false,
+      "repeats": false,
+      "ref": "message",
+      "level": "everything",
+      "meaning": "The mail this was made from (\"From a mail from De Berkhof\"): its Message-ID.",
+      "example": "X-HARBOUR-SOURCE:<20261102.083015.4471@rozenhoek.example>"
+    },
+    {
+      "name": "X-HARBOUR-USER",
+      "key": "user",
+      "components": [
+        "VCARD"
+      ],
+      "valueType": "TEXT",
+      "list": false,
+      "repeats": false,
+      "ref": "person",
+      "level": "everything",
+      "meaning": "Links a card to a household person (Our household). Their avatar and hue come from the user; their birthday comes from this card.",
+      "example": "X-HARBOUR-USER:k2v8n3x9q4w7e1r"
+    },
+    {
+      "name": "X-HARBOUR-ROLE",
+      "key": "role",
+      "components": [
+        "VCARD"
+      ],
+      "valueType": "TEXT",
+      "list": false,
+      "repeats": true,
+      "ref": "none",
+      "enum": [
+        "PARENT",
+        "CHILD",
+        "SITTER",
+        "TEACHER",
+        "OTHER"
+      ],
+      "params": [
+        {
+          "name": "X-MEMBER",
+          "key": "member",
+          "valueType": "URI",
+          "ref": "card",
+          "required": true,
+          "meaning": "The member card the role is for, as listed in MEMBER (or X-ADDRESSBOOKSERVER-MEMBER)."
+        }
+      ],
+      "level": "everything",
+      "meaning": "On a home (a group card): the role of one member in that home. One line per member; a member without a line is OTHER.",
+      "example": "X-HARBOUR-ROLE;X-MEMBER=\"urn:uuid:9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d\":PARENT"
+    },
+    {
+      "name": "X-HARBOUR-KNOWS-VIA",
+      "key": "knowsVia",
+      "components": [
+        "VCARD"
+      ],
+      "valueType": "TEXT",
+      "list": false,
+      "repeats": true,
+      "ref": "none",
+      "params": [
+        {
+          "name": "X-PERSON",
+          "key": "person",
+          "valueType": "TEXT",
+          "ref": "person",
+          "required": true,
+          "meaning": "Which of the household's people they know us through, usually a child."
+        }
+      ],
+      "level": "everything",
+      "meaning": "Knows us via: the value says how, in the household's words (\"same class as Linde\"). One line per person.",
+      "example": "X-HARBOUR-KNOWS-VIA;X-PERSON=n1m2b3v4c5x6z7a:same class as Linde"
+    },
+    {
+      "name": "X-HARBOUR-GRAPH",
+      "key": "graph",
+      "components": [
+        "VEVENT",
+        "VCARD"
+      ],
+      "valueType": "TEXT",
+      "list": false,
+      "repeats": true,
+      "ref": "none",
+      "params": [
+        {
+          "name": "X-FIELD",
+          "key": "field",
+          "valueType": "TEXT",
+          "ref": "none",
+          "required": true,
+          "meaning": "The Microsoft Graph property name, such as onlineMeeting or importance."
+        }
+      ],
+      "level": "everything",
+      "meaning": "A Microsoft Graph field that has no iCalendar or vCard equivalent, kept on the copy of a connected Outlook event or contact so a write back to Graph does not lose it (docs/api/connectors.md, Mapping). The value is the field's JSON. One line per field. Harbour reads it only to write it back.",
+      "example": "X-HARBOUR-GRAPH;X-FIELD=onlineMeeting:{\"joinUrl\":\"https://teams.example/l/meetup\"}"
+    },
+    {
+      "name": "X-HARBOUR-GOOGLE",
+      "key": "google",
+      "components": [
+        "VEVENT",
+        "VCARD"
+      ],
+      "valueType": "TEXT",
+      "list": false,
+      "repeats": true,
+      "ref": "none",
+      "params": [
+        {
+          "name": "X-FIELD",
+          "key": "field",
+          "valueType": "TEXT",
+          "ref": "none",
+          "required": true,
+          "meaning": "The Google Calendar or People API field name, such as conferenceData or colorId."
+        }
+      ],
+      "level": "everything",
+      "meaning": "A Google Calendar or People API field that has no iCalendar or vCard equivalent, kept on the copy of a connected Google event or contact so a write back does not lose it (docs/api/connectors.md, Mapping). The value is the field's JSON. One line per field.",
+      "example": "X-HARBOUR-GOOGLE;X-FIELD=colorId:\"5\""
+    },
+    {
+      "name": "X-HARBOUR-CARE-KIND",
+      "key": "careKind",
+      "components": [
+        "VEVENT"
+      ],
+      "valueType": "TEXT",
+      "list": false,
+      "repeats": false,
+      "ref": "none",
+      "enum": [
+        "SCHOOL",
+        "PRE",
+        "DAY",
+        "BSO",
+        "HELPER-OURS",
+        "HELPER-THEIRS",
+        "HOME"
+      ],
+      "level": "titles",
+      "meaning": "On an event of the computed Care calendar: the kind of care of a block (shared/care-kinds.json), so a client that knows Harbour can draw it in the kind's hue. Never stored: the Care calendar is built from care data on request.",
+      "example": "X-HARBOUR-CARE-KIND:DAY"
+    },
+    {
+      "name": "X-HARBOUR-HANDOFF",
+      "key": "handoff",
+      "components": [
+        "VEVENT"
+      ],
+      "valueType": "TEXT",
+      "list": false,
+      "repeats": false,
+      "ref": "none",
+      "enum": [
+        "DROP",
+        "PICK"
+      ],
+      "level": "titles",
+      "meaning": "The event is a drop-off or a pick-up of children. X-HARBOUR-FOR names who does it; empty or absent means nobody yet, and the event is open (\"Who?\"). The care plan writes these on the Family calendar (with X-HARBOUR-CARE-PLAN); from then on they are ordinary events.",
+      "example": "X-HARBOUR-HANDOFF:PICK"
+    },
+    {
+      "name": "X-HARBOUR-CARE-PLAN",
+      "key": "carePlan",
+      "components": [
+        "VEVENT"
+      ],
+      "valueType": "TEXT",
+      "list": true,
+      "repeats": false,
+      "ref": "none",
+      "params": [
+        {
+          "name": "X-WRITTEN",
+          "key": "written",
+          "valueType": "TEXT",
+          "ref": "none",
+          "required": false,
+          "meaning": "A fingerprint of the days, time, person and words the plan last wrote on the series. While the plan still says the same, care leaves the event as people changed it; when the plan changes, care rewrites those fields."
+        },
+        {
+          "name": "X-SPLIT",
+          "key": "split",
+          "valueType": "TEXT",
+          "ref": "none",
+          "required": false,
+          "meaning": "On a single event care split off a sibling series for one day (one child's pick-up given to someone else that day): that date. Its legs are off that day's occurrence of the series; care keeps the event while the date and its legs exist."
+        },
+        {
+          "name": "X-PART",
+          "key": "part",
+          "valueType": "BOOLEAN",
+          "ref": "none",
+          "required": false,
+          "meaning": "On an occurrence (an override): the legs of that day alone, when some of the series' children are not in it that day (sick, a closure for one group, split off). Care rewrites the line, the children and the title on every run."
+        }
+      ],
+      "level": "titles",
+      "meaning": "On a drop-off or pick-up the care plan wrote on the Family calendar: the legs of the plan it does, one per rule, stored handoff or one-off change (`r:<rule>:pick`, `x:<handoff>`, `o:<override>:drop`). Care rewrites the series when the plan changes (keeping one-off changes whose date still exists), takes out the days the care does not happen (EXDATE;X-HARBOUR-AUTO=CARE), and reads each occurrence's person and time back as that day's handoff. The origin line reads \"From Nina's care plan\". Absent on events people make.",
+      "example": "X-HARBOUR-CARE-PLAN;X-WRITTEN=3f9a1c2e:r:k2v8n3x9q4w7e1r:pick,r:p0o9i8u7y6t5r4e:pick"
+    },
+    {
+      "name": "X-HARBOUR-CHILDREN",
+      "key": "children",
+      "components": [
+        "VEVENT"
+      ],
+      "valueType": "TEXT",
+      "list": true,
+      "repeats": false,
+      "ref": "person",
+      "level": "titles",
+      "meaning": "The children a drop-off or pick-up is for, as user ids: \"Pick up Nina\" names Nina here and the person who does it in X-HARBOUR-FOR.",
+      "example": "X-HARBOUR-CHILDREN:k2v8n3x9q4w7e1r"
+    },
+    {
+      "name": "X-HARBOUR-AWAY",
+      "key": "away",
+      "components": [
+        "VEVENT"
+      ],
+      "valueType": "TEXT",
+      "list": false,
+      "repeats": false,
+      "ref": "person",
+      "level": "titles",
+      "meaning": "On an occurrence of a drop-off or pick-up the care plan wrote: the person who did it until they marked the day as an away day (a helper or an adult). Care took them off (no X-HARBOUR-FOR, so the day reads \"Who?\") and puts them back when the away days are removed; someone who takes the day meanwhile ends it. Absent on events people make.",
+      "example": "X-HARBOUR-AWAY:a1b2c3d4e5f6g7h"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "X-HARBOUR-AUTO",
+      "key": "auto",
+      "on": [
+        "VEVENT.EXDATE"
+      ],
+      "valueType": "TEXT",
+      "enum": [
+        "TERM",
+        "CARE"
+      ],
+      "meaning": "Harbour wrote this EXDATE line and rewrites it. TERM: the dates are closed days of a term-only event, rewritten when the term calendar changes. CARE: the dates on which a drop-off or pick-up of the care plan does not happen (closed days, the other week of A and B weeks, a day whose care was changed), rewritten when care changes. Other EXDATE lines are never touched.",
+      "example": "EXDATE;TZID=Europe/Amsterdam;X-HARBOUR-AUTO=TERM:20261021T164500"
+    }
+  ]
+}

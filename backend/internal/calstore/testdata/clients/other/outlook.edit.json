@@ -1,0 +1,25 @@
+{
+  "scope": "series",
+  "changes": {
+    "start": {
+      "from": {
+        "dateTime": "2026-11-03T09:00:00",
+        "tzid": "W. Europe Standard Time"
+      },
+      "to": {
+        "dateTime": "2026-11-03T09:30:00",
+        "tzid": "W. Europe Standard Time"
+      }
+    },
+    "end": {
+      "from": {
+        "dateTime": "2026-11-03T09:30:00",
+        "tzid": "W. Europe Standard Time"
+      },
+      "to": {
+        "dateTime": "2026-11-03T10:00:00",
+        "tzid": "W. Europe Standard Time"
+      }
+    }
+  }
+}

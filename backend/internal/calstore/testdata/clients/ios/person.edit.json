@@ -1,0 +1,44 @@
+{
+  "changes": {
+    "phones": {
+      "from": [
+        {
+          "value": "+31 6 12345678",
+          "types": [
+            "cell",
+            "voice"
+          ],
+          "pref": true
+        },
+        {
+          "value": "010 123 4567",
+          "types": []
+        }
+      ],
+      "to": [
+        {
+          "value": "+31 6 12345678",
+          "types": [
+            "cell",
+            "voice"
+          ],
+          "pref": true
+        },
+        {
+          "value": "010 123 4567",
+          "types": []
+        },
+        {
+          "value": "+31 6 55501234",
+          "types": [
+            "cell"
+          ]
+        }
+      ]
+    },
+    "nickname": {
+      "from": "",
+      "to": "Fat"
+    }
+  }
+}
