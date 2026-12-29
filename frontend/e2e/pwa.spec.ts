@@ -14,6 +14,8 @@ test('the manifest names Harbour and its icons', async ({ request }) => {
   const manifest: { id: string; name: string; display: string; icons: Array<{ src: string; purpose?: string }> } = await response.json();
   expect(manifest).toMatchObject({ id: '/', name: 'Harbour', display: 'standalone' });
   expect(manifest.icons.map((icon) => icon.purpose)).toEqual(expect.arrayContaining(['any', 'maskable']));
+  // Windows shows the `any` icons as they are, so they carry no backdrop.
+  for (const icon of manifest.icons.filter(({ purpose }) => purpose === 'any')) expect(icon.src).toContain('no-backdrop');
   for (const icon of manifest.icons) expect((await request.get(icon.src)).ok(), icon.src).toBe(true);
 });
 
