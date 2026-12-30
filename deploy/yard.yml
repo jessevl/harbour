@@ -4,7 +4,7 @@
 # The image tag is the release this file shipped with; release tooling keeps it equal to VERSION.
 services:
   harbour:
-    image: ghcr.io/jessevl/harbour:0.5.4
+    image: ghcr.io/jessevl/harbour:0.5.5
     restart: unless-stopped
     ports:
       - "127.0.0.1:8070:8070"
