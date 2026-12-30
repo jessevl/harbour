@@ -1,5 +1,5 @@
 // @file classify_vectors_test.go
-// @description Runs every message and thread case of shared/extract-vectors.json through the built-in rules (Chip, IsAutomated, IsFamily), with the vectors' senders as Family-book cards: a case whose `tray` is "updates" is under Updates and only those, and the rest (a `tray` of "family" too) are in the Inbox (`forPeople` is not read here). Also the chip's order of precedence, the rule match, IsAutomated and AsksReader.
+// @description Runs every message and thread case of shared/extract-vectors.json through the built-in rules (Chip, IsAutomated, WantsReader, IsFamily), with the vectors' senders as Family-book cards: a case whose `tray` is "updates" is under Updates and only those, and the rest (a `tray` of "family" too) are in the Inbox (`forPeople` is not read here). Also the chip's order of precedence, the rule match, IsAutomated, WantsReader and AsksReader.
 package mail
 
 import (
@@ -121,6 +121,7 @@ func TestVectorsUnderTheBuiltinRules(t *testing.T) {
 			m := Msg{
 				FromAddr: last.From.Address, FromName: last.From.Name, Subject: last.Subject, ListID: last.Headers["List-Id"],
 				Automated: IsAutomated(last.Headers, imip, last.From.Address),
+				Wants:     WantsReader(last.From.Address, last.Subject, imip),
 				Family:    IsFamily(false, cards.Sender(context.Background(), last.From.Address)),
 			}
 			got, rule := Chip(m, "", false, false, builtins())
@@ -162,6 +163,8 @@ func TestChipInOrder(t *testing.T) {
 		{"a person's rule first; an older Family rule keeps mail in the Inbox", Msg{FromAddr: "x@club.test", Automated: true}, "", false, false, append(club, builtins()...), "", "r1"},
 		{"automated is updates", robot, "", false, false, builtins(), ChipUpdates, BuiltinUpdates},
 		{"automated family mail is updates", Msg{FromAddr: "news@school.test", Automated: true, Family: true}, "", false, false, builtins(), ChipUpdates, BuiltinUpdates},
+		{"automated mail that asks something is in the Inbox", Msg{FromAddr: "noreply@shop.test", Automated: true, Wants: true}, "", false, false, builtins(), "", ""},
+		{"a person's own automated rule takes it", Msg{FromAddr: "noreply@shop.test", Automated: true, Wants: true}, "", false, false, []Rule{{ID: "mine", Enabled: true, Match: RuleMatch{Automated: true}, Action: RuleAction{Chip: ChipUpdates}}}, ChipUpdates, "mine"},
 		{"a family sender is in the Inbox", school, "", false, false, builtins(), "", ""},
 		{"a stranger is in the Inbox", Msg{FromAddr: "someone@x.test"}, "", false, false, builtins(), "", ""},
 		{"a rule turned off is skipped", robot, "", false, false, []Rule{{Enabled: false, Match: RuleMatch{Automated: true}, Action: RuleAction{Chip: ChipUpdates}}}, "", ""},
@@ -192,6 +195,42 @@ func TestChipInOrder(t *testing.T) {
 	}
 	if !IsFamily(true, nil) || !IsFamily(false, &SenderCard{}) || IsFamily(false, nil) {
 		t.Error("IsFamily")
+	}
+}
+
+func TestWantsReader(t *testing.T) {
+	cases := []struct {
+		from, subject, imip string
+		want                bool
+	}{
+		{"noreply@shop.test", "Payment request from the football club", "", true},
+		{"noreply@bank.test", "Betaalverzoek van Noor", "", true},
+		{"noreply@energy.test", "Uw factuur staat klaar", "", true},
+		{"noreply@energy.test", "Your bill is ready", "", true},
+		{"billing@host.test", "November", "", true},
+		{"noreply@library.test", "Two books are due next week", "", true},
+		{"noreply@school.test", "Herinnering: vul het formulier in", "", true},
+		{"noreply@account.test", "Your password was changed", "", true},
+		{"noreply@account.test", "Your verification code", "", true},
+		{"noreply@clinic.test", "Bevestiging van uw afspraak", "", true},
+		{"noreply@sign.test", "Please sign the rental agreement", "", true},
+		{"noreply@calendar.test", "Coffee", "REQUEST", true},
+		{"noreply@calendar.test", "Coffee", "CANCEL", true},
+		{"wil@people.test", "Accepted: Appointment", "REPLY", false},
+		{"noreply@people.test", "Automatic reply: payment reminder", "", false},
+		{"noreply@people.test", "Automatisch antwoord: factuur", "", false},
+		{"noreply@parcels.test", "Your parcel has shipped", "", false},
+		{"noreply@pool.test", "New opening hours from December", "", false},
+		{"noreply@forum.test", "3 new replies in your topic", "", false},
+		{"noreply@shop.test", "Reminder: 20% off everything", "", false},
+		{"noreply@shop.test", "Laatste kans: de korting verloopt", "", false},
+		{"newsletter@bank.test", "How payments work", "", false},
+		{"nieuwsbrief@school.test", "Afspraken voor de herfst", "", false},
+	}
+	for _, c := range cases {
+		if got := WantsReader(c.from, c.subject, c.imip); got != c.want {
+			t.Errorf("WantsReader(%q, %q, %q) = %v", c.from, c.subject, c.imip, got)
+		}
 	}
 }
 

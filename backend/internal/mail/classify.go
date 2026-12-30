@@ -74,6 +74,8 @@ type Msg struct {
 	FromAddr, FromName, Subject, ListID string
 	// Automated is the built-in Updates rule's test (IsAutomated).
 	Automated bool
+	// Wants is automated mail that still asks something of the reader (WantsReader): the built-in Updates rule leaves it.
+	Wants bool
 	// Family is the built-in Family rule's test (IsFamily), read by a stored one with another action.
 	Family bool
 }
@@ -109,8 +111,8 @@ type Rule struct {
 	Enabled                     bool
 }
 
-// IsAutomated says whether mail is automated or bulk (the built-in Updates rule): List-Id, List-Unsubscribe,
-// Precedence bulk, list or junk, Auto-Submitted other than "no", an iMIP REPLY, or a robot's local part. `info@` is
+// IsAutomated says whether mail is automated or bulk (what the built-in Updates rule takes, but for WantsReader):
+// List-Id, List-Unsubscribe, Precedence bulk, list or junk, Auto-Submitted other than "no", an iMIP REPLY, or a robot's local part. `info@` is
 // not a robot.
 func IsAutomated(headers map[string]string, imip, fromAddr string) bool {
 	m := extract.Message{From: extract.Address{Address: fromAddr}, Headers: headers}
@@ -170,10 +172,11 @@ func (mt RuleMatch) empty() bool {
 	return len(mt.From) == 0 && mt.ListID == "" && mt.Subject == "" && !mt.Automated && !mt.Family
 }
 
-// matches reports whether every given part of the rule holds for the message.
+// matches reports whether every given part of the rule holds for the message. The built-in Updates rule also leaves
+// mail that asks something of the reader (WantsReader) alone; a rule a person made with `automated` takes it like any other.
 func (r Rule) matches(m Msg) bool {
 	mt := r.Match
-	if mt.empty() || (mt.Automated && !m.Automated) || (mt.Family && !m.Family) {
+	if mt.empty() || (mt.Automated && !m.Automated) || (mt.Family && !m.Family) || (r.Builtin == BuiltinUpdates && m.Wants) {
 		return false
 	}
 	if len(mt.From) > 0 {

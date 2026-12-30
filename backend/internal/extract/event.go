@@ -104,7 +104,7 @@ func (a *analysis) dayEvents(i int, s *sent, ew *evWord) {
 			e.RRule = ptr("FREQ=WEEKLY;BYDAY=" + byday[wd])
 		}
 		l := a.add(i, Finding{Kind: KindEvent, Evidence: s.text, State: StateOffered, Event: e})
-		l.hasWord = hasWord
+		l.f.named = hasWord
 		a.events = append(a.events, l)
 		made = append(made, l)
 		a.gave[i] = true

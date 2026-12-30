@@ -11,6 +11,7 @@ import { isKeptFailure } from '@/sync/engine/utils';
 import { mailOpsMayWait, pendingMailOps, queueThreadAction, type MailQueueAction } from '@/sync/mail/mailQueue';
 import { useMailAccountsStore } from './mailAccountsStore';
 import { markLeaving } from '@/lib/leaving';
+import { going } from './mailGoing';
 import { threadsLeave } from './mailLeave';
 import { mailOffline, needsConnection } from './mailOffline';
 import { useMailSelectionStore } from './mailSelectionStore';
@@ -67,6 +68,9 @@ export async function applyBulk(ids: readonly string[], change: BulkChange, opti
   const store = useMailStore;
   const before = store.getState().rows;
   const leaving = LEAVES.has(change.action) && !(change.action === 'snooze' && change.until === null);
+  const view = store.getState().view;
+  // A list read while the threads are on their way still holds them (mailGoing).
+  const marks = new Map(leaving && view ? ids.map((id) => [id, going.begin(id, view)]) : []);
   if (leaving) {
     markLeaving(ids);
     threadsLeave(ids, before);
@@ -82,6 +86,10 @@ export async function applyBulk(ids: readonly string[], change: BulkChange, opti
     homed = answer.home;
   } catch {
     // Nothing is known to have happened: every thread is put back below.
+  }
+  for (const [id, mark] of marks) {
+    if (failed.includes(id)) going.cancel(id, mark);
+    else going.end(id, mark);
   }
   if (leaving && failed.length > 0) {
     // The failed rows return to their places among the ones still listed; rows that arrived meanwhile stay after them.

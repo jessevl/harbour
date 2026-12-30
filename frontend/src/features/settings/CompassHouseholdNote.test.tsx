@@ -22,7 +22,7 @@ describe('householdWords', () => {
     expect(householdWords(status({ ready: false, switches: { ...off, gist: true, replies: true } }))).toBe(
       'Compass, the household’s own AI, reads mail here on your server for a gist of long threads and quick replies. Nothing goes to a cloud service. The admins choose this for the whole household.',
     );
-    expect(householdWords(status())).toContain('for a gist of long threads, a line per mail under Updates, quick replies and recipes to add to meals.');
+    expect(householdWords(status())).toContain('for a gist of long threads, a line on what is in a mail, quick replies and recipes to add to meals.');
   });
   it('says nothing without Compass or with every feature off', () => {
     expect(householdWords(status({ configured: false }))).toBeNull();

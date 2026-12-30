@@ -186,7 +186,8 @@ func (s *Service) existingEvents(ctx context.Context, account *core.Record, firs
 	var out []extract.ExistingEvent
 	for _, o := range res.Objects {
 		m := o.Master
-		if m.Summary == "" || m.Start == nil {
+		// A cancelled event does not show in the calendar, so a finding is not "in the calendar" because of it.
+		if m.Summary == "" || m.Start == nil || m.Status == "cancelled" {
 			continue
 		}
 		e := extract.ExistingEvent{ID: o.ID, UID: o.UID, Summary: m.Summary, Start: wall(m.Start, loc), For: m.For, Car: m.Car}

@@ -448,7 +448,8 @@ func (w *worker) moveByRules(ctx context.Context, src mailsrc.Source, acct, fr *
 			continue
 		}
 		m := Msg{FromAddr: env.From.Email, FromName: env.From.Name, Subject: env.Subject, ListID: env.Headers["List-Id"],
-			Automated: IsAutomated(env.Headers, env.Calendar, env.From.Email), Family: IsFamily(false, w.s.cards.Sender(ctx, env.From.Email))}
+			Automated: IsAutomated(env.Headers, env.Calendar, env.From.Email), Wants: WantsReader(env.From.Email, env.Subject, env.Calendar),
+			Family: IsFamily(false, w.s.cards.Sender(ctx, env.From.Email))}
 		target, ok := moveTarget(m, cenv.rules)
 		if !ok {
 			continue

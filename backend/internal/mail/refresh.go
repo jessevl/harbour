@@ -151,6 +151,7 @@ func (s *Service) refreshThread(ctx context.Context, tx core.App, threadID strin
 	if deciding >= 0 {
 		r := rows[deciding]
 		m = Msg{FromAddr: r.FromAddr, FromName: r.FromName, Subject: r.Subject, ListID: r.ListID, Automated: r.Automated,
+			Wants:  WantsReader(r.FromAddr, r.Subject, r.IMIP),
 			Family: IsFamily(env.ownAddress(r.FromAddr), s.cards.Sender(ctx, r.FromAddr))}
 	}
 	chip, _ := Chip(m, thr.GetString("chip"), thr.GetBool("manualChip"), thr.GetBool("muted"), rules)

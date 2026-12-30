@@ -426,6 +426,39 @@ func TestInvitationAcceptedIsStoredAnsweredAndCancelRemovesIt(t *testing.T) {
 	}
 }
 
+func TestAnInvitationSentAgainIsOneLine(t *testing.T) {
+	c := newComposeE2E(t)
+	c.boxes[0].Deliver("INBOX", imipMail("ilse@example.org", "REQUEST", "inv-2@example.org", requestBody), mailsrc.Flags{})
+	thread := c.threadOf("Invitation: Coffee with Ilse")
+	inv := kindOf(c.findings(thread, 1), "invite")
+	c.must("POST", "/api/mail/findings/"+inv["id"].(string)+"/accept", `{"response":"accepted"}`)
+
+	// The organizer sends it again, in the same thread. Unchanged: the accepted line stays, alone.
+	again := func(id, body string) {
+		raw := string(imipMail("ilse@example.org", "REQUEST", "inv-2@example.org", body))
+		raw = strings.Replace(raw, "Message-ID: <REQUEST-inv-2@example.org@example.org>", "Message-ID: <"+id+"@example.org>\r\nIn-Reply-To: <REQUEST-inv-2@example.org@example.org>", 1)
+		c.boxes[0].Deliver("INBOX", []byte(strings.Replace(raw, "08:00:00 +0100", "09:00:00 +0100", 1)), mailsrc.Flags{})
+	}
+	stored := func(n int) {
+		c.until("the findings of the mails", func() bool {
+			rows, err := c.srv.App.FindRecordsByFilter("mail_findings", "thread = {:t}", "", 0, 0, map[string]any{"t": thread})
+			return err == nil && len(rows) == n
+		})
+	}
+	again("again-1", requestBody)
+	stored(2)
+	if fs := c.findings(thread, 1); len(fs) != 1 || fs[0]["state"] != "accepted" {
+		t.Errorf("the same invitation twice = %v", fs)
+	}
+	// Moved to another day: one line, which offers the new day.
+	again("again-2", strings.ReplaceAll(requestBody, "20261120", "20261127"))
+	stored(3)
+	fs := c.findings(thread, 1)
+	if len(fs) != 1 || fs[0]["state"] != "offered" || !strings.HasPrefix(fs[0]["invite"].(jm)["start"].(string), "2026-11-27") {
+		t.Errorf("a moved invitation = %v", fs)
+	}
+}
+
 // --- small helpers ---
 
 func jsonUnmarshal(b []byte, v any) error { return json.Unmarshal(b, v) }

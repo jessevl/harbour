@@ -64,7 +64,7 @@ type ThreadView struct {
 	SnoozedUntil   string       `json:"snoozedUntil"`     // ISO time the thread wakes; "" when it is not waiting
 	Woke           bool         `json:"woke"`             // woke in the last 24 hours ("Back from snooze")
 	NoReply        bool         `json:"noReply"`          // a reminder found no reply in the last 7 days ("No reply yet")
-	AILine         *AIText      `json:"aiLine,omitempty"` // an Updates mail's "what's in it", by Compass
+	AILine         *AIText      `json:"aiLine,omitempty"` // what is in the newest mail, by Compass
 }
 
 // MessageView is one message of a thread in the API.

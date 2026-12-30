@@ -39,7 +39,9 @@ func (s *Service) GetThread(p *household.Person, id string) (ThreadDetail, error
 	if err != nil {
 		return ThreadDetail{}, err
 	}
-	d := ThreadDetail{Thread: tv, Messages: msgs, Findings: []any{}, Events: s.eventsOf(p, msgs)}
+	line := []ThreadView{tv}
+	s.addLines(line)
+	d := ThreadDetail{Thread: line[0], Messages: msgs, Findings: []any{}, Events: s.eventsOf(p, msgs)}
 	if s.threadDetail != nil {
 		s.threadDetail(p, t, &d)
 	}

@@ -184,6 +184,7 @@ type Finding struct {
 	Confidence   float64
 	Key          string
 	SupersededBy string
+	named        bool // the event's title came from an event word (same.go)
 
 	Event  *EventData
 	Invite *InviteData

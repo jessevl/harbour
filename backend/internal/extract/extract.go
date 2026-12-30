@@ -21,6 +21,7 @@
 //  7. Per sentence, in order: closed days (closure.go), deadlines and arrive-by (arrive.go), then events (event.go). A
 //     sentence's dates and times are used once; a deadline date ("before Friday 6 November") makes no event, and neither
 //     does a closure ("school closes at 12:00"): it is no finding, its sentence only claims its dates and times.
+//     An event without an event word that falls on another event of the message repeats it and is dropped (same.go).
 //  8. Matching against the events the reader sees (match.go): same day, same first word through the synonyms, within
 //     30 minutes; a drive cue by the reader marks the instance as needing the car.
 //  9. Confidence: event 0.6 plus 0.1 each for a time, an event word, a place and a "for"; invite 1.0. Only 0.6 and above is returned.
@@ -29,7 +30,8 @@
 //     automated mail is read for it too: a file is sent on purpose.
 //  10. Not read: automated mail (lang.go Automated), mail with an iMIP REQUEST or CANCEL (the invitation is its finding),
 //     and quoted text.
-//  11. The thread: a later finding with the same key supersedes the earlier; a release (someone outside the household says
+//  11. The thread: a later finding with the same key, or the same invitation (UID) sent again, supersedes the earlier; an
+//     event at an invitation's time, or on its day without a time, only mentions it and is left out (same.go); a release (someone outside the household says
 //     they will drive on a day) supersedes the reader's car finding of that day (thread.go).
 package extract
 

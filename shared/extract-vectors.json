@@ -2563,8 +2563,9 @@
       ],
       "expect": {
         "findings": [],
-        "tray": "updates"
-      }
+        "tray": "needs-you"
+      },
+      "note": "A bill asks something of the reader, so it stays in the Inbox although its sender is a robot. Automated mail is not read for findings."
     },
     {
       "name": "doctor-confirmation",
@@ -2590,9 +2591,9 @@
       ],
       "expect": {
         "findings": [],
-        "tray": "updates"
+        "tray": "needs-you"
       },
-      "note": "A known limit: transactional mail from a no-reply address goes to Updates, and Updates is not read for findings. A rule that moves the sender to Needs you makes it read."
+      "note": "An appointment stays in the Inbox although its sender is a robot. A known limit: automated mail is not read for findings."
     },
     {
       "name": "imip-request",

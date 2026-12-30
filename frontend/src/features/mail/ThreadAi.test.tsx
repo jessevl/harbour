@@ -1,6 +1,6 @@
 /**
  * @file ThreadAi.test.tsx
- * @description Compass's pieces on the open thread: the gist shows on the AI mark only above four mails or more; quick replies start the reply with the chip's words (never send) and go once a reply is started or the newest mail is the reader's; the recipe offers Add to meals to adults, lists the evenings with what they hold, and plans the dish on a free one through the meals queue.
+ * @description Compass's pieces on the open thread: the gist shows on the AI mark only above four mails or more; the line about the newest mail shows where there is no gist; quick replies start the reply with the chip's words (never send) and go once a reply is started or the newest mail is the reader's; the recipe offers Add to meals to adults, lists the evenings with what they hold, and plans the dish on a free one through the meals queue.
  */
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,7 +9,7 @@ import { useAuthStore } from '@/stores/authStore';
 import { useComposeStore } from '@/stores/composeStore';
 import { useComposeWindowStore } from '@/stores/composeWindowStore';
 import { useHouseholdStore } from '@/stores/householdStore';
-import { QuickReplies, ThreadGist } from './ThreadAi';
+import { QuickReplies, ThreadGist, ThreadLine } from './ThreadAi';
 import { RecipeCard } from './RecipeCard';
 
 const start = vi.fn<(...args: unknown[]) => Promise<boolean>>(() => Promise.resolve(true));
@@ -57,6 +57,23 @@ describe('ThreadGist', () => {
     const { container } = render(<ThreadGist detail={detail(3, { gist })} />);
     render(<ThreadGist detail={detail(5, undefined)} />, { container });
     expect(screen.queryByTestId('thread-gist')).toBeNull();
+  });
+});
+
+describe('ThreadLine', () => {
+  const lined = (n: number, ai?: ThreadDetail['ai']): ThreadDetail => {
+    const d = detail(n, ai);
+    return { ...d, thread: { ...d.thread, aiLine: { text: 'The lessons move to another pool.', model: 'Qwen3.5-4B' } } };
+  };
+  it('says what is in an opened mail, in the Inbox too', () => {
+    render(<ThreadLine detail={lined(1)} />);
+    expect(screen.getByTestId('thread-line')).toHaveTextContent('In it');
+    expect(screen.getByTestId('thread-line')).toHaveTextContent('The lessons move to another pool.');
+  });
+  it('gives way to the gist, and is not there without a line', () => {
+    const { container } = render(<ThreadLine detail={lined(4, { gist })} />);
+    render(<ThreadLine detail={detail(1, undefined)} />, { container });
+    expect(screen.queryByTestId('thread-line')).toBeNull();
   });
 });
 

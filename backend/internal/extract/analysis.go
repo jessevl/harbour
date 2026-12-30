@@ -25,7 +25,6 @@ type located struct {
 	f          Finding
 	sent, rank int
 	seq        int
-	hasWord    bool // the title came from an event word
 }
 
 var kindRank = map[string]int{KindEvent: 0, KindInvite: 1, KindIcs: 2}
@@ -277,6 +276,7 @@ func (a *analysis) finish() {
 		a.match(l)
 		a.score(l)
 	}
+	a.dropRepeats()
 	sort.SliceStable(a.out, func(i, j int) bool {
 		x, y := a.out[i], a.out[j]
 		if x.sent != y.sent {

@@ -155,6 +155,35 @@ func TestAIUpdatesLine(t *testing.T) {
 	if f.Calls("quick_replies") != 0 {
 		t.Error("Updates get no quick replies")
 	}
+	if d, err := h.svc.GetThread(h.person(h.jelle), th.Id); err != nil || d.Thread.AILine == nil || d.Thread.AILine.Model == "" {
+		t.Errorf("the opened mail has no line: %+v, %v", d.Thread.AILine, err)
+	}
+}
+
+func TestAILineInTheInboxOnlyForALongerMail(t *testing.T) {
+	h := newHarness(t, Config{})
+	long := strings.Repeat("The swimming lessons move to another pool after the holidays. ", 6)
+	h.deliver(mailSpec{from: "anna@example.com", fromName: "Anna", subject: "Long", date: time.Now().Add(-time.Hour), body: long})
+	h.deliver(mailSpec{from: "anna@example.com", fromName: "Anna", subject: "Short", date: time.Now().Add(-2 * time.Hour), body: "See you there."})
+	h.deliver(mailSpec{from: "anna@example.com", fromName: "Anna", subject: "Quote", date: time.Now().Add(-3 * time.Hour), body: "Fine.\n\nOn Mon 2 Nov 2026 at 07:21, Jelle wrote:\n> " + long})
+	h.start()
+	h.waitIndexed(3)
+	h.eventually(10*time.Second, "bodies in the cache", func() bool { return h.count("mail_cache") == 3 })
+	f := withCompass(t, h) // the worker is not running: the test turns it by hand
+	h.svc.aiw.sweepRecent()
+	h.svc.aiw.drain(context.Background())
+	if f.Calls("mail_line") != 1 {
+		t.Errorf("mail_line asked %d times, want once, for the long mail", f.Calls("mail_line"))
+	}
+	l, err := h.svc.ListBox(h.person(h.jelle), "inbox", listOpts{chip: ChipInbox, limit: 20})
+	if err != nil || len(l.Threads) != 3 {
+		t.Fatalf("inbox = %+v, %v", l.Threads, err)
+	}
+	for _, th := range l.Threads {
+		if got := th.AILine != nil; got != (th.Subject == "Long") {
+			t.Errorf("%s has a line: %v", th.Subject, got)
+		}
+	}
 }
 
 func TestAICompassBusyPausesTheWorker(t *testing.T) {

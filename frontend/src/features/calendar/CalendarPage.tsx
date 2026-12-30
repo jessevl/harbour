@@ -566,12 +566,14 @@ export function CalendarPage() {
     if (!people) return;
     return useCalendarStore.getState().start(tz, people, firstDay);
   }, [tz, firstDay, peopleKey, me]); // eslint-disable-line react-hooks/exhaustive-deps -- restart on the ids, not on every household update
+  // The store has no day until the start above ran. Views drawn for "" would have days without a date ("NaN"), all under one key, and React leaves such columns on the page when the real days come.
+  const hasDay = useCalendarStore((s) => s.anchor !== '');
   // After the start above, so the day of a link (?date&event) is not replaced by today.
   useCalendarSearch(people !== undefined);
   if (!household) return <p role="status" className="px-6 py-8 text-sm text-[var(--ink-2)]">Loading the household…</p>;
   return (
     <>
-      {isMobile ? <PhoneCalendar /> : <Desktop />}
+      {!hasDay ? null : isMobile ? <PhoneCalendar /> : <Desktop />}
       <GuestChangePrompt />
     </>
   );

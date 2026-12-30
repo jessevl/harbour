@@ -9,7 +9,7 @@
 // Jelle's inbox holds the school's sports-day letter (an event, a note on what to bring and a sign-up), Mila's
 // dentist mail, Wil's play date with Jelle's reply and the draft of the next one, the car pool thread of
 // four messages, the study-day closure and a birthday invitation, the energy statement, two newsletters (the Rozenhoek one is HTML with three remote pictures and a tracking pixel) and eight
-// more automated messages, which the built-in rule puts under Updates; the Home mailbox holds two threads of its own.
+// more automated messages; the built-in rule puts all of these under Updates but the invoice, the library's due date and the changed password; the Home mailbox holds two threads of its own.
 // All of it is invented; the sports day is in the seeded calendar already and says which letter it came from.
 package seed
 
@@ -94,7 +94,8 @@ func crlf(b []byte) []byte {
 	return bytes.ReplaceAll(b, []byte{10}, []byte{13, 10})
 }
 
-// updates are eight automated messages: with the energy statement and the two newsletters they are the 11 of Updates.
+// updates are eight automated messages: three of them ask something of the reader (the invoice, the due books, the changed password) and
+// stay in the Inbox; the other five are the 8 of Updates with the energy statement and the two newsletters.
 func updates() []MailFile {
 	list := []struct{ from, name, subject, body, date string }{
 		{"noreply@parcels.example", "Parcel service", "Your parcel has shipped", "Your parcel is on its way and arrives tomorrow.", "Mon, 02 Nov 2026 09:00:00 +0100"},
