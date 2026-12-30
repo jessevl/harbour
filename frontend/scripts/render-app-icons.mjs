@@ -6,7 +6,7 @@
  * The kit is plain TypeScript with relative imports only, so Node (24+) loads it directly.
  *
  * Files written (public/icons): favicon.svg, favicon.png, app-icon.svg, app-icon-no-backdrop.svg, app-icon-maskable.svg, app-icon-small.svg, app-icon-rail.svg, app-icon-outline.svg,
- * icon-16.png, icon-32.png, icon-48.png, icon-72/96/128/144/152/167/180/192/384/512.png, icon-maskable-192/512.png, icon-dark-192/512.png,
+ * icon-16.png, icon-32.png, icon-48.png, icon-72/96/128/144/152/167/180/192/384/512.png, icon-no-backdrop-192/512.png, icon-maskable-192/512.png, icon-dark-192/512.png,
  * shortcut-mail.png, shortcut-calendar.png, shortcut-contacts.png, shortcut-family.png.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -40,6 +40,8 @@ async function png(svg, size, file) {
 mkdirSync(OUT, { recursive: true });
 for (const [name, svg] of Object.entries(suiteIconSvgs('harbour'))) writeFileSync(join(OUT, name), svg);
 for (const [file, svg, size] of suiteIconPngs('harbour')) await png(svg, size, file);
+// The card without the backdrop, for the manifest's `any` icons (Windows shows them as they are).
+for (const size of [192, 512]) await png(suiteIconSvgs('harbour')['app-icon-no-backdrop.svg'], size, `icon-no-backdrop-${size}.png`);
 
 // The sections' icons, for the manifest's shortcuts.
 registerLineIcons(HARBOUR_SECTIONS);
