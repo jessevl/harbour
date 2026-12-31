@@ -159,7 +159,7 @@ One worker per account signs in, syncs folders and waits on IDLE or push. Twelve
 
 `mail_messages` holds envelope data, flags and a short snippet, never a body. Words of cached bodies are indexed as keyed hashes, so search finds them without readable text outside the sealed cache. Search also asks the provider and merges its hits.
 
-A conversation is in the Inbox or under Updates. A move by hand decides first, then mute, then the first rule that matches. The built-in rule for automated mail is an ordinary rule row that can be moved or turned off; blocking a sender also makes an ordinary rule.
+A conversation is in the Inbox or under Updates. A move by hand decides first, then mute, then the first rule that matches. The built-in rule for automated mail is an ordinary rule row that can be moved or turned off, and it leaves mail that asks something of the reader in the Inbox (`attention.go`); blocking a sender also makes an ordinary rule.
 
 Snoozed mail moves to a folder at the provider and Harbour keeps the wake time, so the thread is away in the person's other mail apps too.
 

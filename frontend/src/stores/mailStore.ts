@@ -1,6 +1,6 @@
 /**
  * @file mailStore.ts
- * @description The Mail section's state: the list on screen (a box of All accounts, the Inbox without Updates with what its Updates row says, Updates alone, or a folder), the thread open beside it with its messages and findings, and the actions on both: Archive, moves to a folder, Spam, Trash, Updates or back to the Inbox (with "Always for this sender"), the star, read or unread, mute, and Block sender. A view or a thread seen before in the session shows at once from memory (mailMemory: the last 12 views, the last 30 threads) while the server is asked again behind it; a list never blanks to load. A row hovered, a route preloaded and the thread under the open one are fetched ahead. Archive, Snooze, moves out of the list (their toast is up before the server answers, and Undo waits for that answer), Move to Home mailbox, the star and read or unread are optimistic: the change shows at once, the server makes it at the provider, and a failure puts things back as they were. Archive, every move (a folder, the Inbox, Spam, Trash), Snooze, Move to Home mailbox, Block sender (Undo also deletes its rule) and a mute that takes the row off the list offer Undo in their toast; Undo of a move puts the thread back where it came from (lib/mailFlow `returnTarget`). Every action that takes a thread out of the list tells the page (mailLeave), which opens the next one. Findings are acted on through mailFindings. Realtime (`mail/<account>`) reloads the list and the open thread and drops the device's copies of removed threads. Offline, a list shows its first page from the device and a thread opened before opens from it (sync/mail/deviceMail.ts, sealed); Archive, put back, move, the star and read or unread are queued and shown as done (sync/mail/mailQueue.ts); Move to the Home mailbox, Snooze, Wake now, mute and a move to or from Updates say "Needs a connection". Show older mail that fails says so. The provider is the truth: online, the server's answer always replaces the device's copy.
+ * @description The Mail section's state: the list on screen (a box of All accounts, the Inbox without Updates with what its Updates row says, Updates alone, or a folder), the thread open beside it with its messages and findings, and the actions on both: Archive, moves to a folder, Spam, Trash, Updates or back to the Inbox (with "Always for this sender"), the star, read or unread, mute, and Block sender. A view or a thread seen before in the session shows at once from memory (mailMemory: the last 12 views, the last 30 threads) while the server is asked again behind it; a list never blanks to load. A row hovered, a route preloaded and the thread under the open one are fetched ahead. Archive, Snooze, moves out of the list (their toast is up before the server answers, and Undo waits for that answer), Move to Home mailbox, the star and read or unread are optimistic: the change shows at once, the server makes it at the provider, and a failure puts things back as they were. Archive, every move (a folder, the Inbox, Spam, Trash), Snooze, Move to Home mailbox, Block sender (Undo also deletes its rule) and a mute that takes the row off the list offer Undo in their toast; Undo of a move puts the thread back where it came from (lib/mailFlow `returnTarget`). Every action that takes a thread out of the list tells the page (mailLeave), which opens the next one. Findings are acted on through mailFindings. A list read before such an action was done does not put the row back (mailGoing). Realtime (`mail/<account>`) reloads the list and the open thread and drops the device's copies of removed threads. Offline, a list shows its first page from the device and a thread opened before opens from it (sync/mail/deviceMail.ts, sealed); Archive, put back, move, the star and read or unread are queued and shown as done (sync/mail/mailQueue.ts); Move to the Home mailbox, Snooze, Wake now, mute and a move to or from Updates say "Needs a connection". Show older mail that fails says so. The provider is the truth: online, the server's answer always replaces the device's copy.
  * Used by: the mail page, the thread view, the pane, the phone's Mail tab and the mail routes' loaders.
  */
 import { create } from 'zustand';
@@ -22,6 +22,7 @@ import { useAuthStore } from './authStore';
 import { Lru, patchDetail, patchRow, patchRows, Pending, reuseRows, type RowPatch } from './mailMemory';
 import { MAIL_NEEDS_CONNECTION, needsConnection, useMailOffline } from './mailOffline';
 import { findingActions } from './mailFindings';
+import { going, sameList, type AskedAnswer } from './mailGoing';
 import { threadsLeave } from './mailLeave';
 import { useMailAccountsStore } from './mailAccountsStore';
 
@@ -106,15 +107,13 @@ interface MailState {
 }
 
 const viewKey = (view: MailView): string => (view.kind === 'box' ? `box:${view.box}:${view.chip}` : `folder:${view.folder}`);
-/** The same box (the Inbox or its Updates), or the same folder: a thread that leaves one leaves them all. */
-const sameList = (a: MailView, b: MailView): boolean => (a.kind === 'box' && b.kind === 'box' ? a.box === b.box : a.kind === 'folder' && b.kind === 'folder' && a.folder === b.folder);
 
 const queueView = (view: MailView): QueueView => (view.kind === 'box' ? { kind: 'box', box: view.box } : { kind: 'folder', folder: view.folder });
 
 const views = new Lru<{ view: MailView; rows: ThreadRow[]; next: string; updates: UpdatesSummary | null }>(KEPT_VIEWS);
 const threads = new Lru<ThreadDetail>(KEPT_THREADS);
 const pending = new Pending();
-const listsOnTheirWay = new Map<string, Promise<BoxAnswer>>();
+const listsOnTheirWay = new Map<string, Promise<AskedAnswer>>();
 const threadsOnTheirWay = new Map<string, Promise<ThreadDetail>>();
 
 /** Shares one request per key while it runs; `join: false` asks again (after an action, the old answer is stale). */
@@ -135,7 +134,12 @@ let openToken = 0;
 /** Counts the sessions: an answer asked for in an earlier one is not kept. */
 let session = 0;
 
-const fetchList = (view: MailView, before: string): Promise<BoxAnswer> => (view.kind === 'box' ? getBox(view.box, view.chip, before) : getFolderThreads(view.folder, before));
+/** A page of a list, with the moment it was asked for: a thread that was still leaving then may be in it (mailGoing). */
+const fetchList = async (view: MailView, before: string): Promise<AskedAnswer> => {
+  const asked = going.stamp();
+  const answer: BoxAnswer = await (view.kind === 'box' ? getBox(view.box, view.chip, before) : getFolderThreads(view.folder, before));
+  return { ...answer, asked };
+};
 const fetchFirst = (view: MailView, join: boolean) => once(listsOnTheirWay, viewKey(view), join, () => fetchList(view, ''));
 /** Asks for the newest message's body without reading it (`peek`), so the server's cache holds it when the thread opens: the first body costs a round trip to the provider, and a hover is the moment to pay it. The answer is dropped. Skipped when the browser asks to save data. */
 function warmNewestBody(detail: ThreadDetail): void {
@@ -163,8 +167,9 @@ export const useMailStore = create<MailState>()(
           const answer = await fetchFirst(view, join);
           const ops = await pendingMailOps().catch(() => []);
           if (mine !== loadToken) return;
-          whenIdle(() => void saveBox(viewKey(view), { rows: answer.threads, next: answer.next, ...(answer.updates ? { updates: answer.updates } : {}) }), 500);
-          set({ rows: reuseRows(get().rows, pending.rows(applyMailQueue(answer.threads, ops, queueView(view)))), next: answer.next, updates: answer.updates ?? null, loaded: true, failed: false, forbidden: false }, false, 'refreshed');
+          const listed = going.rows(answer.threads, view, answer.asked);
+          whenIdle(() => void saveBox(viewKey(view), { rows: listed, next: answer.next, ...(answer.updates ? { updates: answer.updates } : {}) }), 500);
+          set({ rows: reuseRows(get().rows, pending.rows(applyMailQueue(listed, ops, queueView(view)))), next: answer.next, updates: answer.updates ?? null, loaded: true, failed: false, forbidden: false }, false, 'refreshed');
         } catch (error) {
           if (mine !== loadToken) return;
           if (responseStatus(error) === 403) set({ rows: [], loaded: true, forbidden: true }, false, 'forbidden');
@@ -178,7 +183,7 @@ export const useMailStore = create<MailState>()(
         const [held, ops] = await Promise.all([loadBoxAnswer(viewKey(view)), pendingMailOps().catch(() => [])]);
         const s = get();
         if (!held || mine !== loadToken || (s.loaded && !s.failed)) return;
-        set({ rows: pending.rows(applyMailQueue(held.threads, ops, queueView(view))), next: held.next, updates: held.updates ?? null, loaded: true, failed: false, forbidden: false }, false, 'show/device');
+        set({ rows: pending.rows(applyMailQueue(going.rows(held.threads, view), ops, queueView(view))), next: held.next, updates: held.updates ?? null, loaded: true, failed: false, forbidden: false }, false, 'show/device');
       };
 
       /** Runs a write that may wait: it is made now, or queued when there is no connection. */
@@ -242,6 +247,7 @@ export const useMailStore = create<MailState>()(
         const before = get().rows;
         const { index, row } = withoutThread(before, thread);
         const view = get().view;
+        const mark = view ? going.begin(thread, view) : 0;
         const toastId = toast?.();
         // The row and the open thread leave the screen in this frame (one attribute each); the rest, the page opening the next thread or going back, the server and the copies in memory, waits for that paint.
         markLeaving([thread]);
@@ -259,7 +265,9 @@ export const useMailStore = create<MailState>()(
         if (view) views.update((kept) => (sameList(kept.view, view) ? { ...kept, rows: kept.rows.filter((r) => r.id !== thread) } : kept));
         try {
           await work();
+          going.end(thread, mark);
         } catch (error) {
+          going.cancel(thread, mark);
           if (toastId) useToastStore.getState().removeToast(toastId);
           if (row) set((s) => ({ rows: insertThread(s.rows, row, index) }), false, 'leave/failed');
           toastError(isNetworkError(error) ? MAIL_NEEDS_CONNECTION : responseStatus(error) === 502 ? `${failed} Your mail provider did not do it.` : failed);
@@ -309,7 +317,7 @@ export const useMailStore = create<MailState>()(
           const mine = session;
           fetchFirst(view, true).then(
             (answer) => {
-              if (mine === session && !views.has(key)) views.set(key, { view, rows: answer.threads, next: answer.next, updates: answer.updates ?? null });
+              if (mine === session && !views.has(key)) views.set(key, { view, rows: going.rows(answer.threads, view, answer.asked), next: answer.next, updates: answer.updates ?? null });
             },
             () => undefined,
           );
@@ -328,7 +336,7 @@ export const useMailStore = create<MailState>()(
           try {
             const answer = await fetchList(view, next);
             if (mine !== loadToken) return;
-            set((s) => ({ rows: [...s.rows, ...pending.rows(answer.threads.filter((t) => !s.rows.some((r) => r.id === t.id)))], next: answer.next, loadingMore: false }), false, 'moreLoaded');
+            set((s) => ({ rows: [...s.rows, ...pending.rows(going.rows(answer.threads, view, answer.asked).filter((t) => !s.rows.some((r) => r.id === t.id)))], next: answer.next, loadingMore: false }), false, 'moreLoaded');
           } catch (error) {
             if (mine !== loadToken) return;
             set({ loadingMore: false }, false, 'moreFailed');
@@ -543,6 +551,7 @@ export function forgetMail(): void {
   views.clear();
   threads.clear();
   pending.clear();
+  going.clear();
   listsOnTheirWay.clear();
   threadsOnTheirWay.clear();
   session += 1;

@@ -10,6 +10,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"sort"
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
@@ -119,7 +120,7 @@ func (s *Service) reconcileUnlocked(ctx context.Context, threadID string) error 
 		ids[k] = rec.Id
 	}
 
-	// A finding replaced by a later message points at the later finding of the same key.
+	// A finding replaced by a later message points at the finding that replaced it.
 	for _, f := range all {
 		if f.State != extract.StateSuperseded {
 			continue
@@ -128,7 +129,12 @@ func (s *Service) reconcileUnlocked(ctx context.Context, threadID string) error 
 		if rec == nil || actedState(rec.GetString("state")) {
 			continue
 		}
-		by := ids[rowKey(f.SupersededBy, f.Key)]
+		by := ""
+		for i := range all {
+			if g := &all[i]; g.Message == f.SupersededBy && g.Replaces(&f) {
+				by = ids[rowKey(g.Message, g.Key)]
+			}
+		}
 		if rec.GetString("supersededBy") != by {
 			rec.Set("supersededBy", by)
 			if err := s.app.Save(rec); err != nil {
@@ -263,6 +269,7 @@ func (s *Service) addRollup(p *household.Person, t *core.Record, d *ThreadDetail
 		}
 		standing = append(standing, withReader(viewOfFinding(r), owner, reader))
 	}
+	standing = onePerThing(standing, d.Messages)
 	sort.SliceStable(standing, func(i, j int) bool { return sortDay(standing[i]) < sortDay(standing[j]) })
 	d.Findings = make([]any, 0, len(standing))
 	byMessage := map[string][]string{}
@@ -275,6 +282,38 @@ func (s *Service) addRollup(p *household.Person, t *core.Record, d *ThreadDetail
 			d.Messages[i].Findings = ids
 		}
 	}
+}
+
+// onePerThing leaves one line for each thing of a thread. A finding the person acted on stays stored when a later mail
+// says the same again, so both would show: the later one stands in for it, but when the later one has nothing to add
+// (it is known) the accepted one stays, with its Undo.
+func onePerThing(fs []FindingView, messages []MessageView) []FindingView {
+	at := map[string]int{}
+	for i, m := range messages {
+		at[m.ID] = i
+	}
+	thing := func(f FindingView) string {
+		var inv struct {
+			UID string `json:"uid"`
+		}
+		if f.Invite != nil && json.Unmarshal(f.Invite, &inv) == nil && inv.UID != "" {
+			return "invite|" + inv.UID
+		}
+		return f.Key
+	}
+	stands := map[string]FindingView{}
+	for _, f := range fs {
+		k := thing(f)
+		old, ok := stands[k]
+		if ok && at[f.Message] < at[old.Message] {
+			f, old = old, f
+		}
+		if ok && f.State == extract.StateKnown && old.State == StateAccepted {
+			f = old
+		}
+		stands[k] = f
+	}
+	return slices.DeleteFunc(fs, func(f FindingView) bool { return stands[thing(f)].ID != f.ID })
 }
 
 // sortDay is the day a finding is ordered by in the rollup; findings without one come last.

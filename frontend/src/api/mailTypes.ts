@@ -136,7 +136,7 @@ export interface ThreadRow {
   woke: boolean;
   /** A reminder found no reply in the last 7 days: the Inbox leads with it under "No reply yet". */
   noReply?: boolean;
-  /** An Updates mail's "what's in it", written by Compass; absent when there is none. */
+  /** What is in the newest mail in one line, written by Compass; absent when there is none. */
   aiLine?: AiText;
 }
 

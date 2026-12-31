@@ -1,7 +1,7 @@
 // @file ai.go
 // @description What Compass writes about mail (docs/ai.md): the background worker that asks it, the sealed rows it
 // keeps in `mail_ai`, and how the rows reach the API (a thread's gist, quick replies and recipe on GET
-// /api/mail/threads/{id}; an Updates mail's line on the lists). Everything is made in the background at `later`
+// /api/mail/threads/{id}; a mail's line on the lists and in its thread). Everything is made in the background at `later`
 // priority and stored; opening mail never waits for Compass, and without Compass nothing here runs or shows.
 // Used by: mail.go (SetAI), supervisor.go (runs the worker), trays.go (the thread's answer), boxes.go (the lists),
 // hooks (a body that arrives queues its thread). The tasks themselves are in ai_tasks.go.
@@ -289,7 +289,7 @@ func (s *Service) aiMessageIDs(thread string) ([]string, string) {
 	return ids, rows[len(rows)-1].ID
 }
 
-// addLines puts the line Compass wrote on each Updates thread of a list (one query for the page).
+// addLines puts the line Compass wrote on each thread of a list (one query for the page).
 func (s *Service) addLines(threads []ThreadView) {
 	if !s.aiOn("lines") {
 		return
@@ -298,12 +298,10 @@ func (s *Service) addLines(threads []ThreadView) {
 	params := dbx.Params{}
 	var holes []string
 	for i, t := range threads {
-		if t.Chip == ChipUpdates {
-			at[t.ID] = i
-			name := fmt.Sprintf("t%d", len(holes))
-			params[name] = t.ID
-			holes = append(holes, "{:"+name+"}")
-		}
+		at[t.ID] = i
+		name := fmt.Sprintf("t%d", len(holes))
+		params[name] = t.ID
+		holes = append(holes, "{:"+name+"}")
 	}
 	if len(holes) == 0 {
 		return
@@ -326,7 +324,7 @@ func (s *Service) addLines(threads []ThreadView) {
 }
 
 // aiWorker asks Compass for what threads need, one call at a time. It works in two stages so what a person sees
-// soonest comes first: the first stage (Updates line, quick replies, recipe; ai_tasks.go) of every queued thread, newest
+// soonest comes first: the first stage (line, quick replies, recipe; ai_tasks.go) of every queued thread, newest
 // thread first (a mail that just arrived goes ahead of the sweep's older threads), then the gists of the long threads
 // among them. A thread someone opens goes first of all and gets everything at once.
 type aiWorker struct {

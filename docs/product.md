@@ -88,7 +88,7 @@ Harbour does not host mail. Each adult adds their own account (IMAP and SMTP, JM
 
 ### Reading
 
-- **One Inbox.** All accounts come together, with each account's folders under it. Newsletters and automated mail wait behind one Updates row at the top. Move a thread by hand or with a rule when that is wrong.
+- **One Inbox.** All accounts come together, with each account's folders under it. Newsletters and automated mail wait behind one Updates row at the top; bills, payment requests, deadlines, appointments and account warnings stay in the Inbox, whoever sent them. Move a thread by hand or with a rule when that is wrong.
 - **Conversations** show the newest message open and fold the rest.
 - **Safe by default.** HTML mail runs no scripts. Remote pictures stay off until you allow the sender, and tracking pixels and link trackers are removed.
 - **Found in this mail.** Events and invitations in a mail are offered above its text, each with the sentence it came from. Nothing is added until you say so. A calendar file offers its events to pick from.
@@ -115,7 +115,7 @@ Harbour does not host mail. Each adult adds their own account (IMAP and SMTP, JM
 
 ### With Compass
 
-[Compass](https://github.com/jessevl/compass) is an optional AI service on the household's own network. With it Harbour shows a short gist above long threads, a line per mail under Updates, quick replies to start from, and a recipe that can be planned as a dinner. See [ai.md](ai.md).
+[Compass](https://github.com/jessevl/compass) is an optional AI service on the household's own network. With it Harbour shows a short gist above long threads, a line on what is in a mail (under Updates and for longer mail, on its row and above the opened mail), quick replies to start from, and a recipe that can be planned as a dinner. See [ai.md](ai.md).
 
 ## Connected accounts
 

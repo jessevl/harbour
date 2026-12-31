@@ -472,8 +472,9 @@ func (s *Service) applyRuleTo(ctx context.Context, rule Rule, acc *core.Record) 
 		Subject    string `db:"subject"`
 		ListID     string `db:"listId"`
 		Automated  bool   `db:"automated"`
+		IMIP       string `db:"imip"`
 	}
-	err = s.app.DB().NewQuery(`SELECT m.providerId, m.folder, m.fromAddr, m.fromName, m.subject, m.listId, m.automated
+	err = s.app.DB().NewQuery(`SELECT m.providerId, m.folder, m.fromAddr, m.fromName, m.subject, m.listId, m.automated, m.imip
 		FROM mail_messages m JOIN mail_folders f ON f.id = m.folder LEFT JOIN mail_threads t ON t.id = m.thread
 		WHERE m.account = {:a} AND m.own = FALSE AND f.role = 'inbox' AND m.date >= {:from} ORDER BY m.date DESC`).
 		Bind(dbx.Params{"a": acc.Id, "from": ledgerTime(time.Now().Add(-ruleWindow))}).All(&rows)
@@ -483,6 +484,7 @@ func (s *Service) applyRuleTo(ctx context.Context, rule Rule, acc *core.Record) 
 	moves := map[string][]string{} // source folder id -> provider ids
 	for _, r := range rows {
 		m := Msg{FromAddr: r.FromAddr, FromName: r.FromName, Subject: r.Subject, ListID: r.ListID, Automated: r.Automated,
+			Wants:  WantsReader(r.FromAddr, r.Subject, r.IMIP),
 			Family: IsFamily(cenv.ownAddress(r.FromAddr), s.cards.Sender(ctx, r.FromAddr))}
 		if rule.matches(m) {
 			moves[r.Folder] = append(moves[r.Folder], r.ProviderID)

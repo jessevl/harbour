@@ -3,7 +3,7 @@
  * @description The list column of a box or a folder: the Updates view's way back to the Inbox over its rows (on a phone the band holds the box button), over a folder its head (FolderHead), then the rows in the density of Settings › Mail list (the Inbox leads with its one Updates row when anything is under Updates (rules decide what is; the row opens `/mail/updates`), then "No reply yet", the sent threads a reminder found unanswered in the last 7 days, then "Back from snooze", the threads woken in the last 24 hours) under Today, This week and Earlier, and a plain end. A view seen before shows its rows at once; a new one shows placeholder rows if nothing came within 200 ms. No counts, and Updates stays quiet. A long list loads the next page when asked. A list that could not be loaded says so with Try again and is tried again by itself every minute while it stays failed. J and K move to the next and previous row in the order shown; with nothing open they start from the last thread read in this list (or the row now in its place), not from the top; X, Shift+X, Ctrl/Cmd+A and Escape select, extend, select all and clear, except on the compose screen's Inbox, which is for reading.
  * Used by: the mail page (desktop and the phone's Mail tab) and the compose screen (the Inbox beside the mail, without the band and the Updates row).
  */
-import { memo, useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useNavigate } from '@tanstack/react-router';
 import { boxViewLabel, folderLabel, groupRows, isUpdates, neighbour, threadPath } from '@/lib/mailSelect';
@@ -22,6 +22,7 @@ import { ThreadRow } from './ThreadRow';
 import { TryAgain } from './TryAgain';
 import { UpdatesHead, UpdatesRow } from './UpdatesRow';
 import { useToday } from '@/lib/useToday';
+import { followPointer } from '@/lib/rowHover';
 import { useShortcut } from '@/lib/shortcuts';
 import { PHONE_STICKY, usePhoneSticky } from '@/ui/usePhoneSticky';
 
@@ -105,6 +106,8 @@ export const ThreadList = memo(function ThreadList({ view, openId, phone, tools 
   useEffect(() => {
     if (tools) useMailSelectionStore.getState().prune(orderKey === '' ? [] : orderKey.split(','));
   }, [tools, orderKey]);
+  // Another row may lie under a mouse that did not move: its hover buttons show at once.
+  useLayoutEffect(followPointer, [orderKey]);
 
   /** The row the keys act on: the one with the focus, else the open thread. */
   const cursor = (): string | null => document.activeElement?.closest('[data-thread]')?.getAttribute('data-thread') ?? openId;

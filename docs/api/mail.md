@@ -124,7 +124,7 @@ The sidebar's **All accounts** lists Inbox, Snoozed, Drafts, Scheduled, Sent, Ar
 
 ```json
 {"box": "inbox", "chip": "inbox", "threads": [{"…": "thread rows"}], "next": "<cursor>",
- "updates": {"count": 11, "unread": 3, "threads": [{"…": "the three newest thread rows under Updates"}]}}
+ "updates": {"count": 8, "unread": 3, "threads": [{"…": "the three newest thread rows under Updates"}]}}
 ```
 
 - **`inbox`** lists the threads with a message in an account's Inbox. **`chip`** (only for `inbox`; `all` by default): `inbox` is the Inbox the app shows, every Inbox thread not under Updates; `updates` the threads under Updates; `all` every Inbox thread. The retired `family` is read as `inbox`; anything else answers `400`.
@@ -146,6 +146,8 @@ A thread's chip is `updates` or none (`""`: in the Inbox). A thread that had the
 2. **Muted:** a muted thread is `updates`.
 3. **The rules**, in their order (Rules, below), the built-in one among them: the first enabled rule that matches and says Updates or Inbox decides it.
 4. Otherwise none: the thread is in the Inbox.
+
+The built-in rule takes automated mail, but not automated mail that asks something of the reader, which stays in the Inbox. That is mail with an invitation or a cancellation, from a sender that only sends bills (`billing`, `invoice`, `factuur`, `payments` and the like), or whose subject (English or Dutch) is about money to pay, a deadline or reminder, something to confirm or sign, a code or the safety of an account, or an appointment. A newsletter address, a subject that sells ("20% off", "korting") and an automatic reply never count as asking. Only the sender, the subject and the calendar method are read (`WantsReader`), so this costs no fetch.
 
 There is no other classification: what puts a thread under Updates is a rule. A change to the rules sorts the Inbox again (the `mail-rechip` job, one per account), so turning off the built-in Updates rule puts automated mail back in the Inbox.
 
@@ -302,7 +304,10 @@ What **accept** writes, through `calendar` and its store (data rules: text first
 
 `GET /api/mail/threads/{id}` lists the thread's findings that are not `superseded` or `dismissed`, ordered by date. When a message is added to a thread, its findings are made and then compared with the thread's earlier ones:
 
-- **The same `key`** (kind, date and normalised title): the newer finding wins and the older one becomes `superseded` (`supersededBy` set). An accepted older finding stays accepted, and the newer one is `known` when nothing differs, or offers **Update** for what does.
+- **The same `key`** (kind, date and normalised title), or the same invitation (its `UID`) sent again, for another day too: the newer finding wins and the older one becomes `superseded` (`supersededBy` set). An accepted older finding stays accepted, and the newer one is `known` when nothing differs, or offers **Update** for what does. The thread lists one of the two: the newer one, or the accepted one while the newer is `known`.
+- **An event that only mentions an invitation** of the thread ("see you Friday at 10:00") is no finding: it starts when the invitation does, or falls on its day without a time and without an event word. An event in which the reader drives or picks someone up stays.
+- **Within one message**, an event without an event word that falls on another event of the message at the same time (or on its day, when one has no time) repeats it and is dropped; its time goes to the one that stays. Two named events at one time are two findings.
+- **A cancelled event** in the calendar matches nothing, since the calendar does not show it.
 - **A release:** a newer message whose sender says they will do it themselves on a date ("I'll do the 25th", "ik rij de 25e") supersedes the reader's `car` finding of that date. When that finding was accepted, a new finding offers **Update** with `{"car": false}`.
 
 The test of this section: the car pool thread's rollup changes when its fourth message arrives (`shared/extract-vectors.json`, the `h4-*` cases).
@@ -323,7 +328,7 @@ The app copies `text` to the clipboard, opens `url` in a new tab, and the findin
 
 See [../ai.md](../ai.md). Present only when Compass is connected, the feature is switched on and Compass made something; the app never waits for it. Every piece carries the `model` that wrote it, which the app shows under the AI mark.
 
-- **Thread rows** under Updates (`/api/mail/boxes/inbox?chip=updates`) may carry `"aiLine": {"text": "Your parcel arrives tomorrow.", "model": "Qwen3.5-4B"}`, one line about what is in the newest mail, made for the thread's newest date.
+- **Thread rows**, in every list and as `thread` of `GET /api/mail/threads/{id}`, may carry `"aiLine": {"text": "Your parcel arrives tomorrow.", "model": "Qwen3.5-4B"}`, one line about what is in the newest mail, made for the thread's newest date.
 - **`GET /api/mail/threads/{id}`** may carry `ai`:
 
 ```json
@@ -385,7 +390,7 @@ A rule puts mail under Updates, keeps it in the Inbox, or moves it to a folder. 
 
 | `builtin` | Name | Matches | Does |
 | --- | --- | --- | --- |
-| `updates` | Automated and bulk mail | `automated`: any of `List-Id`, `List-Unsubscribe`, `Precedence: bulk \| list \| junk`, `Auto-Submitted` other than `no`, an iMIP `REPLY`, or a sender local part of `noreply`, `no-reply`, `donotreply`, `do-not-reply`, `mailer-daemon`, `postmaster`, `notifications`, `notification`, `newsletter`, `news`, `nieuwsbrief`, `billing`, `invoice`, `factuur`, `receipts`, `orders`, `bestellingen` (not `info`: schools write from `info@`) | chip `updates` |
+| `updates` | Automated and bulk mail | `automated`: any of `List-Id`, `List-Unsubscribe`, `Precedence: bulk \| list \| junk`, `Auto-Submitted` other than `no`, an iMIP `REPLY`, or a sender local part of `noreply`, `no-reply`, `donotreply`, `do-not-reply`, `mailer-daemon`, `postmaster`, `notifications`, `notification`, `newsletter`, `news`, `nieuwsbrief`, `billing`, `invoice`, `factuur`, `receipts`, `orders`, `bestellingen` (not `info`: schools write from `info@`), unless the mail asks something of the reader (Inbox and Updates, above). A rule a person makes with `automated` has no such exception | chip `updates` |
 
 It comes first until the person moves it. It can be renamed, turned off, moved and given Inbox or a folder; its `match` cannot be changed and it cannot be deleted (`400`: turn it off instead). Harbour makes it when it is missing (the first listing of the rules, the first mail sorted for an account).
 

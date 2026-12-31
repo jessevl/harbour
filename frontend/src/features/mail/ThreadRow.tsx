@@ -1,6 +1,6 @@
 /**
  * @file ThreadRow.tsx
- * @description A thread's row in a list, on one grid down the whole list: the sender's avatar or a stack of the people in a conversation, which is also the row's checkbox (a ring of the same size takes the avatar's place while the pointer is on it or the keyboard on the checkbox, always once something is selected, on a phone only in Select mode), so no room is kept beside it and the rows share their left edge with the Updates row and the headings; the words (who, how many messages, "No reply yet", the account tag, then the subject ("(No subject)" when it has none) and the start of the text, or for an Updates mail what is in it, written by Compass on the AI mark), and the end column (the coral unread dot and the time, "Until Mon 07:30" for a snoozed thread, with the paperclip and a kept star under it in fixed places). Comfortable density (the default) is three lines (who, the subject, then the start of the text on a line of its own) with room around them; Compact (a device choice, mailPrefsStore) is one line without the avatar: its unread dot leads the row and the checkbox takes the dot's place. Updates stay quiet: no bold, no dot.
+ * @description A thread's row in a list, on one grid down the whole list: the sender's avatar or a stack of the people in a conversation, which is also the row's checkbox (a ring of the same size takes the avatar's place while the pointer is on it or the keyboard on the checkbox, always once something is selected, on a phone only in Select mode), so no room is kept beside it and the rows share their left edge with the Updates row and the headings; the words (who, how many messages, "No reply yet", the account tag, then the subject ("(No subject)" when it has none) and the start of the text, or what is in the mail in one line, written by Compass on the AI mark, when it has one), and the end column (the coral unread dot and the time, "Until Mon 07:30" for a snoozed thread, with the paperclip and a kept star under it in fixed places). Comfortable density (the default) is three lines (who, the subject, then the start of the text on a line of its own) with room around them; Compact (a device choice, mailPrefsStore) is one line without the avatar: its unread dot leads the row and the checkbox takes the dot's place. Updates stay quiet: no bold, no dot.
  * The row is a rounded fill inside its group's card (current: coral-soft with the coral-line ring; selected: coral-soft; hover: the hover ink), inset by the card's padding, so nothing of it is clipped by the card's corners; the hairline between rows starts where the words do and steps aside for a lit row.
  * On a desktop, while the pointer or the keyboard focus is on the row, its quick actions (RowTray: the person's choice, then the … menu) take the end column's place, so they never sit over text; the row's tooltip is the full date. The open thread's row shows them too, like any other. On a phone the two swipes are the person's choice too (SwipeRow; the menu is the visible way). A right click, a long press, the Menu key or Shift+F10 open its menu (threadMenu); while it is open the row carries the coral-line ring. Shift-click on the checkbox or the row extends from the last one, Ctrl/Cmd-click toggles; on a phone in Select mode a tap selects instead of opening. A row hovered or focused for 120 ms fetches its thread ahead, so it opens at once. The checkbox says its state itself; the row stays a list item, since aria-selected is not allowed on one and a listbox or grid would take the mail keys.
  * Used by: the thread list (a box, a folder and the phone's Mail tab).
@@ -27,6 +27,7 @@ import { useRowSwipes } from './rowQuickActions';
 import { PersonAvatar } from '@/ui/PersonAvatar';
 import { SenderAvatar } from '@/ui/SenderAvatar';
 import { SwipeRow } from '@/ui/SwipeRow';
+import { enterRow, leaveRow, useRowHovered } from '@/lib/rowHover';
 import { dragSourceProps } from '@/lib/dnd/useDnd';
 import { useThreadMenu } from './useThreadMenu';
 
@@ -92,16 +93,16 @@ function useRowSelection(row: Row, order: RefObject<readonly string[]>, phone: b
   return { selected, any: any || (phone && selecting), boxes, pick, onClick };
 }
 
-/** Whether the row's tray shows: while the pointer is on it, or the keyboard focus (not a click's focus, which stays on the open row) is inside it. */
-function useHot(phone: boolean) {
-  const [pointer, setPointer] = useState(false);
+/** Whether the row's tray shows: while the pointer is on it (also when the list moved it there, lib/rowHover), or the keyboard focus (not a click's focus, which stays on the open row) is inside it. */
+function useHot(thread: string, phone: boolean) {
+  const pointer = useRowHovered(thread);
   const [keys, setKeys] = useState(false);
   if (phone) return { hot: false, props: {} };
   return {
     hot: pointer || keys,
     props: {
-      onPointerEnter: () => setPointer(true),
-      onPointerLeave: () => setPointer(false),
+      onPointerEnter: () => enterRow(thread),
+      onPointerLeave: () => leaveRow(thread),
       onFocus: (event: FocusEvent<HTMLElement>) => setKeys(event.target.matches(':focus-visible')),
       onBlur: (event: FocusEvent<HTMLElement>) => {
         if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) setKeys(false);
@@ -187,14 +188,13 @@ export const ThreadRow = memo(function ThreadRow({ row, href, current, today, or
   const intent = useIntent(row.id);
   const context = useThreadMenu(row, href, today, phone, place);
   const subject = subjectOf(row.subject);
-  // Only under Updates: a mail moved back to the Inbox shows its own words again.
-  const aiLine = row.chip === 'updates' ? row.aiLine : undefined;
+  const aiLine = row.aiLine;
   const choose = useRowSelection(row, order, phone, selectable);
   const quiet = row.chip === 'updates';
   const unread = row.unread && !quiet;
   const tag = useMailAccountsStore(useShallow((s) => rowAccountTag(s.accounts, row.account)));
   const compact = useMailPrefs((s) => s.listDensity === 'compact') && !phone;
-  const { hot, props: hotProps } = useHot(phone);
+  const { hot, props: hotProps } = useHot(row.id, phone);
   const self = useRef<HTMLLIElement>(null);
   const swipes = useRowSwipes(row, place, context.openPick, () => self.current);
   // The tray takes the end of the row while it shows, and the time with the paperclip goes; the row's tooltip says the date in full. The open thread's row has it too.

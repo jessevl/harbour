@@ -158,7 +158,7 @@ func (a *analysis) score(l *located) {
 	if !e.AllDay {
 		c += 0.1
 	}
-	if l.hasWord {
+	if l.f.named {
 		c += 0.1
 	}
 	if e.Place != nil {

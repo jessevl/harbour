@@ -1,6 +1,6 @@
 /**
  * @file mail-rows-back.spec.ts
- * @description Mail in a real browser against the seeded backend: a row with no preview has no blank third line and the hover buttons take the time's place without touching any text; a thread that is archived is gone from the screen (row and pane) in the press's own frame; on a phone Back from a thread leaves the list exactly where it was (search field, scroll), a newsletter has one quiet line for pictures and trackers and Unsubscribe on the sender's line, and the reply's formatting bar is one row without a divider at its end.
+ * @description Mail in a real browser against the seeded backend: a row with no preview has no blank third line and the hover buttons take the time's place without touching any text; a thread that is archived is gone from the screen (row and pane) in the press's own frame; archiving from a row's hover button leaves the next row's button under a mouse that did not move, and the archived row does not come back for a moment; on a phone Back from a thread leaves the list exactly where it was (search field, scroll), a newsletter has one quiet line for pictures and trackers and Unsubscribe on the sender's line, and the reply's formatting bar is one row without a divider at its end.
  */
 import { expect, test, type Page } from '@playwright/test';
 import { openMail, openThread, openUpdates, rowOf } from './mail-open';
@@ -54,6 +54,54 @@ test.describe('desktop rows', () => {
       expect(texts.length).toBeGreaterThan(0);
       for (const t of texts) expect(overlap(t, buttons as never), `${t.text} reaches the buttons`).toBe(false);
     }
+  });
+
+  test('two rows archived in a row without moving the mouse, and neither comes back', async ({ page }) => {
+    await openMail(page);
+    const rows = page.getByTestId('thread-row');
+    const ids = await rows.evaluateAll((els) => els.slice(0, 2).map((el) => el.getAttribute('data-thread') ?? ''));
+    // A slow provider, slower for the second: the list read again after the first still holds the second.
+    await page.route('**/api/mail/threads/*/archive', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, route.request().url().includes(ids[1] ?? '-') ? 2000 : 600));
+      await route.continue();
+    });
+    // Every time a row that had left is drawn again is written down.
+    await page.evaluate((watched) => {
+      const w = window as unknown as { back: string[] };
+      w.back = [];
+      const gone = new Set<string>();
+      const look = () => {
+        for (const id of watched) {
+          const shown = document.querySelector(`[data-thread="${id}"]:not([data-leaving])`) !== null;
+          if (!shown) gone.add(id);
+          else if (gone.has(id)) w.back.push(id);
+        }
+      };
+      new MutationObserver(look).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-leaving'] });
+    }, ids);
+    await rows.first().hover();
+    const box = await rows.first().getByRole('button', { name: /^Archive/ }).boundingBox();
+    if (!box) throw new Error('no Archive button on the hovered row');
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    const last = page.waitForResponse((r) => r.url().includes(`${ids[1]}/archive`));
+    // Only presses from here on: the mouse does not move.
+    for (const [at, id] of ids.entries()) {
+      const tray = page.locator(`[data-thread="${id}"]`).getByTestId('row-flags');
+      await expect(tray, `the buttons of row ${at + 1}`).toBeVisible();
+      await page.mouse.down();
+      await page.mouse.up();
+      await expect(page.locator(`[data-thread="${id}"]:not([data-leaving])`)).toHaveCount(0);
+    }
+    await expect(rows.first().getByTestId('row-flags')).toBeVisible();
+    await last;
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => (window as unknown as { back: string[] }).back)).toEqual([]);
+    // Put them back, for the specs after this one.
+    await page.evaluate(async (threads) => {
+      const token = (JSON.parse(localStorage.getItem('harbour-auth') ?? '{}') as { token?: string }).token ?? '';
+      for (const id of threads) await fetch(`/api/mail/threads/${id}/unarchive`, { method: 'POST', headers: { Authorization: token, 'Content-Type': 'application/json' }, body: '{}' });
+    }, ids);
+    for (const id of ids) await expect(page.locator(`[data-thread="${id}"]`)).toHaveCount(1);
   });
 
   test('archiving the open thread takes its row and its pane off the screen at once', async ({ page }) => {

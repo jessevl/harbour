@@ -1,10 +1,10 @@
 // @file ai_tasks.go
-// @description What the AI worker asks Compass about one thread (docs/ai.md): the line of an Updates mail, quick
+// @description What the AI worker asks Compass about one thread (docs/ai.md): the line of an Updates mail or of a longer one, quick
 // replies to a mail that may ask the reader something, a recipe in a mail that looks like one, and the gist of a thread
 // of four or more mails. Each piece is asked once per version (the thread's messages, the newest mail) at `later`
 // priority and stored; a failed call is tried again with backoff, at most aiMaxTries times. The worker makes what a
 // person sees soonest first: the first stage (line, replies, recipe) of every queued thread before any gist. A thread
-// older than the worker's 14 days gets only its gist and quick replies, and only when someone opens it, at `now`
+// older than the worker's 14 days gets only its gist, quick replies and line, and only when someone opens it, at `now`
 // priority (a person is waiting). Mail in Spam or Trash gets no quick replies and no recipe.
 // Used by: ai.go (the worker).
 package mail
@@ -17,6 +17,7 @@ import (
 	"regexp"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"ganigeorgiev.com/pocketbase/pocketbase/core"
 
@@ -27,6 +28,10 @@ import (
 
 // gistMin is how many mails a thread needs before it gets a gist.
 const gistMin = 4
+
+// lineMin is how many letters a mail in the Inbox needs, quotes left out, before it gets a line: a shorter one is told
+// by its snippet, and each line costs Compass a call.
+const lineMin = 280
 
 // aiMsg is one message of a thread with what the worker reads of it.
 type aiMsg struct {
@@ -64,7 +69,7 @@ func (m *aiMsg) binned() bool { return m.role == mailsrc.RoleJunk || m.role == m
 type aiStage int
 
 const (
-	// stageFirst is what a person sees soonest, in the lists and under the reading pane: the Updates line, quick
+	// stageFirst is what a person sees soonest, in the lists and under the reading pane: the line, quick
 	// replies and a recipe. The worker makes it for every queued thread before it writes any gist.
 	stageFirst aiStage = iota
 	// stageGist is a long thread's gist, made once the first stage of every queued thread is done.
@@ -140,7 +145,7 @@ func (s *Service) aiThread(ctx context.Context, threadID string, stage aiStage, 
 			turn.settled = true
 			return turn, nil
 		}
-		steps, priority = []stepFn{s.aiGist, s.aiReplies}, compass.Now
+		steps, priority = []stepFn{s.aiGist, s.aiReplies, s.aiLine}, compass.Now
 	}
 	if srcs == nil {
 		srcs = newAISources(s)
@@ -355,17 +360,24 @@ func (j *aiJob) updatesBody(ctx context.Context, m *aiMsg) (bool, error) {
 	return true, nil
 }
 
-// aiLine writes what is in the newest mail of an Updates thread, fetching its body when needed (updatesBody; a mail
-// too big gets no line). A fetch that fails is recorded on the row like a failed call: backoff, at most aiMaxTries.
+// wantsLine says whether the newest mail of a thread outside Updates gets a line: someone else's, in the cache, not in
+// Spam or Trash, and with more text than the snippet shows.
+func wantsLine(m *aiMsg) bool {
+	return !m.Own && m.cached && !m.binned() && utf8.RuneCountInString(ownText(m.body())) >= lineMin
+}
+
+// aiLine writes what is in the newest mail of a thread. Under Updates every mail gets one and its body is fetched when
+// needed (updatesBody; a mail too big gets no line); elsewhere wantsLine decides, and nothing is fetched for it. A fetch that fails is recorded on the row like a failed call: backoff, at most aiMaxTries.
 func (s *Service) aiLine(ctx context.Context, j *aiJob) (bool, error) {
 	t, msgs := j.t, j.msgs
-	if stored(t.GetString("chip")) != ChipUpdates || !j.can(ctx, s, "lines") {
+	m := msgs[len(msgs)-1]
+	updates := stored(t.GetString("chip")) == ChipUpdates
+	if (!updates && (m.Own || !m.cached || m.binned())) || !j.can(ctx, s, "lines") {
 		return false, nil
 	}
-	m := msgs[len(msgs)-1]
 	row := aiRow{Key: "line:" + t.Id, Kind: "line", Thread: t.Id, Message: m.ID, Version: t.GetString("lastDate")}
 	prev, had := s.aiGet(row.Key)
-	if j.done(s, row.Key, row.Version) {
+	if j.done(s, row.Key, row.Version) || (!updates && !wantsLine(m)) {
 		return false, nil
 	}
 	ok, err := j.updatesBody(ctx, m)

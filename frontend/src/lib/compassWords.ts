@@ -9,7 +9,7 @@ import { COMPASS_FEATURES, type CompassFeature, type CompassStatus, type Compass
 
 export const COMPASS_LABELS: Record<CompassFeature, string> = {
   gist: 'Thread gist',
-  lines: 'What’s in Updates',
+  lines: 'What’s in a mail',
   replies: 'Quick replies',
   recipe: 'Recipes to meals',
 };
@@ -33,7 +33,7 @@ export function testWords(t: CompassTest): string {
 /** What each feature does, as the household line names it. */
 const FOR_WHAT: Record<CompassFeature, string> = {
   gist: 'a gist of long threads',
-  lines: 'a line per mail under Updates',
+  lines: 'a line on what is in a mail',
   replies: 'quick replies',
   recipe: 'recipes to add to meals',
 };

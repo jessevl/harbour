@@ -1,6 +1,6 @@
 /**
  * @file ThreadPane.tsx
- * @description The open thread beside the list (and, on a phone, over it): the head (with Compass's gist under it for a long conversation), the findings first (then a recipe Compass found, with Add to meals) ("Found in this mail" for one message, "Found in this thread" for a conversation: a tap to say yes), then the body or the conversation (drawn afresh for each thread, so "Show N more" and opened lines never carry over to the next one). It asks the store for the thread and shows what the store has (a thread kept in memory at once, else "Opening the thread…" after 200 ms); a thread the person cannot read says so, as the server's 404 does.
+ * @description The open thread beside the list (and, on a phone, over it): the head (with Compass's gist under it for a long conversation, else its line about what is in the newest mail), the findings first (then a recipe Compass found, with Add to meals) ("Found in this mail" for one message, "Found in this thread" for a conversation: a tap to say yes), then the body or the conversation (drawn afresh for each thread, so "Show N more" and opened lines never carry over to the next one). It asks the store for the thread and shows what the store has (a thread kept in memory at once, else "Opening the thread…" after 200 ms); a thread the person cannot read says so, as the server's 404 does.
  * Used by: the mail page.
  */
 import { useEffect, useState } from 'react';
@@ -21,7 +21,7 @@ import { useMessageColours } from './MessageColours';
 import { ReplyFoot } from './InlineCompose';
 import { ThreadHeader } from './ThreadHeader';
 import { ThreadView } from './ThreadView';
-import { QuickReplies, ThreadGist } from './ThreadAi';
+import { QuickReplies, ThreadGist, ThreadLine } from './ThreadAi';
 import { RecipeCard } from './RecipeCard';
 
 /** One mail: its head (with "Show original colours" for designed mail in the dark theme), what was found in it, its body and the reply field. */
@@ -32,6 +32,7 @@ function SingleMail({ detail, only, phone }: { detail: ThreadDetail; only: Messa
   return (
     <>
       <ThreadHeader detail={detail} extra={colours.button} slotRef={setUnsubscribeSlot} />
+      <ThreadLine detail={detail} />
       {phone ? null : <FoundCard findings={detail.findings} scope="mail" />}
       {detail.ai?.recipe ? <RecipeCard recipe={detail.ai.recipe} /> : null}
       <MessageBody message={only.id} messageId={only.messageId} thread={detail.thread.id} account={detail.thread.account} subject={detail.thread.subject} sender={displayName(only.from)} onRead={useMailStore.getState().touched} unsubscribeSlot={phone ? unsubscribeSlot : null} original={colours.original} onDesigned={colours.onDesigned} />
@@ -94,6 +95,7 @@ export function ThreadPane({ thread }: { thread: string }) {
           <>
             <ThreadHeader detail={detail} />
             <ThreadGist detail={detail} />
+            <ThreadLine detail={detail} />
             {phone ? null : <FoundCard findings={detail.findings} scope={conversation ? 'thread' : 'mail'} />}
             {detail.ai?.recipe ? <RecipeCard recipe={detail.ai.recipe} /> : null}
             {conversation ? <ThreadView key={detail.thread.id} detail={detail} /> : null}

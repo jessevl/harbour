@@ -1,6 +1,6 @@
 /**
  * @file CompassSettings.tsx
- * @description Settings › Compass, for the household's admins: whether the suite's AI service answers (and which model, on the CPU or the GPU) with Test; the address and token only when Yard did not give them; and a switch per AI feature (the thread gist, what's in Updates, quick replies, recipes to meals; events are the rules' alone). A switch saves as it is flipped; switched off, what Compass wrote for it stops showing. Without Compass Harbour works as before, so the page says "Not set up" and nothing more.
+ * @description Settings › Compass, for the household's admins: whether the suite's AI service answers (and which model, on the CPU or the GPU) with Test; the address and token only when Yard did not give them; and a switch per AI feature (the thread gist, what's in a mail, quick replies, recipes to meals; events are the rules' alone). A switch saves as it is flipped; switched off, what Compass wrote for it stops showing. Without Compass Harbour works as before, so the page says "Not set up" and nothing more.
  * Used by: the settings page.
  */
 import { useEffect, useState } from 'react';
@@ -14,7 +14,7 @@ import { useUnsavedText } from '@/ui/unsavedText';
 
 const FEATURES: Record<CompassFeature, { label: string; hint: string; line: LineName }> = {
   gist: { label: COMPASS_LABELS.gist, hint: 'Above four mails or more', line: 'comment' },
-  lines: { label: COMPASS_LABELS.lines, hint: 'One line per mail', line: 'inbox' },
+  lines: { label: COMPASS_LABELS.lines, hint: 'One line, for Updates and longer mail', line: 'inbox' },
   replies: { label: COMPASS_LABELS.replies, hint: 'For mail that asks you something', line: 'send' },
   recipe: { label: COMPASS_LABELS.recipe, hint: 'Add to meals on a recipe', line: 'note' },
 };
