@@ -71,6 +71,10 @@ type ExistingEvent struct {
 	RRule   *string  `json:"rrule"`
 	For     []string `json:"for"`
 	Car     bool     `json:"car"`
+	// Details and Occurrences (sorted) are what the event and its changed occurrences say (ical.Details, ical.Occurrence).
+	// Details is nil for an event the reader cannot change or that its provider keeps up to date: then only times are compared.
+	Details     *string  `json:"details,omitempty"`
+	Occurrences []string `json:"occurrences,omitempty"`
 }
 
 // Context is what extraction needs besides the message: the household and what the reader's calendars hold.
@@ -163,7 +167,7 @@ type IcsEvent struct {
 	AllDay   bool    `json:"allDay"`
 	Location *string `json:"location"`
 	RRule    *string `json:"rrule"`
-	Known    bool    `json:"known"` // already stored under this UID with these times
+	Known    bool    `json:"known"` // already stored under this UID, saying the same
 }
 
 // IcsData is the payload of a plain calendar file: its name (X-WR-CALNAME, or "") and the events not yet over, by start.

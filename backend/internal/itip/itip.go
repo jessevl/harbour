@@ -31,6 +31,8 @@ type Invitation struct {
 	Organizer ical.Person
 	Attendees []ical.Person
 	Event     ical.Event
+	// RecurrenceID is the occurrence (RFC 3339 in the display zone) the object is about when it does not hold the series.
+	RecurrenceID string
 }
 
 // ContentType is the MIME type of the part, with its method.
@@ -119,7 +121,7 @@ func Read(part []byte, display *time.Location) (*Invitation, error) {
 	if err != nil {
 		return nil, fmt.Errorf("read calendar part: %w", err)
 	}
-	inv := &Invitation{Method: strings.ToUpper(strings.TrimSpace(m.Value)), UID: master.UID, Sequence: master.Sequence, Attendees: master.Attendees, Event: master}
+	inv := &Invitation{Method: strings.ToUpper(strings.TrimSpace(m.Value)), UID: master.UID, Sequence: master.Sequence, Attendees: master.Attendees, Event: master, RecurrenceID: ical.OccurrenceID(root, display)}
 	if master.Organizer != nil {
 		inv.Organizer = *master.Organizer
 	}

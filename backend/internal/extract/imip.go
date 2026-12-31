@@ -103,13 +103,7 @@ func (a *analysis) invite() (Finding, bool) {
 	if !ok || (ev.method != "REQUEST" && ev.method != "CANCEL") {
 		return Finding{}, false
 	}
-	var stored *ExistingEvent
-	for i := range a.cx.Events {
-		if a.cx.Events[i].UID == ev.uid {
-			stored = &a.cx.Events[i]
-			break
-		}
-	}
+	stored := a.storedAs(ev.uid)
 	if ev.method == "CANCEL" && stored == nil {
 		return Finding{}, false
 	}
@@ -127,8 +121,11 @@ func (a *analysis) invite() (Finding, bool) {
 	if ev.end != "" {
 		f.Invite.End = ptr(ev.end)
 	}
-	if ev.method == "REQUEST" && stored != nil && stored.Start == ev.start && stored.End == ev.end {
-		f.State = StateKnown
+	if ev.method == "REQUEST" && stored != nil {
+		file, read := readFileEvents(*a.m.Calendar, a.loc)[ev.uid]
+		if stored.says(ev.start, f.Invite.End, file, read, false) {
+			f.State = StateKnown
+		}
 	}
 	return f, true
 }

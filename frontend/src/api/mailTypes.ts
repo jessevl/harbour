@@ -226,7 +226,7 @@ export interface FoundIcsEvent {
   allDay: boolean;
   location: string;
   rrule: string | null;
-  /** Already stored under this UID with these times; adding it again updates it. */
+  /** Already stored under this UID and saying the same; an event that differs is not known, and adding it updates the stored one. */
   known: boolean;
 }
 

@@ -109,8 +109,8 @@ func PastEvent(e IcsEvent, day time.Time) bool {
 }
 
 // icsFinding makes the one finding of a message that carries a plain calendar file (no METHOD, or PUBLISH) with at
-// least one event that is not over; none otherwise. Its key is the calendar's name, so a file sent again in the same thread replaces the earlier one. It is known when every event is already stored under its UID with
-// the same times.
+// least one event that is not over; none otherwise. Its key is the calendar's name, so a file sent again in the same thread replaces the earlier one. It is known when every event is already stored under its UID and
+// says the same (stored.go).
 func (a *analysis) icsFinding() (Finding, bool) {
 	if a.m.Calendar == nil {
 		return Finding{}, false
@@ -132,13 +132,11 @@ func (a *analysis) icsFinding() (Finding, bool) {
 	if len(events) > maxIcsEvents {
 		events = events[:maxIcsEvents]
 	}
-	stored := map[string]ExistingEvent{}
-	for _, s := range a.cx.Events {
-		stored[s.UID] = s
-	}
+	file := readFileEvents(*a.m.Calendar, a.loc)
 	known := 0
 	for i := range events {
-		if s, ok := stored[events[i].UID]; ok && s.Start == events[i].Start && ptrEq(s.End, events[i].End) {
+		f, read := file[events[i].UID]
+		if s := a.storedAs(events[i].UID); s != nil && s.says(events[i].Start, events[i].End, f, read, true) {
 			events[i].Known = true
 			known++
 		}

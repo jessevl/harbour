@@ -141,7 +141,10 @@ func (s *Service) storeInvitation(ctx context.Context, v visibility.Viewer, p *h
 		attendees = append(attendees, ical.Person{Email: me.Email, Name: me.Name, Partstat: partstat, Role: "req-participant"})
 	}
 	if old := s.storedEvent(ctx, v, inv.UID, true); old != nil {
-		m := old.Master
+		m, scope, rid := old.Master, "series", ""
+		if inv.RecurrenceID != "" && repeats(m) {
+			m, scope, rid = ical.OccurrenceAt(m, old.Overrides, inv.RecurrenceID, s.householdZone()), "occurrence", inv.RecurrenceID
+		}
 		ev := inv.Event
 		changes, revert := map[string]ical.Change{}, map[string]ical.Change{}
 		diff := func(name string, from, to any) {
@@ -151,14 +154,22 @@ func (s *Service) storeInvitation(ctx context.Context, v visibility.Viewer, p *h
 			}
 		}
 		diff("summary", m.Summary, ev.Summary)
+		diff("description", m.Description, ev.Description)
 		diff("location", m.Location, ev.Location)
+		diff("url", m.URL, ev.URL)
+		diff("status", m.Status, ev.Status)
 		diff("start", m.Start, ev.Start)
 		diff("end", m.End, ev.End)
+		if scope == "series" {
+			diff("rrule", m.RRule, ev.RRule)
+			diff("exdates", m.ExDates, ev.ExDates)
+			diff("rdates", m.RDates, ev.RDates)
+		}
 		diff("attendees", m.Attendees, attendees)
 		if len(changes) == 0 {
 			return resultObject{}, conflict("This is already in your calendar.")
 		}
-		return s.patchObject(ctx, v, old.ID, "series", "", changes, revert)
+		return s.patchObject(ctx, v, old.ID, scope, rid, changes, revert)
 	}
 	col, err := s.personalCalendar(ctx, v, collection)
 	if err != nil {
@@ -175,13 +186,20 @@ func (s *Service) storeInvitation(ctx context.Context, v visibility.Viewer, p *h
 	return resultObject{Collection: out.Object.Collection, ID: out.Object.ID, ETag: out.Object.ETag, Created: true}, nil
 }
 
-// removeCancelled takes a cancelled event out of the person's calendar.
+// repeats says an event is a series, so an update of one occurrence is not one of the whole event.
+func repeats(ev ical.Event) bool { return ev.RRule != "" || len(ev.RDates) > 0 }
+
+// removeCancelled takes a cancelled event, or the one occurrence of a series that was cancelled, out of the person's calendar.
 func (s *Service) removeCancelled(ctx context.Context, v visibility.Viewer, inv *itip.Invitation) (findingResult, error) {
 	obj := s.storedEvent(ctx, v, inv.UID, true)
 	if obj == nil {
 		return findingResult{}, conflict("That event is not in your calendars.")
 	}
-	if err := s.cal.Delete(ctx, v, obj.ID, "series", "", obj.ETag); err != nil {
+	scope, rid := "series", ""
+	if inv.RecurrenceID != "" && repeats(obj.Master) {
+		scope, rid = "occurrence", inv.RecurrenceID
+	}
+	if err := s.cal.Delete(ctx, v, obj.ID, scope, rid, obj.ETag); err != nil {
 		return findingResult{}, calendar.APIError(err)
 	}
 	return findingResult{Kind: "invite", Objects: []resultObject{}}, nil

@@ -177,6 +177,7 @@ func (s *Service) existingEvents(ctx context.Context, account *core.Record, firs
 	}
 	loc := s.householdZone()
 	from := first.In(loc)
+	local := s.localCalendars(ctx, v)
 	res, err := s.cal.Range(ctx, v, calendar.RangeQuery{
 		From: from.Format("2006-01-02"), To: from.AddDate(0, 0, calendarWindowDays).Format("2006-01-02"), TZ: loc.String(),
 	})
@@ -198,7 +199,31 @@ func (s *Service) existingEvents(ctx context.Context, account *core.Record, firs
 			rr := m.RRule
 			e.RRule = &rr
 		}
+		if local[o.Collection] && !o.ReadOnly {
+			said := ical.Details(m)
+			e.Details = &said
+			for _, ov := range o.Overrides {
+				e.Occurrences = append(e.Occurrences, ical.Occurrence(ov.RecurrenceID, ov.Event, loc))
+			}
+			sort.Strings(e.Occurrences)
+		}
 		out = append(out, e)
+	}
+	return out
+}
+
+// localCalendars are the calendars Harbour itself keeps. An event of a connected calendar is brought up to date by its
+// provider, which may word it differently from the mail, so a mail does not offer to change its details.
+func (s *Service) localCalendars(ctx context.Context, v visibility.Viewer) map[string]bool {
+	cols, err := s.cal.Collections(ctx, v)
+	if err != nil {
+		return nil // only times are compared then
+	}
+	out := map[string]bool{}
+	for _, c := range cols {
+		if c.Source == "local" {
+			out[c.ID] = true
+		}
 	}
 	return out
 }
