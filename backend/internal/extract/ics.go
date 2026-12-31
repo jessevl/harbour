@@ -109,7 +109,8 @@ func PastEvent(e IcsEvent, day time.Time) bool {
 }
 
 // icsFinding makes the one finding of a message that carries a plain calendar file (no METHOD, or PUBLISH) with at
-// least one event that is not over; none otherwise. Its key is the calendar's name, so a file sent again in the same thread replaces the earlier one. It is known when every event is already stored under its UID and
+// least one event that is not over; none otherwise. Its key is the calendar's name, so a file sent again in the same
+// thread replaces the earlier one. It is known when every event is already stored under its UID and
 // says the same (stored.go).
 func (a *analysis) icsFinding() (Finding, bool) {
 	if a.m.Calendar == nil {
